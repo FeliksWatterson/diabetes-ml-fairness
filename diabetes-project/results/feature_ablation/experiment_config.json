@@ -1,0 +1,73 @@
+{
+    "seed": 42,
+    "model": "XGBoost",
+    "hyperparameters": {
+        "learning_rate": 0.05,
+        "max_depth": 3,
+        "n_estimators": 200,
+        "subsample": 0.8,
+        "colsample_bytree": 0.8,
+        "min_child_weight": 1
+    },
+    "training_dataset": "NHANES 2015-2018",
+    "training_n": 10832,
+    "feature_sets": {
+        "M0 - Baseline": [
+            "age",
+            "sex",
+            "bmi",
+            "smoking_status",
+            "physical_activity"
+        ],
+        "No age": [
+            "sex",
+            "bmi",
+            "smoking_status",
+            "physical_activity"
+        ],
+        "No sex": [
+            "age",
+            "bmi",
+            "smoking_status",
+            "physical_activity"
+        ],
+        "No bmi": [
+            "age",
+            "sex",
+            "smoking_status",
+            "physical_activity"
+        ],
+        "No smoking_status": [
+            "age",
+            "sex",
+            "bmi",
+            "physical_activity"
+        ],
+        "No physical_activity": [
+            "age",
+            "sex",
+            "bmi",
+            "smoking_status"
+        ],
+        "No sex + No activity": [
+            "age",
+            "bmi",
+            "smoking_status"
+        ],
+        "Age + BMI + Activity": [
+            "age",
+            "bmi",
+            "physical_activity"
+        ],
+        "Age + BMI only": [
+            "age",
+            "bmi"
+        ]
+    },
+    "steps_label": "clinical_candidate",
+    "steps_n": 2813,
+    "steps_positive": 108,
+    "bonferroni_comparisons_per_domain": 8,
+    "survey_weighted": false,
+    "exploratory": true
+}

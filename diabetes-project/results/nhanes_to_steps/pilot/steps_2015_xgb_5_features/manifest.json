@@ -50,7 +50,7 @@
     "validate_parameters": null,
     "verbosity": null
   },
-  "fit_seconds": 0.823050999999964,
+  "fit_seconds": 0.22765479999998206,
   "external_age_range": [
     18,
     69
@@ -60,15 +60,15 @@
   "steps_label": "h7a Yes/No among h6=1; raised blood sugar or diabetes reported by healthcare worker",
   "survey_weighted": false,
   "source_sha256": {
-    "nhanes_2015_2018.parquet": "966f97c24c43df55dd37096ee325c0b22047ac5bee7539a44c63f7fba9794873",
-    "brfss_2017.parquet": "6254c57a6190931068e08c72b4aeed8332a14ea4c874d62e814d24078fcf2033",
-    "vnm2015 (1).csv": "08a9973afc39f9ebd23b8a8b5ecf43cd694b7dcda6784f0b50d0c6495442696f"
+    "nhanes_2015_2018.parquet": "826343c606786bea11080a266d06793bfa5e5399b483f8fcb29952c81d730fa5",
+    "brfss_2017.parquet": "a0de41b6ffa5c712fa206b1971745a7bc988eb0352af837a33c95e095d6d480c",
+    "vnm2015.csv": "08a9973afc39f9ebd23b8a8b5ecf43cd694b7dcda6784f0b50d0c6495442696f"
   },
-  "metrics_sha256": "8bb25d6d36ef2697dfe875764240b0bbf1ddbccb5b9628003456dd24f1859b39",
+  "metrics_path": "results/nhanes_to_steps/external_validation/steps_2015_xgb_5_features/external_metrics.csv",
+  "metrics_sha256": "7c56ce067050ab578071e69568f3e26226300d3b36b7aaca8b2489411eb517e9",
   "versions": {
     "pandas": "3.0.6",
     "scikit-learn": "1.9.1",
     "xgboost": "3.4.1"
-  },
-  "metrics_path": "results/nhanes_to_steps/external_validation/steps_2015_xgb_5_features/external_metrics.csv"
+  }
 }
