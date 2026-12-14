@@ -1,0 +1,5 @@
+model,method,threshold,tn,fp,fn,tp
+LR spline,M0,0.5,1399,9,146,6
+LR spline,Target-trained,0.5,1408,0,151,1
+XGBoost,M0,0.5,1389,19,144,8
+XGBoost,Target-trained,0.5,1404,4,151,1

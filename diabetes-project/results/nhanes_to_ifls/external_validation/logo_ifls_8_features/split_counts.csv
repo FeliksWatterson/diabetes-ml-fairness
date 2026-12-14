@@ -1,0 +1,6 @@
+target,n_source,n_target_train,n_test,n_positive
+White NH,7199,2724,909,167
+Black NH,8473,1769,590,135
+Hispanic,7871,2220,741,173
+Other,8953,1409,470,93
+IFLS5,10832,4678,1560,152

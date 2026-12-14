@@ -1,0 +1,56 @@
+{
+  "features": [
+    "age",
+    "sex",
+    "race_ethnicity",
+    "bmi",
+    "smoking_status",
+    "physical_activity",
+    "heart_attack",
+    "stroke"
+  ],
+  "seed": 42,
+  "bootstrap_replicates": 1000,
+  "xgboost": {
+    "n_estimators": 200,
+    "max_depth": 3,
+    "learning_rate": 0.05,
+    "min_child_weight": 1,
+    "subsample": 0.8,
+    "colsample_bytree": 0.8,
+    "reg_alpha": 0,
+    "reg_lambda": 1,
+    "tree_method": "hist",
+    "objective": "binary:logistic",
+    "eval_metric": "logloss",
+    "n_jobs": 1
+  },
+  "lr_spline": {
+    "degree": 3,
+    "n_knots": 4,
+    "knots": "quantile",
+    "C": 1.0
+  },
+  "class_weights": null,
+  "survey_weighted": false,
+  "ifls_label": "valid HbA1c subset; CD05 B, US18AC, A1c>=6.5",
+  "ifls_test": "first StratifiedGroupKFold split of 4, grouped by hhid14",
+  "versions": {
+    "python": "3.14.7",
+    "pandas": "3.0.6",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "xgboost": "3.4.1"
+  },
+  "source_sha256": {
+    "data/processed/nhanes_2015_2018.parquet": "966f97c24c43df55dd37096ee325c0b22047ac5bee7539a44c63f7fba9794873",
+    "data/raw/ifls/2014-2015/b3b_cov.dta": "cf919bca3c9dd0d37a2cf683c73886e792f9f556de3e97af6800d9a20ede3377",
+    "data/raw/ifls/2014-2015/bk_ar1.dta": "c2a6717bfa4e61cd4596c7f0fca50565001fcd14c24fa69c99db37bae96d9310",
+    "data/raw/ifls/2014-2015/bus_us.dta": "c6458083ddbacc707e3bd7eef2a5658a8b3398ee2b91fbaeed4b6c807d6a648d",
+    "data/raw/ifls/2014-2015/b3b_km.dta": "f24a12f48698603e63cd5244695a7ee9a9021ebc4d2380157763fc05d06dd5c1",
+    "data/raw/ifls/2014-2015/b3b_cd3.dta": "5eb246dff6e538b78158bba6a5f5afb52772ddf79ee3011ed7f5d689aee15f3c",
+    "data/raw/ifls/2014-2015/b3b_kk2.dta": "7b73c0e608a79afea476b73d3c916c6555a36d4d1c441698a4d0068f0469c50f",
+    "data/raw/ifls/2014-2015/dbs_ifls5_public_use.dta": "8199b29eaae49b3a069acc9ef0552b9bb23113e30f35c877313a4294fe499dc6"
+  }
+}

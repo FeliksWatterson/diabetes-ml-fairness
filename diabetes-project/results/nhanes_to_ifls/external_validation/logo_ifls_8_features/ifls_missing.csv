@@ -1,0 +1,9 @@
+feature,n_missing
+age,0
+sex,0
+race_ethnicity,7
+bmi,56
+smoking_status,0
+physical_activity,1359
+heart_attack,2
+stroke,1
