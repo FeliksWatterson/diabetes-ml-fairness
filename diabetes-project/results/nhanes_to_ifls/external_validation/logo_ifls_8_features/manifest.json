@@ -36,7 +36,7 @@
   "ifls_label": "valid HbA1c subset; CD05 B, US18AC, A1c>=6.5",
   "ifls_test": "first StratifiedGroupKFold split of 4, grouped by hhid14",
   "versions": {
-    "python": "3.14.7",
+    "python": "3.12.10",
     "pandas": "3.0.6",
     "numpy": "2.5.4",
     "scipy": "1.18.1",
@@ -44,7 +44,7 @@
     "xgboost": "3.4.1"
   },
   "source_sha256": {
-    "data/processed/nhanes_2015_2018.parquet": "966f97c24c43df55dd37096ee325c0b22047ac5bee7539a44c63f7fba9794873",
+    "data/processed/nhanes_2015_2018.parquet": "826343c606786bea11080a266d06793bfa5e5399b483f8fcb29952c81d730fa5",
     "data/raw/ifls/2014-2015/b3b_cov.dta": "cf919bca3c9dd0d37a2cf683c73886e792f9f556de3e97af6800d9a20ede3377",
     "data/raw/ifls/2014-2015/bk_ar1.dta": "c2a6717bfa4e61cd4596c7f0fca50565001fcd14c24fa69c99db37bae96d9310",
     "data/raw/ifls/2014-2015/bus_us.dta": "c6458083ddbacc707e3bd7eef2a5658a8b3398ee2b91fbaeed4b6c807d6a648d",
