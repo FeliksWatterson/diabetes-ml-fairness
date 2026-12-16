@@ -1,0 +1,67 @@
+version: 2.0.0
+phase: 2
+scope: synthetic_methods_only
+inherits: protocol.yaml
+parent_sha256: 260397dedeac42735fa433b7662c15cc84c4356f3836261f72ad15b36973dc67
+seed: 42
+no_phase3: true
+diagnosis:
+  role: descriptive_only
+  inputs: source X, unlabeled target train X, frozen predictions, outcomes only for explicitly released labels
+  smd: target minus source, pooled sample SD or pooled Bernoulli SD per category
+  ks_wasserstein: continuous observed values, original units
+  js: base 2, 1e-6 per bin, distinct source decile cuts or categorical union plus missing bin
+  domain: cross-fitted logistic C=1, 5 shuffled folds per domain, target groups intact, fold-local imputation scaling and one-hot
+  probability_and_logit: mean, SD and quantiles 0.05 0.25 0.5 0.75 0.95
+updates:
+  source: unchanged 8-feature Phase 1 pipelines
+  logit_clip: 1.0e-12
+  M0: original probabilities, finite interior logit for updates
+  M1: unpenalized logistic with fixed logit offset and fitted intercept
+  M2: unpenalized logistic intercept and unrestricted slope, flag nonpositive slopes
+  M3_lr: unpenalized revision on all identifiable source spline and one-hot directions, explicitly retaining [1,z]
+  M3_xgb: unpenalized correction on frozen source logit plus source-imputed age, BMI and sex=2 indicator, maximum 5 parameters including [1,z]
+  design: QR pivot independent extra directions after projecting out [1,z], scale and retain transform for new cases, no outcome-based column choice
+  rank_tolerance: 1.0e-9
+  max_condition: 1.0e+10
+  max_iterations: 80
+  score_tolerance: 1.0e-8
+  min_units_m2: 50
+  min_units_m3: 200
+  min_units_per_m3_parameter: 25
+  tiers: "Independent units are persons or households. At positive n use M1 as minimum full alternative, M2 or M3 if size and rank permit. Set ceiling from predictors and units only. These thresholds are study safeguards, not sample-size formulae."
+  failures: "n=0 or single class => M0. No fit for separated or ill-conditioned candidates, no finite MLE or no convergence. Unavailable full model or invalid test => M0 with reason; never search smaller full alternatives by p-value. Fixed strategies fall back downwards and log effective level."
+closed_testing:
+  alpha_simulation_only: 0.05
+  grid_for_future_d1: [0.01, 0.025, 0.05, 0.1, 0.2]
+  nulls: "M0 fixed, M1 fixed slope 1, M2 no extra effects. Test ordered nested restrictions against one common design-eligible full model. Stop at first p >= alpha. Select full if all rejected."
+  independent: "Twice the unpenalized log likelihood difference, chi-square with rank difference. For full=M1 use exact two-sided Poisson-binomial tail under M0."
+  grouped: "Extension: nuisance-projected working independence score, empirical uncentered outer products of household sums, chi-square reference only with at least 50 groups and nonsingular covariance. Otherwise M0."
+  min_clusters: 50
+  claims: conditional on source and design, model assumptions and adequate independent units; no exact nominal guarantee for asymptotics or later tuned alpha
+sampling:
+  budgets: [0, 25, 50, 100, 200, 400, 800]
+  rule: nested prefixes from a uniform permutation, SeedSequence [42, domain_index, repetition], no stratification on local outcomes
+  oracle: hindsight only after decisions, minimum log loss among available peers with equal information
+zero_label:
+  U0_pi: solve mean on unlabeled target-train with external or separately marked oracle_train aggregate prior
+  factors: [0.8, 0.9, 1.0, 1.1, 1.2]
+  clip: 1.0e-6
+  U0_EM: Saerens binary prior update with source prior and source validation diagnostic, tolerance 1e-8, 1000 iterations, report nonidentifiability or boundary
+  U0_IW: "Five-fold cross-fit logistic domain C=1, target group folds, impute/scale numeric, impute+onehot categorical fold-locally. Target odds times fold source/target n, clip [0.05,20] then mean-normalize. ESS, clipping, domain AUROC and support diagnostics."
+  support: "No full IW on novel categories, disjoint ranges, source column unavailable or perfect separation. Report extrapolation. Separately labeled reduced ratio excluding race, retaining all 8 outcome predictors, does not restore full support."
+  fallback: unavailable with reason, use frozen M0 if prediction required
+  n0_default: not_selected
+simulation:
+  seed: 20261216
+  alpha: 0.05
+  null_repetitions: 1000
+  alternative_repetitions: 500
+  null_n: [25, 100, 800]
+  alternative_n: 800
+  designs: [iid, household_pairs]
+  within_pair_latent_correlation: 0.6
+  truth: "z=-1+N(0,1), independent normal corrections u,v,w. Logits M0=z, M1=z+1.25, M2=0.1+0.3z, M3=z+1.5u. Bernoulli via Gaussian copula. Independent random streams by design, n, truth and repetition."
+  diagnostics: "Record failures, selection frequencies, over-update under M0/M1/M2, known truth recovery, conditional test rates and Wilson 95% Monte Carlo intervals. No tuning. Additional end-to-end synthetic runs for LR spline and XGBoost, label shift, support, small samples and shift diagnostics."
+  gate: "Report any null rate above 0.075 for review. Fallback is not a valid test. No promotion to Phase 3 in this run."
+  supplement_after_integration_smoke: "Before full simulation, add conditional null checks on each actual family basis after observing unequal dimensions in synthetic smoke. Fixed 800 synthetic X per family, independent or 200 pairs plus 400 singletons, 1000 fresh outcomes per arm. Gaussian copula rho 0.6. Reuse the fitted source model across replicates."

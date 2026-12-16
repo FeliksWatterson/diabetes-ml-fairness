@@ -10,3 +10,14 @@ results/nhanes_to_ifls/complete_study/rq1/*.csv text eol=crlf
 results/nhanes_to_ifls/complete_study/manifests/splits.csv text eol=crlf
 results/nhanes_to_ifls/complete_study/figures/*.pdf binary
 results/nhanes_to_ifls/complete_study/figures/*.png binary
+protocol_phase2*.yaml text eol=lf
+src/model_updating.py text eol=lf
+src/shift_diagnosis.py text eol=lf
+src/zero_label.py text eol=lf
+src/update_evaluation.py text eol=lf
+src/phase2*.py text eol=lf
+results/nhanes_to_ifls/complete_study/phase2/**/*.csv text eol=crlf
+results/nhanes_to_ifls/complete_study/phase2/**/*.json text eol=crlf
+results/nhanes_to_ifls/complete_study/phase2/**/*.parquet binary
+results/nhanes_to_ifls/complete_study/phase2/**/*.pdf binary
+results/nhanes_to_ifls/complete_study/phase2/**/*.png binary

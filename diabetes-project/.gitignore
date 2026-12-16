@@ -21,3 +21,5 @@ __pycache__/
 results/nhanes_to_ifls/complete_study/checkpoints/
 results/nhanes_to_ifls/complete_study/replay*/
 results/nhanes_to_ifls/complete_study/.runtime/
+results/nhanes_to_ifls/complete_study/phase2/smoke/
+results/nhanes_to_ifls/complete_study/phase2/smoke.json
