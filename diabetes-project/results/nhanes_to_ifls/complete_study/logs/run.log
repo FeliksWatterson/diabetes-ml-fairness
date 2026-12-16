@@ -1,0 +1,13 @@
+2026-12-16T06:56:02.542058+00:00 RQ1 bfae5004eeb007cb48d2fc0e5c899f4be7f10f028e35cf01154a4d12ab85443f start
+2026-12-16T06:56:05.431119+00:00 White NH validated disjoint splits, starting
+2026-12-16T06:56:15.212097+00:00 White NH checkpoint created
+2026-12-16T06:56:15.212097+00:00 Black NH validated disjoint splits, starting
+2026-12-16T06:56:22.932342+00:00 Black NH checkpoint created
+2026-12-16T06:56:22.933339+00:00 Hispanic validated disjoint splits, starting
+2026-12-16T06:56:30.945007+00:00 Hispanic checkpoint created
+2026-12-16T06:56:30.945007+00:00 Other validated disjoint splits, starting
+2026-12-16T06:56:38.536128+00:00 Other checkpoint created
+2026-12-16T06:56:38.536128+00:00 IFLS5 validated disjoint splits, starting
+2026-12-16T06:56:49.681701+00:00 IFLS5 checkpoint created
+2026-12-16T06:56:49.766231+00:00 Notebook 14 reproduced. Max absolute differences {'delta_estimate': 6.873589128431057e-08, 'delta_ci_low': 2.9059747214121856e-07, 'delta_ci_high': 9.918871834990739e-08}
+2026-12-16T06:56:58.091091+00:00 RQ1 complete in 55.81s

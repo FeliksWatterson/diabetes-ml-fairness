@@ -1,0 +1,85 @@
+study: nhanes_ifls_complete_study
+version: 1.0.0
+date_local: '2026-12-16'
+status: {rq1: prespecified_for_new_runs_after_notebook14, rq2: provisional, rq3: provisional, rq4: provisional}
+seed: 42
+data:
+  source: NHANES 2015-2018
+  d1: [White NH, Black NH, Hispanic, Other]
+  d2: IFLS5
+  outcome: diabetes_label
+  estimand: unweighted cross-sectional prevalent diabetes among eligible adults
+  nhanes: "01, age >=18. Positive DIQ010/050/070=1 or LBXGH>=6.5 or usable LBXGLU>=126. Negative DIQ010 in [2,3] and LBXGH<6.5 absent positives. Drop unresolved."
+  ifls: "2014-15 age 18-120 capped at 80, valid positive finite revised HbA1c flag 1 required. Positive CD05 B=1 or US18AC=1 or HbA1c>=6.5. Negative CD05 B=3 absent positives. Drop unresolved."
+  mapping: "14 cell 4, hhid14/pid14 + pidlink check. Other for valid ethnicity, KM smoking, KK 2x vigorous + moderate lower/upper bound 150, CD05 F/H, valid US anthropometry."
+  survey_weighted: false
+  baseline_test_previously_seen: true
+features: [age, sex, race_ethnicity, bmi, smoking_status, physical_activity, heart_attack, stroke]
+sensitivity_drop:
+  no_race: [race_ethnicity]
+  no_activity: [physical_activity]
+  no_heart: [heart_attack]
+  no_smoking: [smoking_status]
+  core4: [race_ethnicity, smoking_status, physical_activity, heart_attack]
+preprocessing: "Train only. Median age/bmi, no scaling. Most frequent categorical, dense full one-hot ignore unknown. LR only spline numeric."
+models:
+  LR spline:
+    spline: {degree: 3, n_knots: 4, knots: quantile, include_bias: false}
+    logistic: {C: 1.0, max_iter: 2000, solver: lbfgs}
+  XGBoost: {n_estimators: 200, max_depth: 3, learning_rate: 0.05, min_child_weight: 1, subsample: 0.8, colsample_bytree: 0.8, reg_alpha: 0, reg_lambda: 1, tree_method: hist, objective: 'binary:logistic', eval_metric: logloss, n_jobs: 1}
+split:
+  source_d1: all other nonmissing race groups
+  source_d2: full NHANES
+  target_d1: stratified random holdout by outcome
+  test_fraction: 0.25
+  ifls_folds: 4
+  target_d2: first StratifiedGroupKFold shuffled seed 42 by hhid14
+  internal: same stratified fraction within each source, one development fit for both tests
+  ban: no test fit, tuning, calibration, threshold choice or prevalence adaptation
+rq1:
+  E01: M0 full source and empirical Target-trained on target-train only, same target-test
+  E02: source-development fit on source held-out and target-test
+  E03: all metrics for E01 and E02
+  E04: target minus source independent, Target-trained minus M0 paired, sensitivity minus M0 paired on target
+  primary: [auroc, o_e, calibration_intercept, calibration_slope]
+  additional: [brier, log_loss, average_precision]
+  deviations: [abs_log_oe, abs_intercept, abs_slope_error]
+  clip: 0.000001
+  definitions: "O/E=sum(y)/sum(p). Fixed unit slope offset for intercept. Free intercept for slope. Raw probabilities except clipped logit/log loss in nats. AP step integral."
+  tolerance_vs_14: {estimate: 0.00001, ci: 0.00001}
+  invalid: "Reject nonfinite predictions or outside [0,1]. Missing two classes invalidates replicate. Constant logit, separation or failed score convergence invalidates slope. Count finite pairs per metric. Stop on invalid primary points or fewer than 950 valid draws."
+bootstrap:
+  repetitions: 1000
+  confidence: 0.95
+  method: percentile, fixed fits, pointwise exploratory
+  target_seed: 42
+  source_seed: 1042
+  units: {NHANES: person, IFLS5: household}
+  pairing: common draws within each test, independent streams across tests
+future:
+  status: provisional_review_before_use
+  labels: [0, 25, 50, 100, 200, 400, 800]
+  repetitions: 100
+  sampling: "Nested prefixes of uniform permutation without replacement within target-train, independent of labels, seed sequence [42, domain_index, repetition], common to all candidates."
+  diagnosis: "Descriptive SMD, KS, Wasserstein, categorical JS, missingness, domain AUROC, logits and predictions. Outcomes only within budget. No classification of shift mechanism from marginal differences."
+  M0: frozen source
+  M1: intercept plus offset z=logit(M0)
+  M2: free intercept and slope on z
+  M3: "Unpenalized nested revision on rank-checked fixed source basis containing 1 and z. XGBoost plus fixed correction basis is an extension requiring validation."
+  closed_testing: "Proposed Vergouwe hierarchy vs full available nested alternative, stop at first non-rejection. Rank-difference df only under verified regular likelihood assumptions. Validate dependence, separation and calibration of tests first."
+  alpha_grid: [0.01, 0.025, 0.05, 0.10, 0.20]
+  selection: "D1 only, minimize macro-average regret across domains, families and budgets, check leave-one-domain-out stability. Smaller alpha on ties. Select n=0 separately under equal information."
+  freeze: "pipeline_v1.json after D1 including hashes and UTC timestamp. Verify unchanged before single D2 campaign."
+  primary_metric: log_loss
+  regret: "Selected loss minus hindsight minimum across available M0-M3 under equal budget, n=0 compare available zero-label peers under equal prior access. No small-regret cutoff."
+  baselines: [M0, M1, M2, M3, local-only, pooled-equal-person-weight, Target-trained, adaptive, hindsight-oracle]
+  fallback: "Record requested and effective. Exclude nonidentifiable or failed candidates. Revert to valid simpler method or M0. No labels implies no supervised updates. Never discard failed repetitions."
+  success: {oe: [0.9, 1.1], slope: [0.8, 1.2], minimum_joint_fraction: 0.8, failure_counts_as: unsuccessful}
+  discrimination: "First grid value where AUROC gain >=0.01 in >=80% of repetitions, exploratory stability threshold, not clinical utility."
+  n_star: "First qualifying grid point or not reached through 800. Wilson conditional and paired repetition resampling, household sensitivity, sustained criterion."
+  riley: "Retrospective external-validation precision only, 95% CI total widths O/E 0.2, slope 0.2, AUROC 0.1 subject to verification before D2. Use observed prevalence, LP and performance. Verify against pmvalsampsize."
+  U0_pi: root solve on unlabeled target-train with external prevalence or separately tagged aggregate train-label oracle
+  U0_EM: "Saerens label shift from source prior, tolerance 1e-8, max 1000, log convergence."
+  U0_IW: "Regularized cross-fit domain logistic odds times sampling correction, clip [0.05,20], normalize mean one, check ESS and overlap, refit source."
+  prevalence_factors: [0.8, 0.9, 1.0, 1.1, 1.2]
+  recovery: "Relative reduction in abs(log(O/E)) and abs(intercept), absolute only near zero."

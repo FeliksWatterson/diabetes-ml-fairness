@@ -16,3 +16,8 @@ Thumbs.db
 .venv312/
 __pycache__/
 .ipynb_checkpoints/
+
+# Local resampling caches and independent RQ1 verification runs.
+results/nhanes_to_ifls/complete_study/checkpoints/
+results/nhanes_to_ifls/complete_study/replay*/
+results/nhanes_to_ifls/complete_study/.runtime/

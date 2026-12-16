@@ -1,0 +1,12 @@
+# Keep byte hashes stable on checkout for the Phase 1 manifests.
+protocol.yaml text eol=lf
+RESEARCH_SPEC.md text eol=lf
+src/rq1*.py text eol=lf
+src/study_data.py text eol=lf
+src/verify_rq1.py text eol=lf
+notebooks/15_nhanes_ifls_complete_study.ipynb text eol=crlf
+results/nhanes_to_ifls/complete_study/configs/protocol.yaml text eol=lf
+results/nhanes_to_ifls/complete_study/rq1/*.csv text eol=crlf
+results/nhanes_to_ifls/complete_study/manifests/splits.csv text eol=crlf
+results/nhanes_to_ifls/complete_study/figures/*.pdf binary
+results/nhanes_to_ifls/complete_study/figures/*.png binary
