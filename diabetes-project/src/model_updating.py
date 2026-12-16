@@ -238,21 +238,15 @@ def _exact_intercept(p, observed):
     return float(min(1., 2 * min(mass[:observed + 1].sum(), mass[observed:].sum())))
 
 
-def _cluster_score(X, y, eta, nuisance, codes):
-    """Working-independence score with nuisance adjustment and household meat."""
-    p = expit(eta)
-    A, B = X[:, :nuisance], X[:, nuisance:]
-    if nuisance:
-        AtW = A.T * (p * (1 - p))
-        if np.linalg.cond(AtW @ A) > MAX_COND:
-            raise np.linalg.LinAlgError("singular_nuisance")
-        B = B - A @ np.linalg.solve(AtW @ A, AtW @ B)
-    by_group = np.zeros((codes.max() + 1, B.shape[1]))
-    np.add.at(by_group, codes, B * (y - p)[:, None])
-    total, meat = by_group.sum(axis=0), by_group.T @ by_group
-    if np.linalg.cond(meat) > MAX_COND:
-        raise np.linalg.LinAlgError("singular_cluster_covariance")
-    return float(total @ np.linalg.solve(meat, total))
+def representatives(groups, seed=42):
+    """One row per group, random within each group. Does not inspect scores or y."""
+    values = np.asarray(groups)
+    if values.ndim != 1 or pd.isna(values).any():
+        raise ValueError("Missing or invalid group")
+    codes = pd.factorize(values)[0]
+    order = np.random.default_rng(seed).permutation(len(codes))
+    _, first = np.unique(codes[order], return_index=True)
+    return np.sort(order[first])
 
 
 @dataclass
@@ -261,13 +255,18 @@ class UpdatePath:
     candidates: dict
     tests: tuple
     failure: str
+    inference_candidates: dict
 
     def select(self, alpha):
         if not 0 < alpha < 1:
             raise ValueError("Invalid alpha")
         if self.failure:
             return Decision("M0", self.failure, ())
-        return closed_decision(self.design.full, self.tests, alpha)
+        decision = closed_decision(self.design.full, self.tests, alpha)
+        selected = self.candidates[decision.selected]
+        if not selected.available:
+            return Decision("M0", "refit_" + selected.reason, decision.tests)
+        return decision
 
     def resolve(self, requested):
         """For fixed strategies only. Adaptive selection handles test failures separately."""
@@ -282,21 +281,8 @@ class UpdatePath:
         return expit(self.candidates[method].eta(self.design.matrix(scores)))
 
 
-def fit_updates(scores, y, *, groups=None, max_iter=80):
-    """Fit once per label subset. Supply groups for household data, even singleton households."""
-    y = np.asarray(y, dtype=float)
-    if y.shape != scores.p.shape or not np.isin(y, [0., 1.]).all():
-        raise ValueError("Expected one binary label per released observation")
-    codes = None
-    units = len(y)
-    if groups is not None:
-        if len(groups) != len(y):
-            raise ValueError("Group length mismatch")
-        codes, unique = pd.factorize(np.asarray(groups))
-        if (codes < 0).any():
-            raise ValueError("Missing group")
-        units = len(unique)
-    design = design_for(scores, units)
+def _fit_candidates(scores, y, design, max_iter):
+    # Fit coefficients only. Do not estimate test statistics on the all-person refit.
     X = design.matrix(scores)
     candidates = {"M0": Candidate(0, np.array([0., 1.]), _loglik(y, scores.z), "")}
     failure = "no_labels" if not len(y) else "single_class" if np.unique(y).size < 2 else ""
@@ -314,34 +300,43 @@ def fit_updates(scores, y, *, groups=None, max_iter=80):
                     reason = "singular_information"
         ll = _loglik(y, X[:, :len(beta)] @ beta) if beta is not None else np.nan
         candidates[LEVELS[level]] = Candidate(level, beta, ll, reason)
-    full = candidates[LEVELS[design.full]]
+    return candidates, failure
+
+
+def fit_updates(scores, y, *, groups=None, max_iter=80, representative_seed=42):
+    """Supply groups for household data. Compare on one member per household,
+    estimate the coefficients for prediction on the complete released sample.
+    """
+    y = np.asarray(y, dtype=float)
+    if y.shape != scores.p.shape or not np.isin(y, [0., 1.]).all():
+        raise ValueError("Expected one binary label per released observation")
+    if groups is not None and len(groups) != len(y):
+        raise ValueError("Group length mismatch")
+    rows = np.arange(len(y)) if groups is None else representatives(groups, representative_seed)
+    subset = scores if len(rows) == len(y) else scores.subset(rows)
+    design = design_for(subset, len(rows))
+    inference, failure = _fit_candidates(subset, y[rows], design, max_iter)
+    candidates = inference if subset is scores else _fit_candidates(scores, y, design, max_iter)[0]
+    full = inference[LEVELS[design.full]]
     if not failure and not full.available:
         failure = "full_" + full.reason
-    if not failure and groups is not None and units < 50:
-        failure = "too_few_households"
     tests = []
     if not failure:
         for level in range(design.full):
-            null = candidates[LEVELS[level]]
-            kind = "cluster_score" if codes is not None else ("exact_count" if design.full == 1 else "lrt")
+            null = inference[LEVELS[level]]
+            kind = "exact_count" if design.full == 1 else "lrt"
             df = full.df - level
             reason, stat, pval = null.reason, np.nan, np.nan
             if not reason:
-                try:
-                    if kind == "cluster_score":
-                        stat = _cluster_score(X[:, :full.df], y, null.eta(X), level, codes)
-                        pval = chi2.sf(stat, df)
-                    elif kind == "exact_count":
-                        stat = int(y.sum())
-                        pval = _exact_intercept(expit(scores.z), stat)
+                if kind == "exact_count":
+                    stat = int(y[rows].sum())
+                    pval = _exact_intercept(expit(subset.z), stat)
+                else:
+                    stat = 2 * (full.ll - null.ll)
+                    if stat < -1e-7:
+                        reason = "likelihood_order"
                     else:
-                        stat = 2 * (full.ll - null.ll)
-                        if stat < -1e-7:
-                            reason = "likelihood_order"
-                        else:
-                            stat = max(0., stat)
-                            pval = chi2.sf(stat, df)
-                except np.linalg.LinAlgError as exc:
-                    reason = str(exc)
+                        stat = max(0., stat)
+                        pval = chi2.sf(stat, df)
             tests.append(Test(LEVELS[level], LEVELS[design.full], kind, stat, df, float(pval), reason))
-    return UpdatePath(design, candidates, tuple(tests), failure)
+    return UpdatePath(design, candidates, tuple(tests), failure, inference)

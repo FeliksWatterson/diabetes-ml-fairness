@@ -9,7 +9,7 @@ from sklearn.metrics import roc_auc_score
 from sklearn.linear_model import LogisticRegression
 
 from src.model_updating import (Scores, Test as Step, fit_updates, closed_decision,
-                                _cluster_score, _separated, frozen_scores)
+                                representatives, _separated, frozen_scores)
 from src.update_evaluation import label_indices, sample_summary, hindsight
 
 
@@ -57,27 +57,30 @@ class UpdatingTests(unittest.TestCase):
         path = fit_updates(s, y)
         self.assertAlmostEqual(path.tests[0].p_value, 2 * binom.sf(6, 25, .1))
         clustered = fit_updates(s, y, groups=np.arange(25)//2)
-        self.assertEqual(clustered.select(.05).reason, "too_few_households")
+        self.assertEqual(clustered.design.units, 13)
+        self.assertEqual(clustered.tests[0].kind, "exact_count")
         with self.assertRaises(ValueError):
             fit_updates(s, y, groups=[None]*len(y))
 
-    def test_cluster_formula(self):
+    def test_household_inference_then_refit(self):
         s, u = sample()
         y, groups = (u < s.p).astype(int), np.arange(len(u))//2
+        rows = representatives(groups)
+        self.assertEqual(len(rows), 400)
+        self.assertEqual(len(set(groups[rows])), 400)
+        np.testing.assert_array_equal(rows, representatives(groups))
         result = fit_updates(s, y, groups=groups)
-        self.assertEqual(result.tests[0].kind, "cluster_score")
-        X = np.c_[np.ones(len(y)), s.z, s.extra]
-        summands = (X * (y-s.p)[:, None]).reshape(-1, 2, 5).sum(axis=1)
-        U = summands.sum(axis=0)
-        expected = U @ np.linalg.inv(summands.T @ summands) @ U
-        self.assertAlmostEqual(result.tests[0].statistic, expected)
-        p = result.predict(s, "M1")
-        residual = X[:, 1:] - np.average(X[:, 1:], axis=0, weights=p*(1-p))
-        summands = (residual*(y-p)[:, None]).reshape(-1, 2, 4).sum(axis=1)
-        U = summands.sum(axis=0)
-        self.assertAlmostEqual(result.tests[1].statistic, U @ np.linalg.inv(summands.T @ summands) @ U)
-        with self.assertRaises(np.linalg.LinAlgError):
-            _cluster_score(np.ones((4, 2)), np.array([1,0,1,0]), np.zeros(4), 0, np.arange(4))
+        subset = fit_updates(s.subset(rows), y[rows])
+        self.assertEqual(result.tests, subset.tests)
+        self.assertEqual(result.tests[0].kind, "lrt")
+        # Changing labels of nonrepresentatives cannot affect the tests.
+        changed = 1 - y
+        changed[rows] = y[rows]
+        refit = fit_updates(s, changed, groups=groups)
+        self.assertEqual(result.tests, refit.tests)
+        self.assertNotEqual(result.candidates["M1"].ll, refit.candidates["M1"].ll)
+        self.assertAlmostEqual(result.predict(s, "M1").mean(), y.mean())
+        self.assertEqual(fit_updates(s, y, groups=np.arange(len(y))).tests, fit_updates(s, y).tests)
 
     def test_invalid_labels_separation_and_convergence(self):
         s, u = sample()

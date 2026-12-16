@@ -1,0 +1,15 @@
+version: 2.1.0
+extends: protocol_phase2.yaml
+parent_sha256: 974012496a7cb2220037eb2ab27c9a28b0c678cde81ae846e738c85e038deba4
+scope: synthetic_methods_only
+reason: "Phase 2.0 cluster score selected updates under the fixed LR null in 194/1000 repetitions. Withdraw that extension. Keep full archived diagnostics from ecb3207."
+closed_testing:
+  grouped: "One random representative per observed household for testing only. Draw once without outcomes using fixed independent permutation seed 42, shared across all candidates and alpha. Apply exact count or unpenalized closed LRT on these independent rows using the original dimension safeguards. No cluster score; the minimum of 50 groups for cluster scores no longer applies."
+  estimation: "Use the same identifiable columns selected on representative X for fitting all n observations. Log both likelihoods separately. If inference or selected refit fails, fall back to M0. Non-adaptive fixed strategies still follow availability with the common basis."
+  limits: "Independent households, correct conditional means on representatives, selection unrelated to outcome conditional on design. Household-size weighting and loss of power may change the estimand. Extension separate from original Vergouwe. No assumed nominal control after tuning."
+  representative_seed: 42
+simulation:
+  seed: 20261217
+  rationale: independent synthetic validation streams following protocol amendment, not a calendar date
+  repetitions: same design and counts as v2.0, 13000 synthetic trials in total
+  gate: "Report over-update > 0.075 or unavailable nulls for review, also compare Wilson bounds with alpha. No alpha selection or real domains."

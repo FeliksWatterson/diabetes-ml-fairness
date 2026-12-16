@@ -25,6 +25,7 @@ from .update_evaluation import label_indices, sample_summary
 from .zero_label import fit_pi, fit_em, fit_iw, source_calibration, PREVALENCE_FACTORS
 
 SPEC = ROOT / "protocol_phase2.yaml"
+AMENDMENT = ROOT / "protocol_phase2_1.yaml"
 OUTPUT = OUT / "phase2"
 MODULES = ("phase2_validation", "model_updating", "shift_diagnosis", "zero_label", "update_evaluation",
            "rq1", "rq1_metrics", "study_data", "utils", "phase2_plots")
@@ -60,6 +61,8 @@ def decision_log(path, alpha):
     for level, item in path.candidates.items():
         info[f"{level}_status"] = item.reason or "ok"
         info[f"{level}_ll"] = item.ll
+        info[f"{level}_test_ll"] = path.inference_candidates[level].ll
+        info[f"{level}_test_status"] = path.inference_candidates[level].reason or "ok"
     m2 = path.candidates["M2"]
     info["slope_nonpositive"] = bool(m2.beta[1] <= 0) if m2.available else None
     for i, test in enumerate(decision.tests):
@@ -189,7 +192,7 @@ def family_null(sim, scores, model, design, rep):
 
 
 def identity():
-    files = [PROTOCOL, SPEC, *[ROOT / "src" / f"{m}.py" for m in MODULES]]
+    files = [PROTOCOL, SPEC, AMENDMENT, *[ROOT / "src" / f"{m}.py" for m in MODULES]]
     hashes = {p.relative_to(ROOT).as_posix(): digest(p) for p in files}
     versions = {pkg: version(pkg) for pkg in ["numpy","scipy","pandas","scikit-learn","xgboost","matplotlib","pyarrow","PyYAML"]}
     versions["python"] = platform.python_version()
@@ -199,6 +202,10 @@ def identity():
 
 def run(smoke=False):
     spec = yaml.safe_load(SPEC.read_text(encoding="utf-8"))
+    amendment = yaml.safe_load(AMENDMENT.read_text(encoding="utf-8"))
+    if digest(SPEC) != amendment["parent_sha256"] or amendment["closed_testing"]["representative_seed"] != 42:
+        raise ValueError("Inconsistent amendment")
+    spec["simulation"]["seed"] = amendment["simulation"]["seed"]
     config = yaml.safe_load(PROTOCOL.read_text(encoding="utf-8"))
     if digest(PROTOCOL) != spec["parent_sha256"] or spec["phase"] != 2 or not spec["no_phase3"]:
         raise ValueError("Unexpected protocol")
@@ -215,8 +222,12 @@ def run(smoke=False):
     note(f"synthetic only, smoke={smoke}, id={key}")
     if not smoke:
         marker = OUTPUT / "smoke" / key[:16] / "manifest.json"
-        if not marker.exists() or json.loads(marker.read_text())["identity"] != key:
+        if not marker.exists():
             raise ValueError("Run --smoke for this exact code and protocol first")
+        validation = json.loads(marker.read_text())
+        if (validation["identity"] != key or not validation["smoke"] or
+                any(digest(marker.parent / name) != sha for name, sha in validation["artifacts"].items())):
+            raise ValueError("Inconsistent smoke results")
     bases = {}
     for name, table in integrated_checks(config, spec, bases).items():
         table.to_csv(base / f"{name}.csv", index=False)

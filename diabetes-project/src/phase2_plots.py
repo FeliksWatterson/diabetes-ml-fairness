@@ -2,7 +2,7 @@
 import numpy as np
 import pandas as pd
 from matplotlib.figure import Figure
-from matplotlib.ticker import PercentFormatter
+from matplotlib.ticker import PercentFormatter, MaxNLocator
 
 NAVY, TEAL, ORANGE = "#183652", "#087E79", "#B6481A"
 
@@ -53,7 +53,7 @@ def draw(base):
         bars.text(i*2+.5,-.17,f"M{i} đúng",transform=bars.get_xaxis_transform(), ha="center",fontsize=9)
     finish(fig,base,"closed_testing","Kiểm định đóng trên dữ liệu mô phỏng",
            "RQ2-E03   /   Khoảng Wilson 95% cho tỷ lệ chọn cập nhật trong 1.000 lần M0 đúng. Mỗi cơ chế thay thế có 500 lần.",
-           "ĐL = độc lập. Mỗi hộ có tối đa hai người. Với 25 người theo hộ, quy tắc dự phòng giữ M0 và không thực hiện kiểm định.")
+           "ĐL = độc lập. Mỗi hộ có tối đa hai người. Kiểm định dùng một đại diện ngẫu nhiên mỗi hộ. Ước lượng sau chọn dùng đủ n nhãn.")
 
     zero = pd.read_csv(base / "zero_label.csv")
     shift = pd.read_csv(base / "shift.csv")
@@ -62,6 +62,7 @@ def draw(base):
     fig.subplots_adjust(left=.085,right=.975,bottom=.22,top=.76,wspace=.29)
     data = shift[(shift.model == "LR spline") & (shift.metric == "js") & ~shift.variable.isin(["probability","logit"])].sort_values("value")
     ax.barh(np.arange(len(data)), data.value, color=TEAL, label="Nguồn và đích")
+    ax.xaxis.set_major_locator(MaxNLocator(nbins=4))
     ax.set(yticks=np.arange(len(data)),yticklabels=[{"age":"Tuổi","sex":"Giới","race_ethnicity":"Sắc tộc",
            "bmi":"BMI","smoking_status":"Hút thuốc","physical_activity":"Vận động",
            "heart_attack":"Bệnh tim","stroke":"Đột quỵ"}[s] for s in data.variable], xlabel="Phân kỳ Jensen–Shannon (bit)")
