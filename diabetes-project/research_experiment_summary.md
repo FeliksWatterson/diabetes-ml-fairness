@@ -1,12 +1,23 @@
-# Khi chuyển mô hình dự đoán đái tháo đường từ NHANES sang IFLS5
+# Chuyển và cập nhật mô hình phân loại đái tháo đường hiện mắc từ NHANES sang IFLS5
 
-**Báo cáo Phase 1 · 16/12/2026 · RQ1**
+**Báo cáo khoa học · 17/12/2026**
 
-[Notebook 15](notebooks/15_nhanes_ifls_complete_study.ipynb) · [Protocol đã chạy](results/nhanes_to_ifls/complete_study/configs/protocol.yaml) · [Kiểm toán baseline](NOTEBOOK14_AUDIT.md) · [Nguồn và công thức](REFERENCES.md)
+[Notebook 15](notebooks/15_nhanes_ifls_complete_study.ipynb) · [Kiểm toán và tái lập](AUDIT.md) · [Phương pháp và tài liệu](REFERENCES.md) · [Quyết định](DECISIONS.md)
 
-**Kết quả chính.** Khi giữ cố định mô hình học trên 8.124 người NHANES, AUROC giảm khoảng 0,08 khi đánh giá trên IFLS5. Tổng số ca dự đoán cao hơn số ca ghi nhận, đặc biệt ở nhóm có điểm cao. Trong các lượt giữ lại một nhóm sắc tộc NHANES, mức dự đoán chung có thể lệch rõ dù khoảng tin cậy của thay đổi AUROC vẫn chứa 0. Kết quả chỉ áp dụng cho phân loại đái tháo đường **hiện mắc** trong các mẫu khảo sát đủ điều kiện.
+## Tóm tắt
 
-## RQ1
+Nghiên cứu cắt ngang đánh giá hai họ mô hình trên bốn nhóm NHANES và một mẫu IFLS5. Cả hai giảm AUROC khoảng 0,08 khi chuyển sang IFLS. Với 800 nhãn địa phương, XGBoost sau cập nhật giảm log loss trung bình nhưng chỉ 56% lượt đạt cả hai tiêu chí calibration. LR spline gặp nhiều lỗi ước lượng. Giả lập một nguồn tỷ lệ mắc chính xác giúp sửa mức dự đoán trung bình nhưng không sửa độ dốc. Kết quả chỉ áp dụng cho mẫu đủ điều kiện và quy trình đã thử.
+
+| Câu hỏi | Bằng chứng chính | Kết luận |
+|---|---|---|
+| RQ1 · Chuyển miền | Δ AUROC −0,077 và −0,081, cả hai CI dưới 0 | Cả xếp hạng và calibration suy giảm |
+| RQ2 · Chọn cập nhật | Regret ở 800 nhãn là 0,00913 và 0,00572 | Lợi ích tùy họ mô hình, chưa có ngưỡng để gọi là gần oracle |
+| RQ3 · Ngân sách | Tỷ lệ đạt cao nhất 10% và 56%, yêu cầu 80% | Chưa xác định được n* đến 800 nhãn |
+| RQ4 · Không nhãn | O/E mô phỏng đạt 1,001 và 0,997, slope còn 0,669 và 0,531 | Phải phân biệt tỷ lệ ngoài thực sự với tỷ lệ lấy từ nhãn train |
+
+Khi có hai giá trị, thứ tự là LR spline rồi XGBoost. D1 dùng để phát triển. D2 dùng một lần cho đánh giá Adaptive theo bản khóa. IFLS-test đã xuất hiện trong notebook 14. Không có đoàn hệ xác nhận độc lập thứ hai.
+
+## RQ1 · Suy giảm hiệu năng khi chuyển miền
 
 **Mô hình train trên NHANES mất bao nhiêu discrimination và calibration khi áp dụng cho một quần thể khác?**
 
@@ -98,18 +109,110 @@ Bỏ sắc tộc làm giảm sai số tuyệt đối của intercept 0,3598 ở 
 - Hai khảo sát khác tiêu chí glucose, yêu cầu HbA1c, ngưỡng hút thuốc, môi trường vận động và phạm vi bệnh tim. Vận động thiếu 21,79% ở IFLS5 và 0,23% ở NHANES. Sai khác có thể phản ánh thành phần mẫu, lựa chọn người xét nghiệm hoặc cách đo. Chưa có bằng chứng để phân loại cơ chế dịch chuyển.
 - Từ dữ liệu này, kiểm tra cả intercept lẫn slope là cần thiết trước khi nghiên cứu cập nhật. Chưa thể chỉ định một phương pháp cập nhật, số nhãn tối thiểu hoặc ngưỡng quyết định lâm sàng.
 
-## Phase 2 · Kiểm chứng phương pháp trên dữ liệu giả
+## RQ2 · Lựa chọn mức cập nhật
+
+**Câu hỏi.** Theo từng ngân sách nhãn, pipeline có chọn được mức cập nhật gần với phương án tốt nhất khi nhìn lại không? Giả thuyết dự kiến regret thấp và chuyển dần từ chỉnh intercept sang hiệu chỉnh slope rồi sửa hệ số.
+
+Với z là logit nguồn, M0 giữ xác suất, M1 thêm intercept, M2 ước lượng intercept và hệ số của z. M3 bổ sung các hướng nhận dạng được trong basis LR hoặc tuổi, BMI, giới cho XGBoost. M3 của XGBoost là lớp hiệu chỉnh, không huấn luyện lại cây. Các mô hình lồng nhau sử dụng ước lượng không phạt. Mức tối đa phụ thuộc số đơn vị độc lập và hạng ma trận. M2 cần 50 đơn vị, M3 cần ít nhất 200 và 25 đơn vị mỗi tham số. Đây là quy tắc bảo vệ của nghiên cứu.
+
+Theo [Vergouwe và cộng sự](https://doi.org/10.1002/sim.7179), so từng mức với cùng mô hình đầy đủ khả dụng, dừng khi p ≥ α. Dùng tỷ số hợp lý hoặc kiểm định số ca Poisson–binomial khi chỉ xét M1. Chọn đại diện hộ, giới hạn chiều, kiểm định số ca và sửa XGBoost là các mở rộng. Nếu kiểm định hoặc fit được chọn thất bại, Adaptive quay về M0. Chiến lược cố định lùi đến mức khả dụng. Local-only và Pooled lần lượt học từ n nhãn hoặc gộp với nguồn, mỗi người trọng số 1. Mọi đối chiếu dùng cùng test. Oracle chỉ nhìn lại log loss thấp nhất của các ứng viên đồng ngân sách sau dự đoán. Khi n = 0, xét M0, EM và IW đầy đủ khả dụng. Khi có nhãn, xét M0–M3. Regret bằng loss của chiến lược trừ loss của oracle.
+
+### Kiểm chứng trước khi cập nhật · Kiểm chứng phương pháp trên dữ liệu giả
 
 Với α mô phỏng 5%, [kiểm tra theo họ](results/nhanes_to_ifls/complete_study/phase2/validation/fece03e7925b55aa/family_null.csv) trên 800 người thuộc 600 hộ cho tỷ lệ cập nhật sai khi M0 đúng là 6,6% [5,22%, 8,31%] ở LR và 5,9% [4,60%, 7,54%] ở XGBoost. Khoảng Wilson phản ánh bất định Monte Carlo trong từng thiết kế. Khi M2 đúng ở 400 hộ đôi, 39/500 lần chọn M3. Kết quả cho thấy sai số có thể cao hơn danh nghĩa. Xem [quyết định đổi kiểm định](DECISIONS.md).
 
 Trong một mẫu mô phỏng label shift với tỷ lệ sinh nhãn 22% → 12%, neo đúng tỷ lệ đưa O/E từ 0,609 lên 0,998 với LR và từ 0,614 lên 1,010 với XGBoost. EM ước lượng 13,44% và 14,21%. IW gần như không thay đổi O/E. Không suy rộng sang Indonesia. [Bảng mô phỏng](results/nhanes_to_ifls/complete_study/phase2/validation/fece03e7925b55aa/zero_label.csv).
 
-## Phạm vi các câu hỏi còn lại trên dữ liệu khảo sát
+### Phát triển trên NHANES
 
-| Câu hỏi | Trạng thái | Bằng chứng phải bổ sung |
-|---|---|---|
-| RQ2 | Chưa chạy | Kiểm định thích hợp, D1 development, khóa pipeline, D2 theo ngân sách, regret và đối chứng |
-| RQ3 | Chưa chạy | Learning curve, n*, độ bất định và đối chiếu Riley |
-| RQ4 | Chưa chạy | Các phương pháp U0, giả định, recovery và độ nhạy prevalence |
+[Notebook 15](notebooks/15_nhanes_ifls_complete_study.ipynb) · [Kết quả D1](results/nhanes_to_ifls/complete_study/rq2/d1/) · [Cấu hình khóa](results/nhanes_to_ifls/complete_study/rq2/d1/pipeline_v1.json)
 
-Phần thảo luận liên RQ và kết luận toàn nghiên cứu dành cho Phase 6. [Tiến độ và hướng dẫn tái lập](PROGRESS.md).
+**Câu hỏi.** Khi thay đổi số nhãn tại đích, lựa chọn bằng kiểm định đóng gần oracle đến đâu? Có thể cải thiện calibration khi chưa có nhãn không? Giả thuyết ban đầu dự kiến regret nhỏ và mức cập nhật tăng theo n.
+
+**Thiết kế.** Giữ lại lần lượt White NH, Black NH, Hispanic và Other. LR spline và XGBoost học trên ba nhóm khác. Mỗi nhóm có 100 hoán vị độc lập với nhãn trong tập train, lấy các tiền tố lồng nhau. Cùng test cho mọi chiến lược. Không dùng trọng số khảo sát. Cả bốn nhóm nằm trong NHANES và cùng tham gia chọn cấu hình. Bỏ từng nhóm chỉ đánh giá độ ổn định của tuning.
+
+**Kết quả D1.** Chọn α = 0,025 ở 3/4 lần bỏ một nhóm. Khi bỏ White NH, α = 0,01 thắng. M0 là mặc định khi chưa có nhãn. EM gặp nghiệm biên ở Other và IW thiếu hỗ trợ sắc tộc ở cả bốn nhóm.
+
+Trong 4.800 lượt có nhãn, log loss trung bình của pipeline là 0,42184, thấp hơn M0 (0,42461), cao hơn M1 cố định (0,42052) và mô hình gộp (0,41855). Regret trung bình 0,00613, trung vị 0,00109, P95 0,02832 và tối đa 0,58384. Có 32,65% lượt đạt cùng loss với oracle trong sai số 10⁻¹². Chưa có ngưỡng để kết luận regret nhỏ.
+
+Ở n = 25, pipeline giữ M0 trong 770/800 lượt. Đến n = 800, M0 vẫn chiếm 402/800 lượt, M1 tăng lên 338, M2 và M3 lần lượt là 14 và 46. Dữ liệu chưa ủng hộ giả thuyết M1 chiếm đa số khi ít nhãn. α đã qua lựa chọn nên không suy ra kiểm soát sai số loại I danh nghĩa.
+
+**Độ bất định.** IQR regret 0,00587, P90 0,01983. Cực đại ở White NH, LR spline, n = 50, lượt 68 có 11 ca dương. M2 giữ AUROC 0,807 nhưng slope calibration trên test chỉ 0,174. Giữ lượt này trong phân tích. Bốn mẫu một lớp làm Adaptive lùi về M0 và Local-only không fit được. Dải 10–90% phản ánh biến thiên mẫu nhãn trên test cố định. Các lần n = 0 trùng nhau.
+
+**Không nhãn.** Domain AUROC bằng 1 do nhóm phân chia theo sắc tộc. Không thể kết luận cơ chế shift từ kết quả này. EM tăng log loss ở 6 tổ hợp khả dụng. Ví dụ White NH với LR tăng 0,245 (CI 95% ghép cặp 0,216 đến 0,273), Hispanic với XGBoost tăng 0,003 (−0,010 đến 0,015). Dùng 1.000 bootstrap cá nhân, cố định mô hình. Xem [CI và độ nhạy](results/nhanes_to_ifls/complete_study/rq2/d1/zero.csv) và [phục hồi calibration](results/nhanes_to_ifls/complete_study/rq2/d1/recovery.csv). Không có tỷ lệ hiện mắc ngoài khảo sát. Đầu vào mô phỏng ±20% quanh tỷ lệ train và IW bỏ sắc tộc khỏi bước ước lượng trọng số không tham gia chọn mặc định.
+
+### RQ2-E09 · Đánh giá trên IFLS5
+
+[Hiệu năng](results/nhanes_to_ifls/complete_study/rq2/d2/summary.csv) · [So sánh ghép cặp](results/nhanes_to_ifls/complete_study/rq2/d2/paired_ci.csv) · [Lựa chọn](results/nhanes_to_ifls/complete_study/rq2/d2/selection.csv) · [Thất bại](results/nhanes_to_ifls/complete_study/rq2/d2/availability.csv)
+
+**Câu hỏi và giả thuyết.** Pipeline khóa từ NHANES có tiến gần oracle khi chuyển sang Indonesia? Dự kiến ít nhãn chủ yếu chỉnh intercept, sau đó tăng dần độ phức tạp.
+
+**Thiết kế.** 10.832 người NHANES làm nguồn. Hai họ dùng cùng 100 hoán vị của 4.678 người train đích ở bảy ngân sách. Kiểm định trên một người mỗi hộ, fit trên toàn bộ nhãn được cấp. Cùng 1.560 người test thuộc 942 hộ, 152 ca. Baseline IFLS từng được xem ở RQ1. Không chọn lại cấu hình. P10–P90 qua lượt rút nhãn, CI percentile từ 1.000 mẫu hộ ghép cặp trên test cho log loss, Brier và regret. Không sử dụng trọng số khảo sát.
+
+**Kết quả D2.** Với 25 nhãn, cả hai họ đều giữ M0 trong 100/100 lượt. Với 50 nhãn, log loss trung bình tăng so với M0 ở cả hai họ. Giả thuyết M1 chiếm ưu thế khi ít nhãn chưa được ủng hộ.
+
+Ở 800 nhãn, XGBoost chọn M2 trong 65 lượt và M3 trong 25 lượt. Log loss giảm từ 0,31799 xuống 0,29713, chênh lệch −0,02086 (CI 95% −0,02906 đến −0,01166). O/E trung bình chuyển từ 0,715 lên 1,008. M3 cố định vẫn có log loss thấp hơn Adaptive trung bình 0,00568. Regret trung bình là 0,00572, đạt cùng loss với oracle ở 26% lượt.
+
+LR spline ở 800 nhãn có log loss 0,30377 so với 0,30513 của M0. Chênh lệch −0,00136 (CI 95% −0,00262 đến +0,00002) chưa cho thấy cải thiện rõ. Trong 82 lần giữ M0, 67 lần mô hình đầy đủ bị phân tách và 7 lần ma trận thông tin kém điều kiện. Regret trung bình 0,00913, trùng oracle ở 3% lượt.
+
+**Trả lời RQ2.** Lợi ích phụ thuộc họ mô hình và số nhãn. Không có ngưỡng định trước để kết luận regret nhỏ. Các khoảng theo hộ có điều kiện trên các lượt fit, chưa hiệu chỉnh đa so sánh. Kết quả phản ánh một tập test IFLS5 duy nhất. Giữ nguyên pipeline-v1.
+
+![Hiệu năng, regret, tỷ lệ thành công và fallback](results/nhanes_to_ifls/complete_study/audit/ifls.png)
+
+**Hình tổng hợp.** Mỗi điểm tóm tắt 100 lượt trên một tập test. Ở ô A, giá trị âm có lợi cho Adaptive. Thanh sai số là CI 95% theo hộ có điều kiện trên các mô hình đã fit. Ở ô C, đường đứt là yêu cầu 80%. [Số liệu hình](results/nhanes_to_ifls/complete_study/audit/ifls.csv)
+
+### Answer to RQ2
+
+Ở 800 nhãn, CI 95% của regret là 0,00362–0,01472 cho LR và 0,00314–0,00856 cho XGBoost, tính lại oracle trong từng mẫu hộ. XGBoost tốt hơn M0 về log loss nhưng kém M3 cố định 0,00568 (CI 0,00288–0,00854). LR gặp nhiều fallback. Với 25 nhãn cả hai luôn giữ M0. Dữ liệu không ủng hộ dự đoán M1 sẽ chiếm ưu thế ở ngân sách thấp. Không thể kết luận gần tối ưu từ một giá trị regret khi thiếu ngưỡng định trước. Phân tích nhiều ngân sách mang tính thăm dò.
+
+## RQ3 · Nhu cầu nhãn và độ chính xác kiểm định
+
+[Hình 3](results/nhanes_to_ifls/complete_study/rq3/figure3.png) · [Độ ổn định n*](results/nhanes_to_ifls/complete_study/rq3/stability.csv) · [Riley](results/nhanes_to_ifls/complete_study/rq3/riley.csv) · [Zero-label và CI](results/nhanes_to_ifls/complete_study/rq4/metrics.csv) · [Độ nhạy](results/nhanes_to_ifls/complete_study/rq4/sensitivity.csv)
+
+**RQ3-E01–E03. Cần ít nhất bao nhiêu nhãn địa phương để calibration đạt tiêu chí?** Giả thuyết là calibration cần ít nhãn hơn discrimination. Mỗi ngân sách có 100 lượt Adaptive. Thành công cần đồng thời O/E trong [0,9; 1,1] và slope trong [0,8; 1,2]. n* là mức đầu tiên đạt ít nhất 80%. Tiêu chí phân biệt riêng dùng mức tăng AUROC ≥ 0,01 so với M0 trong ít nhất 80% lượt. Đây là tiêu chí ổn định thăm dò. Fallback tính trượt, kể cả khi M0 thay thế có chỉ số tốt. Quyết định hợp lệ giữ M0 vẫn được đánh giá.
+
+Trên D1, Black NH đạt ngay ở n = 0 cho cả hai họ, Hispanic chỉ đạt với LR. White NH đạt tại 800 (81% LR, 86% XGBoost), Other chưa đạt. Xác suất không đạt qua 10.000 mẫu bootstrap lượt lặp ở White NH lần lượt là 33,82% và 3,51%. Giữ chung chỉ số lượt qua các mức n để bảo toàn cấu trúc lồng nhau.
+
+### Answer to RQ3
+
+**IFLS5 chưa đạt n* trong phạm vi n ≤ 800 ở cả hai họ.** LR đạt cao nhất 10% tại 400 rồi giảm còn 2% tại 800 (74 lượt fallback). XGBoost đạt 56% tại 800, khoảng Wilson 95% 46,2–65,3%. Đòi hỏi duy trì ở mọi mức lớn hơn cũng không đạt. Cả 10.000 mẫu bootstrap lượt lặp đều chưa đạt. Wilson chỉ mô tả bất định Monte Carlo trên cùng test. Ở n = 0 chỉ có một quyết định xác định. Tỷ lệ tăng AUROC ≥ 0,01 cao nhất là 0% và 25%. Không thể xếp thứ tự hai nhu cầu nhãn hay ngoại suy ra ngoài lưới.
+
+**Độ nhạy theo hộ.** Không lưu xác suất cá nhân của mọi lượt. Với M0 dùng lại điểm nguồn tái tạo. Với M1/M2, suy ra hệ số biến đổi logit từ tỷ số slope rồi tìm offset theo O/E đã lưu, chỉ giữ khi khớp cả 10 chỉ số trong 10⁻⁷ và không bị clipping. Chỉ dùng để kiểm tra hậu nghiệm. Trong mỗi mẫu hộ, tính lại O/E và chia slope M0 cho hệ số biến đổi. Với M3 và các lượt không khôi phục được, xét hai cận trượt hết hoặc đạt hết. Ngay cả cận trên cũng không có mẫu nào trong 1.000 lần lấy lại hộ đạt 80% tại bất kỳ n nào. Đây là phân tích cận có điều kiện trên mẫu nhãn, không phải bootstrap đầy đủ toàn quy trình.
+
+**RQ3-E04. Riley 2021.** n* đếm nhãn cập nhật. Riley N đếm người cần để ước lượng hiệu năng khi kiểm định ngoài. Dùng M0, tỷ lệ 152/1.560, phân phối logit thực nghiệm và hiệu năng đã quan sát để đối chiếu hậu nghiệm. Protocol ban đầu nêu độ rộng toàn phần CI 95% lần lượt 0,2 cho O/E, 0,2 cho slope, 0,1 cho AUROC. Kiểm chứng công thức sau D2. Không coi đây là thiết kế tiền cứu hoặc cỡ mẫu đã hiệu chỉnh phụ thuộc hộ.
+
+Với O/E, đảo độ rộng CI trên thang log liên tục. Với slope, dùng thông tin Fisher sau khi loại intercept, trọng số p(1−p) theo đường calibration quan sát. Với AUROC, giải bất đẳng thức độ rộng CI như trong pmvalsampsize. Lấy trần từng N và chọn giá trị lớn nhất. Thứ tự O/E, slope, AUROC cho LR là 1.884, 4.024, 1.134 và XGBoost là 1.832, 2.718, 1.177. Slope quyết định tổng N ở cả hai họ, khoảng 392 và 265 ca. Nếu đặt intercept = 0 và slope = 1 riêng cho tính thông tin như mã gói, N tương ứng là 4.383 và 3.605.
+
+Ví dụ pmvalsampsize với tỷ lệ 0,018, AUROC 0,8, logit chuẩn trung bình −5, SD 2,5 và độ rộng O/E bằng 1 cho 905, 4.544, 4.252. Dùng bước SE 0,0001 khớp 905 (đảo liên tục cho 906). Tích phân Gauss–Hermite cho 4.554 thay vì 4.544 mô phỏng, lệch 0,22%. AUROC khớp 4.252. [Riley và cộng sự](https://doi.org/10.1002/sim.9025) · [Mã tính](https://github.com/cran/pmvalsampsize/blob/master/R/pmvalsampsize_bin.R) · [Ví dụ](https://pmvalsampsize.readthedocs.io/en/latest/example.html).
+
+![Hình 3](results/nhanes_to_ifls/complete_study/rq3/figure3.png)
+
+## RQ4 · Cập nhật không nhãn
+
+**RQ4-E01–E05. Khi chưa có nhãn nào (n = 0), các cách cập nhật không dùng nhãn sửa được bao nhiêu?** Giả thuyết neo theo tỷ lệ mắc đã biết sửa được phần lớn sai lệch mức dự đoán trung bình và IW giúp ít. Dùng lại bảng D1, điểm và chẩn đoán D2. Do thiếu xác suất cá nhân, tái tạo riêng M0 và IW từ nhãn nguồn, kiểm tra khớp 10 chỉ số đã lưu trước khi báo cáo. Không chạy lại Adaptive. Không có tỷ lệ mắc độc lập. U0-π mô phỏng dùng tỷ lệ tổng hợp từ nhãn train đích, không dùng nhãn test để neo. Dịch intercept sao cho xác suất trung bình trên X train đích bằng đầu vào. Đánh giá trên test, CI 95% ghép cặp từ 1.000 mẫu cá nhân NHANES hoặc hộ IFLS, giữ nguyên dự đoán.
+
+**Không có tỷ lệ ngoài.** EM cần xác suất nguồn được hiệu chuẩn và phân phối X trong từng lớp ổn định. O/E nội bộ nguồn cho hai họ gần 1 (1,011 và 1,017), slope 0,964 và 0,930. EM gặp nghiệm biên trên IFLS và Other. Ở sáu tổ hợp D1 khả dụng, log loss đều tăng. IW giả định có hỗ trợ chung và P(Y|X) ổn định. Hồi quy logistic phân miền 5 fold, giữ hộ cùng fold, hiệu chỉnh tỷ số cỡ mẫu, chặn trọng số trong [0,05; 20] rồi chuẩn hóa trung bình 1. D1 thiếu hỗ trợ sắc tộc. IW bỏ sắc tộc ở bước tính trọng số chỉ là độ nhạy. IFLS có AUC phân miền 0,953, 83,1% trọng số bị chặn, ESS khoảng 1.194/10.832. Log loss tăng 0,01607 ở LR (CI 0,01072 đến 0,02110) và 0,01026 ở XGBoost (0,00165 đến 0,01897). Không có bằng chứng nên thay mặc định M0.
+
+**Khi có tỷ lệ mô phỏng.** O/E trên D1 nằm trong 0,965–1,032 khi dùng đúng tỷ lệ train. Trên IFLS, 455/4.678 ≈ 9,73% đưa O/E từ 0,725 lên 1,001 và từ 0,715 lên 0,997. Sai số tuyệt đối log(O/E) giảm 99,75% và 99,15%. Recovery là mức giảm chia sai số ban đầu, chỉ báo giảm tuyệt đối nếu mẫu số ≤ 10⁻⁶. Log loss giảm 0,00728 và 0,00834. AUROC không đổi, slope vẫn là 0,669 và 0,531. Với đầu vào thấp hơn 20% tương đối, O/E lần lượt 1,254 và 1,248. Cao hơn 20% cho 0,832 và 0,830. Như vậy lợi ích phụ thuộc độ chính xác của tỷ lệ cung cấp và chưa khắc phục được slope.
+
+![Độ nhạy O/E](results/nhanes_to_ifls/complete_study/rq4/o_e.png)
+
+### Answer to RQ4
+
+Không có nguồn prevalence độc lập trong nghiên cứu. [EM](https://doi.org/10.1162/089976602753284446) và [IW](https://www.jmlr.org/papers/v8/sugiyama07a.html) không cho thấy cải thiện nhất quán. Khi neo bằng tỷ lệ train mô phỏng, CI 95% của chênh lệch log loss so với M0 là −0,01330 đến −0,00088 và −0,01497 đến −0,00115. Các CI này giữ cố định đầu vào prevalence. Chúng không bao gồm sai số ước lượng tỷ lệ ngoài.
+
+## Thảo luận liên RQ
+
+RQ1 cho thấy đồng thời lệch mức dự đoán trung bình và lệch slope. Điều đó giải thích giới hạn của hiệu chỉnh chỉ dịch intercept ở RQ4. RQ2 và RQ3 cho thấy giảm log loss trung bình không bảo đảm đạt calibration trong từng mẫu nhãn. Ví dụ XGBoost ở 400 nhãn có O/E trung bình 1,002 nhưng chỉ 30/100 lượt đạt cả hai mục tiêu. Tỷ lệ đạt giảm của LR ở 800 nhãn đi cùng việc mô hình đầy đủ thường không ước lượng được. Không thể suy ra nhãn bổ sung gây hại.
+
+### Giới hạn phương pháp
+
+Tập đích đã được xem ở bước baseline. Các miền D1 chia sẻ nguồn và các ngân sách dùng mẫu lồng nhau. Không diễn giải 100 lượt như 100 nghiên cứu độc lập. Bootstrap hộ chỉ xử lý một phần thiết kế khảo sát. Không có trọng số dân số, hiệu chỉnh đa so sánh hay tái huấn luyện trong CI test. Định nghĩa nhãn, điều kiện có HbA1c và phép ánh xạ biến khác nhau. Đối chiếu Riley dùng giả định quan sát độc lập, kiểm chứng sau D2. Phân tích hộ của n* là cận do thiếu dự đoán cá nhân. Kết quả không xác lập cơ chế shift hoặc quan hệ nhân quả.
+
+### Hàm ý và hướng tiếp theo
+
+Báo cáo cả O/E, slope, log loss và tần suất fallback khi đánh giá chuyển miền. Trong nghiên cứu tiếp theo, cần đăng ký trước ngưỡng regret, đánh giá phiên bản có xử lý phân tách trên dữ liệu phát triển mới, thu thập prevalence độc lập cùng định nghĩa bệnh và xác nhận trên đoàn hệ chưa từng xem. Cần khảo sát tác động của trọng số và phụ thuộc hộ trước khi suy rộng. Không thay đổi pipeline-v1 theo kết quả IFLS.
+
+### Kết luận
+
+Cập nhật có thể cải thiện chất lượng xác suất trong một số điều kiện. Chưa có bằng chứng rằng một trong hai họ đạt calibration ổn định ở ngân sách đã thử. Không dùng kết quả này để ấn định một số nhãn tối thiểu cho triển khai lâm sàng.

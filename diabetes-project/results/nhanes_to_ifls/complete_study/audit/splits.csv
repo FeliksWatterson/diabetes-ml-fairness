@@ -1,0 +1,6 @@
+target,source,train,test,overlap_people,overlap_households,verified_draws
+White NH,7199,2724,909,0,,1400
+Black NH,8473,1769,590,0,,1400
+Hispanic,7871,2220,741,0,,1400
+Other,8953,1409,470,0,,1400
+IFLS5,10832,4678,1560,0,0.0,1400

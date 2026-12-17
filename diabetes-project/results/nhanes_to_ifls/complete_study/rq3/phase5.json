@@ -1,0 +1,49 @@
+{
+  "files": {
+    "results/nhanes_to_ifls/complete_study/rq1/internal_validation.csv": "055b6a6296bd4c83a30f0314ddf840865e33f6c7817a27985751a1c54107bda4",
+    "results/nhanes_to_ifls/complete_study/rq3/budgets.csv": "39efc157e09e02e58b836fad23b059073e39bf2342368adf2983b2af05f777b6",
+    "results/nhanes_to_ifls/complete_study/rq3/comparison.csv": "725e6dd71d6c5143e6384c99358d1c5771e0e0b0d722b6374c6e807f833d3a5c",
+    "results/nhanes_to_ifls/complete_study/rq3/draws.parquet": "6734f884aa1f960340b919f9ca20d11c26626b6bde1fd1998c2af86102c18804",
+    "results/nhanes_to_ifls/complete_study/rq3/example.json": "ed34efa9bf49bd761d5c148132e0b1cf39a640cd0cf6290141e35fde2c4f0746",
+    "results/nhanes_to_ifls/complete_study/rq3/figure3.pdf": "2179be2ec821eafc3888efd8e26f3a5e928d662a09a98cdb1034a4cf4cb179f7",
+    "results/nhanes_to_ifls/complete_study/rq3/figure3.png": "8912995afb564c401af4089645b3c3f3de87ce4df46a71311574bd1923f1833d",
+    "results/nhanes_to_ifls/complete_study/rq3/gain.pdf": "5402a15207a2a46cda3bf4c1097a60c5365ec4fde941e56386a785077b4e9394",
+    "results/nhanes_to_ifls/complete_study/rq3/gain.png": "40ba797f0803332084dd0c14a1cba30a490a38193ab1378c88acc392b421c187",
+    "results/nhanes_to_ifls/complete_study/rq3/household_bounds.csv": "a07e6ca978b828a30704a74840bf364a4b972614f037d792ba9c6179691ca875",
+    "results/nhanes_to_ifls/complete_study/rq3/riley.csv": "756d53b95fce9fe105a2752eea7b61c392bb258bacd171edb538bceb199080f6",
+    "results/nhanes_to_ifls/complete_study/rq3/stability.csv": "72c6818360b64b2980e8c55936d69154d6d7c7001197752b8521534004e60118",
+    "results/nhanes_to_ifls/complete_study/rq3/success.csv": "61303ade223fa3f601c457c205a7851c858cfff9f0a13683cda8fcc12ef8c195",
+    "results/nhanes_to_ifls/complete_study/rq4/bins.csv": "c18de88494ea6651e16931a6cde769820fb20b4dc736aa2bc4855b46c7ef772c",
+    "results/nhanes_to_ifls/complete_study/rq4/calibration.pdf": "ab8a75ebdfb98cba46e92f36e0e0824b0cd50bcf38fccc0dfe082a7a35e7dc34",
+    "results/nhanes_to_ifls/complete_study/rq4/calibration.png": "58a84a10aaaa172b94d4c62c8fe0bec44751c960651179feea823d377af82949",
+    "results/nhanes_to_ifls/complete_study/rq4/comparison.csv": "a9e784795502694ca2215fc08a46576edc4bf73f78f7352d2a082e52e344aef2",
+    "results/nhanes_to_ifls/complete_study/rq4/diagnostics.csv": "aa963086a7d96c3d8b7caa544ff1afb07200e9fa85c7fd73593f2fe7e7f938d1",
+    "results/nhanes_to_ifls/complete_study/rq4/log_loss.pdf": "62be5b605755a4e6797d9009e6da6036d2c77d3f344f39c47008b243a0f10904",
+    "results/nhanes_to_ifls/complete_study/rq4/log_loss.png": "eb2df0d72e304ebf322c404f092aa92122182a44fdc36a83d0f6547c846d30f8",
+    "results/nhanes_to_ifls/complete_study/rq4/metrics.csv": "f843661508df6b6e03b4cb6d465bc04dc6c54b29619aee39a1635f5b01219e5c",
+    "results/nhanes_to_ifls/complete_study/rq4/o_e.pdf": "bb7082f70e10229e276deda0917555c530a0b5dbd4006fb8b02631f790235b5c",
+    "results/nhanes_to_ifls/complete_study/rq4/o_e.png": "18f814f5e373020513b3c8f396a60a3b393c232051b624a307d419102b13dede",
+    "results/nhanes_to_ifls/complete_study/rq4/recovery.csv": "c922d4e5400df8645e4f5516add3bb1608b6cc50a4159fff0ec666c87c65c8ee",
+    "results/nhanes_to_ifls/complete_study/rq4/sensitivity.csv": "0108f9c8562b11596b72d0df66e973b97830da21554681c0160b328d3693f6a5",
+    "src/rq34.py": "a0c5fe31c3abc7b96e7ae9cc243673a32bc7f3664da8eeea9250f6e87cb9a2ed",
+    "src/rq34_report.py": "156f7424cb43626242cb8f2ad32ca710eb79dd63f261a731664e57a74fd26c79"
+  },
+  "pipeline_hash": "d7fd5bb5ceeca9232a1a30afe3ae7d61b29b30e4bfce8947fcec70f55efa0861",
+  "utc": "2026-12-17T05:25:38.914156+00:00",
+  "riley_check": {
+    "reference": {
+      "oe_package": 905,
+      "slope": 4544,
+      "auroc": 4252
+    },
+    "quadrature": {
+      "oe": 906,
+      "oe_package": 905,
+      "slope": 4554,
+      "auroc": 4252
+    }
+  },
+  "seed": 42,
+  "paired_repetition_draws": 10000,
+  "household_draws": 1000
+}

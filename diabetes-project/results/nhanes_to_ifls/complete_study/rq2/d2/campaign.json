@@ -1,0 +1,18 @@
+{
+  "pipeline_hash": "d7fd5bb5ceeca9232a1a30afe3ae7d61b29b30e4bfce8947fcec70f55efa0861",
+  "runner": "168547ea38d7b3bc19a62c915bfb2d654f4227e6efbdb94a58059f462daffe76",
+  "sources": {
+    "data/processed/nhanes_2015_2018.parquet": "826343c606786bea11080a266d06793bfa5e5399b483f8fcb29952c81d730fa5",
+    "data/raw/ifls/2014-2015/b3b_cov.dta": "cf919bca3c9dd0d37a2cf683c73886e792f9f556de3e97af6800d9a20ede3377",
+    "data/raw/ifls/2014-2015/bk_ar1.dta": "c2a6717bfa4e61cd4596c7f0fca50565001fcd14c24fa69c99db37bae96d9310",
+    "data/raw/ifls/2014-2015/bus_us.dta": "c6458083ddbacc707e3bd7eef2a5658a8b3398ee2b91fbaeed4b6c807d6a648d",
+    "data/raw/ifls/2014-2015/b3b_km.dta": "f24a12f48698603e63cd5244695a7ee9a9021ebc4d2380157763fc05d06dd5c1",
+    "data/raw/ifls/2014-2015/b3b_cd3.dta": "5eb246dff6e538b78158bba6a5f5afb52772ddf79ee3011ed7f5d689aee15f3c",
+    "data/raw/ifls/2014-2015/b3b_kk2.dta": "7b73c0e608a79afea476b73d3c916c6555a36d4d1c441698a4d0068f0469c50f",
+    "data/raw/ifls/2014-2015/dbs_ifls5_public_use.dta": "8199b29eaae49b3a069acc9ef0552b9bb23113e30f35c877313a4294fe499dc6"
+  },
+  "split": "895850ad684513b018865ce07e8adb98bd6f9da824be74b272a55a851dd9ae0d",
+  "manifest": "abcce9a759dbc8534ebbd4404789505051b35ff2e9e60bb737b0ee36cab5a096",
+  "domain_index": 4,
+  "bootstrap": "1000 paired test household draws, seed 42; fixed fits; log loss, Brier"
+}

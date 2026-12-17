@@ -1,5 +1,32 @@
 # Trạng thái nghiên cứu
 
+## 2026-12-17 · Phase 6 · Đã hoàn tất kiểm toán nội bộ
+
+Đọc [AUDIT.md](AUDIT.md) và [báo cáo theo RQ](research_experiment_summary.md). Các mục cũ phía dưới là lịch sử. Có kết quả trực tiếp cho cả bốn RQ. Chưa có kiểm chứng ở đoàn hệ mới. Giữ nguyên pipeline-v1, không chạy lại chiến dịch D2.
+
+- 57/57 kiểm thử đạt. Chạy lại RQ1 độc lập khớp 33 tệp từng byte. Đối chiếu 7.000 mẫu nhãn, 25.400 quyết định và 25 cặp hình. Chạy lại toàn bộ notebook 15 ở chế độ đọc kết quả, 51 cell và 76 output.
+- Thêm src/audit_study.py, tests/test_audit_study.py, requirements-study.txt và [đầu ra kiểm toán](results/nhanes_to_ifls/complete_study/audit/). Cách tái lập, cache cục bộ, ba notebook cũ rỗng, giới hạn D2 và phân tích cận được ghi trong AUDIT.md. Không phát hiện rò rỉ nhãn trong luồng đã kiểm tra.
+
+## 2026-12-17 · Hoàn tất Phase 5, dừng trước Phase 6
+
+Đã xác minh D1/D2 trước và sau phân tích. Hash pipeline-v1 vẫn là `d7fd5bb5ceeca9232a1a30afe3ae7d61b29b30e4bfce8947fcec70f55efa0861`. Không tuning, không chạy lại D2. [RQ3](results/nhanes_to_ifls/complete_study/rq3/) và [RQ4](results/nhanes_to_ifls/complete_study/rq4/) có bảng, PNG/PDF và [manifest](results/nhanes_to_ifls/complete_study/rq3/phase5.json). IFLS chưa đạt n* đến 800. Riley N tham khảo 4.024 và 2.718. Neo tỷ lệ mô phỏng sửa O/E nhưng không sửa slope.
+
+Từ diabetes-project, Python ../.venv312 chạy lần lượt `-m src.rq34`, `-m src.rq34_report`, `-m unittest discover -s tests`. Đã đạt 56/56 test. Notebook 15 có 49 cell, chạy riêng 9 cell Phase 5 mới với 15 output. Cần dữ liệu gốc để tái tạo riêng điểm nguồn và IW do không lưu dự đoán cá nhân. Độ nhạy bootstrap hộ cho n* là phân tích cận. Chi tiết ở DECISIONS.md và research_experiment_summary.md. Chưa thực hiện kiểm toán cuối Phase 6.
+
+## 2026-12-17 · Phase 4 hoàn tất, dừng sau D2
+
+Một chiến dịch [D2](results/nhanes_to_ifls/complete_study/rq2/d2/) đã hoàn thành. Không tuning IFLS. Giữ nguyên hash D1 `d7fd5bb5ceeca9232a1a30afe3ae7d61b29b30e4bfce8947fcec70f55efa0861`. Xác minh bốn YAML, mã, môi trường, bằng chứng chọn cấu hình, tám nguồn dữ liệu và manifest chia mẫu. Đã so khớp 40 giá trị M0 và Target-trained với RQ1-E01. 20 lô, 1.400 lượt, 13.000 dòng metrics, 52/52 test đạt. Notebook 15 có 40 cell sau khi chạy riêng 7 cell D2 mới (11 output).
+
+Dùng ../.venv312 chạy `python -m src.d2_report` để xác minh báo cáo hoặc `python -m unittest discover -s tests`. Không chạy chiến dịch mới. src/d2.py chỉ xác minh khi đã có complete.json và cần bộ nhớ đệm batches tại máy chạy. Không đưa các lô tạm lên Git. Bản tổng hợp lưu đầy đủ metrics, decisions, samples từng lượt và CI theo hộ. Chưa bắt đầu RQ3 hay chiến dịch RQ4 riêng.
+
+## 2026-12-17 · Phase 3 hoàn tất, dừng trước D2
+
+- [Bản khóa](results/nhanes_to_ifls/complete_study/rq2/d1/pipeline_v1.json) lúc 04:47:06 UTC, α = 0,025, n = 0 dùng M0. SHA-256 chuẩn hóa `d7fd5bb5ceeca9232a1a30afe3ae7d61b29b30e4bfce8947fcec70f55efa0861`. Không chọn lại trên IFLS. D2 chưa bắt đầu.
+- [Thư mục D1](results/nhanes_to_ifls/complete_study/rq2/d1/) có 80 lô đã xác minh, 5.600 lượt, 24.000 quyết định, 52.000 dòng metrics. Chạy chính 645 giây. Đã đối chiếu 160 giá trị RQ1-E01, kiểm tra mẫu chung và phát lại quyết định từ p-value. Smoke ban đầu lỗi trùng n_labels, đã sửa và chạy lại trước full. Khi đối chiếu đã lọc riêng E01 để loại Source-dev của E02.
+- 49/49 test đạt. Notebook 15 hiện 33 cell. Đã chạy riêng 9 cell D1 mới với 18 output. Giữ nguyên các checkpoint trước như nhật ký lịch sử.
+- Từ diabetes-project dùng ../.venv312 chạy `python -m src.d1_finalize` để xác minh bản khóa và `python -m unittest discover -s tests` để đối chiếu hash đã ghim. Nếu tái lập, dùng bản sao riêng chưa có thư mục rq2/d1, chạy `python -m src.d1 --smoke`, `python -m src.d1` rồi `python -m src.d1_finalize`. Bản tái lập có giờ khóa mới nên hash khác. Không thay bản gốc. Các lô tạm được bỏ qua trong Git, Parquet tổng hợp giữ từng lần lặp.
+- Chỉ khi có yêu cầu tiếp theo mới triển khai D2. Phải kiểm tra bản khóa trước khi chạy, giữ quy tắc hộ v2.1. Chưa trả lời khả năng khái quát ngoài quốc gia.
+
 ## 2026-12-17 · checkpoint Phase 2
 
 Đã hoàn thành triển khai và kiểm tra trên dữ liệu giả. **Dừng trước Phase 3.** Không dùng nhãn khảo sát cho các thử nghiệm cập nhật. Chưa chọn α, mặc định n=0 hay khóa pipeline-v1.

@@ -1,5 +1,31 @@
 # Nhật ký quyết định phương pháp
 
+## 2026-12-17 · Phase 6 · Kiểm toán
+
+Không sửa protocol, bản khóa hoặc quyết định D2 sau khi xem kết quả. RQ1 được tái lập riêng. D1 được tính lại lựa chọn từ log, D2 chỉ đối chiếu. Kiểm thử âm dùng dữ liệu giả. Chuẩn hóa quy tắc checkout xuống dòng cho các tệp băm, không thay nội dung bản khóa. Lần kiểm tra đầu cần phân biệt summary D2 chỉ có một đích và các tệp 10–12 trống. Đã xử lý trong mã kiểm toán, không ghi thêm kết quả vào notebook lịch sử.
+
+Phân biệt giới hạn xác nhận độc lập với rò rỉ nhãn trực tiếp. IFLS-test từng được xem. Không dùng từ “gần tối ưu” khi chưa có ngưỡng regret. Giữ giới hạn của Riley, bootstrap hộ và tỷ lệ oracle trong kết luận.
+
+## 2026-12-17 · Phase 5 · RQ3–4
+
+Áp dụng tiêu chí trong protocol.yaml, không sửa YAML đã khóa. D2 chính, D1 mô tả. Mọi fallback tính trượt. Wilson 95% với 100 lượt, n = 0 xác định. Bootstrap 10.000 lần dùng chung chỉ số lượt qua n, seed 42. Phân tích hộ riêng giữ nguyên mẫu nhãn, 1.000 mẫu seed 42. Hệ số logit M2 khôi phục bằng slope M0 chia slope M2 trên cùng test khi phép biến đổi affine không clipping. M1 có hệ số 1. Kiểm tra khớp mọi metric. Xét cận cho phần còn thiếu. Đây chỉ là phân tích sau đánh giá, không dùng hệ số khôi phục để dự đoán mới.
+
+Riley dùng độ rộng ghi trong protocol, kiểm chứng hậu nghiệm. Tách giả định quan sát và giả định của gói, không hiệu chỉnh design effect hộ. D1 dùng lại toàn bộ zero-label. IFLS giữ nguyên chẩn đoán EM, IW, tái tạo M0 và IW từ nguồn để tính CI và đường calibration, kiểm tra sai số tối đa 10⁻⁹ so với D2. Tỷ lệ train chỉ mô phỏng, năm mức cố định, không chọn mức từ test. Không có thay đổi pipeline.
+
+## 2026-12-17 · D2 duy nhất
+
+Dùng thứ tự miền của split_domains (IFLS5 có chỉ số 4), SeedSequence [42, 4, repetition]. Áp dụng α 0,025, n=0 dùng M0, quy tắc hộ v2.1. Khóa kiểm tra trước và sau đợt chạy. Không thay ngưỡng, biến, baseline hoặc fallback theo IFLS. EM và IW đầy đủ chỉ tham gia oracle không nhãn khi khả dụng. Không dùng prevalence đích để chỉnh mô hình.
+
+Dùng 1.000 mẫu hộ ghép cặp seed 42 cho log loss, Brier và regret. Tính lại oracle theo mỗi mẫu bootstrap sau dự đoán. Lấy trung bình qua các lượt khả dụng trong từng mẫu hộ, CI percentile. Không gộp bất định test với P10–P90 qua mẫu nhãn. So sánh Adaptive trừ từng baseline trên các lượt có đủ cả hai. Giữ mọi lượt thất bại và ghi lý do.
+
+## 2026-12-17 · D1 và bản khóa pipeline-v1
+
+Áp dụng protocol_d1.yaml trước chạy chính. Dùng kiểm định xấp xỉ như quy tắc dự báo, theo Phase 2.1. Chọn α chung theo trung bình regret trên 48 ô có nhãn. Do cùng oracle nên thứ tự này trùng thứ tự log loss. Ưu tiên miền tệ nhất rồi α nhỏ hơn khi hòa. Kiểm tra bỏ từng miền chỉ mô tả độ ổn định. Không dùng ngưỡng regret hay suy luận kiểm soát sai số loại I.
+
+Mặc định n = 0 cần khả dụng ở cả 8 tổ hợp. M0 là ứng viên duy nhất đạt điều kiện. EM có nghiệm biên ở Other. Thiếu hỗ trợ sắc tộc ngăn IW đầy đủ. IW rút gọn và tỷ lệ oracle train chỉ dùng phân tích độ nhạy. Báo cáo giảm sai số tuyệt đối nếu mẫu số recovery ≤ 10⁻⁶. Không có prevalence độc lập.
+
+Khóa α = 0,025 cùng M0. Giữ M3 và fallback như Phase 2.1. Không thay pipeline bằng M1 hoặc pooled sau khi xem bảng so sánh. SHA-256 JSON sắp khóa, bỏ trường pipeline_hash, ghim trong tests/test_d1.py. Không chạy D2.
+
 ## 2026-12-17 · Phase 2
 
 - Shift chỉ mô tả. Dùng SMD đích trừ nguồn, KS và Wasserstein cho số, JS theo bit với phân vị nguồn hoặc hợp mức và ô thiếu, cộng 10⁻⁶ mỗi ô. Logistic phân miền dự đoán ngoài fold với 5 fold, tách hộ. Prevalence đích chỉ dùng nhãn đã cấp.

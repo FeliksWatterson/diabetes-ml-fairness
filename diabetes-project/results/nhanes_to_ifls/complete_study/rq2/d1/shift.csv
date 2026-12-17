@@ -1,0 +1,1009 @@
+variable,metric,value,level,status,target,model
+age,missing_source,0.0,,ok,White NH,LR spline
+age,missing_target,0.0,,ok,White NH,LR spline
+age,missing_delta,0.0,,ok,White NH,LR spline
+age,js,0.0327039618699054,,ok,White NH,LR spline
+age,mean_source,47.58716488401167,,ok,White NH,LR spline
+age,sd_source,17.621877639813352,,ok,White NH,LR spline
+age,q05_source,20.0,,ok,White NH,LR spline
+age,q25_source,32.0,,ok,White NH,LR spline
+age,q50_source,48.0,,ok,White NH,LR spline
+age,q75_source,62.0,,ok,White NH,LR spline
+age,q95_source,77.0,,ok,White NH,LR spline
+age,mean_target,52.97687224669603,,ok,White NH,LR spline
+age,sd_target,19.69450433243521,,ok,White NH,LR spline
+age,q05_target,21.0,,ok,White NH,LR spline
+age,q25_target,35.0,,ok,White NH,LR spline
+age,q50_target,55.0,,ok,White NH,LR spline
+age,q75_target,71.0,,ok,White NH,LR spline
+age,q95_target,80.0,,ok,White NH,LR spline
+age,smd,0.2884209492277047,,ok,White NH,LR spline
+age,ks,0.1627849377024341,,ok,White NH,LR spline
+age,wasserstein,5.389707362684368,,ok,White NH,LR spline
+sex,missing_source,0.0,,ok,White NH,LR spline
+sex,missing_target,0.0,,ok,White NH,LR spline
+sex,missing_delta,0.0,,ok,White NH,LR spline
+sex,js,0.0010114359214475,,ok,White NH,LR spline
+sex,smd,-0.0749343084525297,2,ok,White NH,LR spline
+sex,smd,0.0749343084525297,1,ok,White NH,LR spline
+sex,unseen_target_fraction,0.0,,ok,White NH,LR spline
+race_ethnicity,missing_source,0.0,,ok,White NH,LR spline
+race_ethnicity,missing_target,0.0,,ok,White NH,LR spline
+race_ethnicity,missing_delta,0.0,,ok,White NH,LR spline
+race_ethnicity,js,0.9999999802435676,,ok,White NH,LR spline
+race_ethnicity,smd,-0.9873162555279602,Black NH,ok,White NH,LR spline
+race_ethnicity,smd,-1.182098660849851,Hispanic,ok,White NH,LR spline
+race_ethnicity,smd,-0.840470688033562,Other,ok,White NH,LR spline
+race_ethnicity,smd,,White NH,zero_variance,White NH,LR spline
+race_ethnicity,unseen_target_fraction,1.0,,ok,White NH,LR spline
+bmi,missing_source,0.0209751354354771,,ok,White NH,LR spline
+bmi,missing_target,0.0198237885462555,,ok,White NH,LR spline
+bmi,missing_delta,-0.0011513468892216,,ok,White NH,LR spline
+bmi,js,0.0006579814445588,,ok,White NH,LR spline
+bmi,mean_source,29.60892451759365,,ok,White NH,LR spline
+bmi,sd_source,7.283385072853229,,ok,White NH,LR spline
+bmi,q05_source,20.1,,ok,White NH,LR spline
+bmi,q25_source,24.5,,ok,White NH,LR spline
+bmi,q50_source,28.5,,ok,White NH,LR spline
+bmi,q75_source,33.4,,ok,White NH,LR spline
+bmi,q95_source,43.2,,ok,White NH,LR spline
+bmi,mean_target,29.42726591760299,,ok,White NH,LR spline
+bmi,sd_target,7.078621660776205,,ok,White NH,LR spline
+bmi,q05_target,20.2,,ok,White NH,LR spline
+bmi,q25_target,24.5,,ok,White NH,LR spline
+bmi,q50_target,28.3,,ok,White NH,LR spline
+bmi,q75_target,33.2,,ok,White NH,LR spline
+bmi,q95_target,42.6,,ok,White NH,LR spline
+bmi,smd,-0.025294534844878,,ok,White NH,LR spline
+bmi,ks,0.015841931410935,,ok,White NH,LR spline
+bmi,wasserstein,0.2005820016409679,,ok,White NH,LR spline
+smoking_status,missing_source,0.0011112654535352,,ok,White NH,LR spline
+smoking_status,missing_target,0.000367107195301,,ok,White NH,LR spline
+smoking_status,missing_delta,-0.0007441582582341,,ok,White NH,LR spline
+smoking_status,js,0.0184185929567194,,ok,White NH,LR spline
+smoking_status,smd,-0.3166497243099942,never,ok,White NH,LR spline
+smoking_status,smd,0.1261748984217656,current,ok,White NH,LR spline
+smoking_status,smd,0.2476157798890338,former,ok,White NH,LR spline
+smoking_status,unseen_target_fraction,0.0,,ok,White NH,LR spline
+physical_activity,missing_source,0.0022225309070704,,ok,White NH,LR spline
+physical_activity,missing_target,0.0018355359765051,,ok,White NH,LR spline
+physical_activity,missing_delta,-0.0003869949305652,,ok,White NH,LR spline
+physical_activity,js,6.740608500510632e-05,,ok,White NH,LR spline
+physical_activity,smd,-0.0173300902818971,0,ok,White NH,LR spline
+physical_activity,smd,0.0173300902818971,1,ok,White NH,LR spline
+physical_activity,unseen_target_fraction,0.0,,ok,White NH,LR spline
+heart_attack,missing_source,0.0507014863175441,,ok,White NH,LR spline
+heart_attack,missing_target,0.0345080763582966,,ok,White NH,LR spline
+heart_attack,missing_delta,-0.0161934099592474,,ok,White NH,LR spline
+heart_attack,js,0.0038936273544519,,ok,White NH,LR spline
+heart_attack,smd,-0.1252591840300066,0,ok,White NH,LR spline
+heart_attack,smd,0.1252591840300068,1,ok,White NH,LR spline
+heart_attack,unseen_target_fraction,0.0,,ok,White NH,LR spline
+stroke,missing_source,0.0501458535907764,,ok,White NH,LR spline
+stroke,missing_target,0.0352422907488986,,ok,White NH,LR spline
+stroke,missing_delta,-0.0149035628418778,,ok,White NH,LR spline
+stroke,js,0.0021514418419392,,ok,White NH,LR spline
+stroke,smd,-0.0820644848067371,0,ok,White NH,LR spline
+stroke,smd,0.0820644848067372,1,ok,White NH,LR spline
+stroke,unseen_target_fraction,0.0,,ok,White NH,LR spline
+probability,js,0.0186526753858185,,ok,White NH,LR spline
+probability,mean_source,0.223138310415257,,ok,White NH,LR spline
+probability,sd_source,0.1814912209085783,,ok,White NH,LR spline
+probability,q05_source,0.0133482825002999,,ok,White NH,LR spline
+probability,q25_source,0.0556218676390795,,ok,White NH,LR spline
+probability,q50_source,0.1863904501295404,,ok,White NH,LR spline
+probability,q75_source,0.3583728858634245,,ok,White NH,LR spline
+probability,q95_source,0.5576867338429276,,ok,White NH,LR spline
+probability,mean_target,0.2814821546449567,,ok,White NH,LR spline
+probability,sd_target,0.2091250721964777,,ok,White NH,LR spline
+probability,q05_target,0.0163346068423504,,ok,White NH,LR spline
+probability,q25_target,0.0741205855701523,,ok,White NH,LR spline
+probability,q50_target,0.2626586878649274,,ok,White NH,LR spline
+probability,q75_target,0.4490441021538284,,ok,White NH,LR spline
+probability,q95_target,0.6392075263633038,,ok,White NH,LR spline
+probability,smd,0.2979824083417895,,ok,White NH,LR spline
+probability,ks,0.132730439188507,,ok,White NH,LR spline
+probability,wasserstein,0.0583507625537104,,ok,White NH,LR spline
+logit,js,0.0186526753858185,,ok,White NH,LR spline
+logit,mean_source,-1.7303338315705925,,ok,White NH,LR spline
+logit,sd_source,1.4240663542415477,,ok,White NH,LR spline
+logit,q05_source,-4.302929382547736,,ok,White NH,LR spline
+logit,q25_source,-2.8319506014810543,,ok,White NH,LR spline
+logit,q50_source,-1.4736369147326078,,ok,White NH,LR spline
+logit,q75_source,-0.5824332913204635,,ok,White NH,LR spline
+logit,q95_source,0.2317790252142979,,ok,White NH,LR spline
+logit,mean_target,-1.3640152918770014,,ok,White NH,LR spline
+logit,sd_target,1.4655925960960416,,ok,White NH,LR spline
+logit,q05_target,-4.098015584787013,,ok,White NH,LR spline
+logit,q25_target,-2.525051314010448,,ok,White NH,LR spline
+logit,q50_target,-1.0321954912368163,,ok,White NH,LR spline
+logit,q75_target,-0.2045336688059794,,ok,White NH,LR spline
+logit,q95_target,0.5719262416047559,,ok,White NH,LR spline
+logit,smd,0.2535113843313849,,ok,White NH,LR spline
+logit,ks,0.132730439188507,,ok,White NH,LR spline
+logit,wasserstein,0.3663693974941088,,ok,White NH,LR spline
+domain,domain_auc,1.0,,ok,White NH,LR spline
+outcome,n_labeled,0.0,,ok,White NH,LR spline
+outcome,prevalence_source,0.223086539797194,,ok,White NH,LR spline
+age,missing_source,0.0,,ok,White NH,XGBoost
+age,missing_target,0.0,,ok,White NH,XGBoost
+age,missing_delta,0.0,,ok,White NH,XGBoost
+age,js,0.0327039618699054,,ok,White NH,XGBoost
+age,mean_source,47.58716488401167,,ok,White NH,XGBoost
+age,sd_source,17.621877639813352,,ok,White NH,XGBoost
+age,q05_source,20.0,,ok,White NH,XGBoost
+age,q25_source,32.0,,ok,White NH,XGBoost
+age,q50_source,48.0,,ok,White NH,XGBoost
+age,q75_source,62.0,,ok,White NH,XGBoost
+age,q95_source,77.0,,ok,White NH,XGBoost
+age,mean_target,52.97687224669603,,ok,White NH,XGBoost
+age,sd_target,19.69450433243521,,ok,White NH,XGBoost
+age,q05_target,21.0,,ok,White NH,XGBoost
+age,q25_target,35.0,,ok,White NH,XGBoost
+age,q50_target,55.0,,ok,White NH,XGBoost
+age,q75_target,71.0,,ok,White NH,XGBoost
+age,q95_target,80.0,,ok,White NH,XGBoost
+age,smd,0.2884209492277047,,ok,White NH,XGBoost
+age,ks,0.1627849377024341,,ok,White NH,XGBoost
+age,wasserstein,5.389707362684368,,ok,White NH,XGBoost
+sex,missing_source,0.0,,ok,White NH,XGBoost
+sex,missing_target,0.0,,ok,White NH,XGBoost
+sex,missing_delta,0.0,,ok,White NH,XGBoost
+sex,js,0.0010114359214475,,ok,White NH,XGBoost
+sex,smd,-0.0749343084525297,2,ok,White NH,XGBoost
+sex,smd,0.0749343084525297,1,ok,White NH,XGBoost
+sex,unseen_target_fraction,0.0,,ok,White NH,XGBoost
+race_ethnicity,missing_source,0.0,,ok,White NH,XGBoost
+race_ethnicity,missing_target,0.0,,ok,White NH,XGBoost
+race_ethnicity,missing_delta,0.0,,ok,White NH,XGBoost
+race_ethnicity,js,0.9999999802435676,,ok,White NH,XGBoost
+race_ethnicity,smd,-0.9873162555279602,Black NH,ok,White NH,XGBoost
+race_ethnicity,smd,-1.182098660849851,Hispanic,ok,White NH,XGBoost
+race_ethnicity,smd,-0.840470688033562,Other,ok,White NH,XGBoost
+race_ethnicity,smd,,White NH,zero_variance,White NH,XGBoost
+race_ethnicity,unseen_target_fraction,1.0,,ok,White NH,XGBoost
+bmi,missing_source,0.0209751354354771,,ok,White NH,XGBoost
+bmi,missing_target,0.0198237885462555,,ok,White NH,XGBoost
+bmi,missing_delta,-0.0011513468892216,,ok,White NH,XGBoost
+bmi,js,0.0006579814445588,,ok,White NH,XGBoost
+bmi,mean_source,29.60892451759365,,ok,White NH,XGBoost
+bmi,sd_source,7.283385072853229,,ok,White NH,XGBoost
+bmi,q05_source,20.1,,ok,White NH,XGBoost
+bmi,q25_source,24.5,,ok,White NH,XGBoost
+bmi,q50_source,28.5,,ok,White NH,XGBoost
+bmi,q75_source,33.4,,ok,White NH,XGBoost
+bmi,q95_source,43.2,,ok,White NH,XGBoost
+bmi,mean_target,29.42726591760299,,ok,White NH,XGBoost
+bmi,sd_target,7.078621660776205,,ok,White NH,XGBoost
+bmi,q05_target,20.2,,ok,White NH,XGBoost
+bmi,q25_target,24.5,,ok,White NH,XGBoost
+bmi,q50_target,28.3,,ok,White NH,XGBoost
+bmi,q75_target,33.2,,ok,White NH,XGBoost
+bmi,q95_target,42.6,,ok,White NH,XGBoost
+bmi,smd,-0.025294534844878,,ok,White NH,XGBoost
+bmi,ks,0.015841931410935,,ok,White NH,XGBoost
+bmi,wasserstein,0.2005820016409679,,ok,White NH,XGBoost
+smoking_status,missing_source,0.0011112654535352,,ok,White NH,XGBoost
+smoking_status,missing_target,0.000367107195301,,ok,White NH,XGBoost
+smoking_status,missing_delta,-0.0007441582582341,,ok,White NH,XGBoost
+smoking_status,js,0.0184185929567194,,ok,White NH,XGBoost
+smoking_status,smd,-0.3166497243099942,never,ok,White NH,XGBoost
+smoking_status,smd,0.1261748984217656,current,ok,White NH,XGBoost
+smoking_status,smd,0.2476157798890338,former,ok,White NH,XGBoost
+smoking_status,unseen_target_fraction,0.0,,ok,White NH,XGBoost
+physical_activity,missing_source,0.0022225309070704,,ok,White NH,XGBoost
+physical_activity,missing_target,0.0018355359765051,,ok,White NH,XGBoost
+physical_activity,missing_delta,-0.0003869949305652,,ok,White NH,XGBoost
+physical_activity,js,6.740608500510632e-05,,ok,White NH,XGBoost
+physical_activity,smd,-0.0173300902818971,0,ok,White NH,XGBoost
+physical_activity,smd,0.0173300902818971,1,ok,White NH,XGBoost
+physical_activity,unseen_target_fraction,0.0,,ok,White NH,XGBoost
+heart_attack,missing_source,0.0507014863175441,,ok,White NH,XGBoost
+heart_attack,missing_target,0.0345080763582966,,ok,White NH,XGBoost
+heart_attack,missing_delta,-0.0161934099592474,,ok,White NH,XGBoost
+heart_attack,js,0.0038936273544519,,ok,White NH,XGBoost
+heart_attack,smd,-0.1252591840300066,0,ok,White NH,XGBoost
+heart_attack,smd,0.1252591840300068,1,ok,White NH,XGBoost
+heart_attack,unseen_target_fraction,0.0,,ok,White NH,XGBoost
+stroke,missing_source,0.0501458535907764,,ok,White NH,XGBoost
+stroke,missing_target,0.0352422907488986,,ok,White NH,XGBoost
+stroke,missing_delta,-0.0149035628418778,,ok,White NH,XGBoost
+stroke,js,0.0021514418419392,,ok,White NH,XGBoost
+stroke,smd,-0.0820644848067371,0,ok,White NH,XGBoost
+stroke,smd,0.0820644848067372,1,ok,White NH,XGBoost
+stroke,unseen_target_fraction,0.0,,ok,White NH,XGBoost
+probability,js,0.0078941557036721,,ok,White NH,XGBoost
+probability,mean_source,0.2229576754642608,,ok,White NH,XGBoost
+probability,sd_source,0.1857687965028622,,ok,White NH,XGBoost
+probability,q05_source,0.0102794650010764,,ok,White NH,XGBoost
+probability,q25_source,0.0471750367432832,,ok,White NH,XGBoost
+probability,q50_source,0.1842600852251052,,ok,White NH,XGBoost
+probability,q75_source,0.3680923879146576,,ok,White NH,XGBoost
+probability,q95_source,0.5555787503719328,,ok,White NH,XGBoost
+probability,mean_target,0.2619455566297445,,ok,White NH,XGBoost
+probability,sd_target,0.1990510013172754,,ok,White NH,XGBoost
+probability,q05_target,0.0104804304428398,,ok,White NH,XGBoost
+probability,q25_target,0.0615366818383336,,ok,White NH,XGBoost
+probability,q50_target,0.2480979040265083,,ok,White NH,XGBoost
+probability,q75_target,0.4227813482284546,,ok,White NH,XGBoost
+probability,q95_target,0.6019946277141571,,ok,White NH,XGBoost
+probability,smd,0.2025087001717668,,ok,White NH,XGBoost
+probability,ks,0.0943390020518023,,ok,White NH,XGBoost
+probability,wasserstein,0.0390326318879613,,ok,White NH,XGBoost
+logit,js,0.0078941557036721,,ok,White NH,XGBoost
+logit,mean_source,-1.8005663009795303,,ok,White NH,XGBoost
+logit,sd_source,1.5298226927438248,,ok,White NH,XGBoost
+logit,q05_source,-4.567274443851727,,ok,White NH,XGBoost
+logit,q25_source,-3.00556635047173,,ok,White NH,XGBoost
+logit,q50_source,-1.4877473060577606,,ok,White NH,XGBoost
+logit,q75_source,-0.5404092790546916,,ok,White NH,XGBoost
+logit,q95_source,0.2232374949960487,,ok,White NH,XGBoost
+logit,mean_target,-1.540532774883815,,ok,White NH,XGBoost
+logit,sd_target,1.5518364976220371,,ok,White NH,XGBoost
+logit,q05_target,-4.547709840439432,,ok,White NH,XGBoost
+logit,q25_target,-2.724610644540702,,ok,White NH,XGBoost
+logit,q50_target,-1.108782734704902,,ok,White NH,XGBoost
+logit,q75_target,-0.3113660024622301,,ok,White NH,XGBoost
+logit,q95_target,0.413783026219952,,ok,White NH,XGBoost
+logit,smd,0.1687577214746829,,ok,White NH,XGBoost
+logit,ks,0.0943390020518023,,ok,White NH,XGBoost
+logit,wasserstein,0.261300377474435,,ok,White NH,XGBoost
+domain,domain_auc,1.0,,ok,White NH,XGBoost
+outcome,n_labeled,0.0,,ok,White NH,XGBoost
+outcome,prevalence_source,0.223086539797194,,ok,White NH,XGBoost
+age,missing_source,0.0,,ok,Black NH,LR spline
+age,missing_target,0.0,,ok,Black NH,LR spline
+age,missing_delta,0.0,,ok,Black NH,LR spline
+age,js,0.0044575739792731,,ok,Black NH,LR spline
+age,mean_source,49.475864510799006,,ok,Black NH,LR spline
+age,sd_source,18.702094338860515,,ok,Black NH,LR spline
+age,q05_source,20.0,,ok,Black NH,LR spline
+age,q25_source,33.0,,ok,Black NH,LR spline
+age,q50_source,50.0,,ok,Black NH,LR spline
+age,q75_source,65.0,,ok,Black NH,LR spline
+age,q95_source,80.0,,ok,Black NH,LR spline
+age,mean_target,48.86602600339175,,ok,Black NH,LR spline
+age,sd_target,18.043362302215368,,ok,Black NH,LR spline
+age,q05_target,20.0,,ok,Black NH,LR spline
+age,q25_target,33.0,,ok,Black NH,LR spline
+age,q50_target,50.0,,ok,Black NH,LR spline
+age,q75_target,63.0,,ok,Black NH,LR spline
+age,q95_target,78.0,,ok,Black NH,LR spline
+age,smd,-0.0331872614326604,,ok,Black NH,LR spline
+age,ks,0.0430401841062392,,ok,Black NH,LR spline
+age,wasserstein,0.891611414624194,,ok,Black NH,LR spline
+sex,missing_source,0.0,,ok,Black NH,LR spline
+sex,missing_target,0.0,,ok,Black NH,LR spline
+sex,missing_delta,0.0,,ok,Black NH,LR spline
+sex,js,6.477155770034001e-06,,ok,Black NH,LR spline
+sex,smd,-0.0059930468239887,1,ok,Black NH,LR spline
+sex,smd,0.0059930468239886,2,ok,Black NH,LR spline
+sex,unseen_target_fraction,0.0,,ok,Black NH,LR spline
+race_ethnicity,missing_source,0.0,,ok,Black NH,LR spline
+race_ethnicity,missing_target,0.0,,ok,Black NH,LR spline
+race_ethnicity,missing_delta,0.0,,ok,Black NH,LR spline
+race_ethnicity,js,0.9999999718578628,,ok,Black NH,LR spline
+race_ethnicity,smd,-1.2252508597921847,White NH,ok,Black NH,LR spline
+race_ethnicity,smd,-1.036524560252098,Hispanic,ok,Black NH,LR spline
+race_ethnicity,smd,-0.7549251891741465,Other,ok,Black NH,LR spline
+race_ethnicity,smd,,Black NH,zero_variance,Black NH,LR spline
+race_ethnicity,unseen_target_fraction,1.0,,ok,Black NH,LR spline
+bmi,missing_source,0.0207718635666233,,ok,Black NH,LR spline
+bmi,missing_target,0.0203504804974561,,ok,Black NH,LR spline
+bmi,missing_delta,-0.0004213830691672,,ok,Black NH,LR spline
+bmi,js,0.010152015151691,,ok,Black NH,LR spline
+bmi,mean_source,29.245426057611184,,ok,Black NH,LR spline
+bmi,sd_source,6.932835315435917,,ok,Black NH,LR spline
+bmi,q05_source,20.1,,ok,Black NH,LR spline
+bmi,q25_source,24.4,,ok,Black NH,LR spline
+bmi,q50_source,28.2,,ok,Black NH,LR spline
+bmi,q75_source,32.8,,ok,Black NH,LR spline
+bmi,q95_source,42.4,,ok,Black NH,LR spline
+bmi,mean_target,30.79936526255049,,ok,Black NH,LR spline
+bmi,sd_target,8.153321108199501,,ok,Black NH,LR spline
+bmi,q05_target,20.0,,ok,Black NH,LR spline
+bmi,q25_target,24.9,,ok,Black NH,LR spline
+bmi,q50_target,29.5,,ok,Black NH,LR spline
+bmi,q75_target,35.1,,ok,Black NH,LR spline
+bmi,q95_target,45.4,,ok,Black NH,LR spline
+bmi,smd,0.2053377598163404,,ok,Black NH,LR spline
+bmi,ks,0.1012590775759229,,ok,Black NH,LR spline
+bmi,wasserstein,1.568899151599299,,ok,Black NH,LR spline
+smoking_status,missing_source,0.0005901097604154,,ok,Black NH,LR spline
+smoking_status,missing_target,0.001695873374788,,ok,Black NH,LR spline
+smoking_status,missing_delta,0.0011057636143725,,ok,Black NH,LR spline
+smoking_status,js,0.0072412767187054,,ok,Black NH,LR spline
+smoking_status,smd,-0.1377173992628264,former,ok,Black NH,LR spline
+smoking_status,smd,0.1727862440202556,current,ok,Black NH,LR spline
+smoking_status,smd,-0.0251082483158838,never,ok,Black NH,LR spline
+smoking_status,unseen_target_fraction,0.0,,ok,Black NH,LR spline
+physical_activity,missing_source,0.0020063731854124,,ok,Black NH,LR spline
+physical_activity,missing_target,0.0045223289994347,,ok,Black NH,LR spline
+physical_activity,missing_delta,0.0025159558140222,,ok,Black NH,LR spline
+physical_activity,js,0.0004324865376452,,ok,Black NH,LR spline
+physical_activity,smd,0.0200741448635138,1,ok,Black NH,LR spline
+physical_activity,smd,-0.020074144863514,0,ok,Black NH,LR spline
+physical_activity,unseen_target_fraction,0.0,,ok,Black NH,LR spline
+heart_attack,missing_source,0.0474448247374011,,ok,Black NH,LR spline
+heart_attack,missing_target,0.0440927077444884,,ok,Black NH,LR spline
+heart_attack,missing_delta,-0.0033521169929127,,ok,Black NH,LR spline
+heart_attack,js,7.175171795181228e-05,,ok,Black NH,LR spline
+heart_attack,smd,0.0121351905309133,0,ok,Black NH,LR spline
+heart_attack,smd,-0.012135190530913,1,ok,Black NH,LR spline
+heart_attack,unseen_target_fraction,0.0,,ok,Black NH,LR spline
+stroke,missing_source,0.0469727369290688,,ok,Black NH,LR spline
+stroke,missing_target,0.0440927077444884,,ok,Black NH,LR spline
+stroke,missing_delta,-0.0028800291845803,,ok,Black NH,LR spline
+stroke,js,0.0014592773393628,,ok,Black NH,LR spline
+stroke,smd,-0.0907886891081862,0,ok,Black NH,LR spline
+stroke,smd,0.0907886891081861,1,ok,Black NH,LR spline
+stroke,unseen_target_fraction,0.0,,ok,Black NH,LR spline
+probability,js,0.0096621854637077,,ok,Black NH,LR spline
+probability,mean_source,0.2046267709749622,,ok,Black NH,LR spline
+probability,sd_source,0.1769268314075365,,ok,Black NH,LR spline
+probability,q05_source,0.0099477318749672,,ok,Black NH,LR spline
+probability,q25_source,0.0472074157876027,,ok,Black NH,LR spline
+probability,q50_source,0.1615539937726319,,ok,Black NH,LR spline
+probability,q75_source,0.3237931925206221,,ok,Black NH,LR spline
+probability,q95_source,0.5467440162791231,,ok,Black NH,LR spline
+probability,mean_target,0.244573518272274,,ok,Black NH,LR spline
+probability,sd_target,0.1959371070288916,,ok,Black NH,LR spline
+probability,q05_target,0.011171614327676,,ok,Black NH,LR spline
+probability,q25_target,0.0623070274690677,,ok,Black NH,LR spline
+probability,q50_target,0.2160902131054701,,ok,Black NH,LR spline
+probability,q75_target,0.3913365285935268,,ok,Black NH,LR spline
+probability,q95_target,0.6071004016234731,,ok,Black NH,LR spline
+probability,smd,0.2139918884388675,,ok,Black NH,LR spline
+probability,ks,0.0947394033266445,,ok,Black NH,LR spline
+probability,wasserstein,0.0399528920939777,,ok,Black NH,LR spline
+logit,js,0.0096621854637077,,ok,Black NH,LR spline
+logit,mean_source,-1.9010111425314105,,ok,Black NH,LR spline
+logit,sd_source,1.4920846812603448,,ok,Black NH,LR spline
+logit,q05_source,-4.600413170587856,,ok,Black NH,LR spline
+logit,q25_source,-3.004846240463904,,ok,Black NH,LR spline
+logit,q50_source,-1.6467107723476642,,ok,Black NH,LR spline
+logit,q75_source,-0.7363939401742885,,ok,Black NH,LR spline
+logit,q95_source,0.1875236776981643,,ok,Black NH,LR spline
+logit,mean_target,-1.6310143998129452,,ok,Black NH,LR spline
+logit,sd_target,1.5208250465205402,,ok,Black NH,LR spline
+logit,q05_target,-4.483144723072003,,ok,Black NH,LR spline
+logit,q25_target,-2.7113483541308,,ok,Black NH,LR spline
+logit,q50_target,-1.2885979722356573,,ok,Black NH,LR spline
+logit,q75_target,-0.4416976461202937,,ok,Black NH,LR spline
+logit,q95_target,0.4351429792290309,,ok,Black NH,LR spline
+logit,smd,0.1792184193490075,,ok,Black NH,LR spline
+logit,ks,0.0947394033266445,,ok,Black NH,LR spline
+logit,wasserstein,0.2700329294720501,,ok,Black NH,LR spline
+domain,domain_auc,1.0,,ok,Black NH,LR spline
+outcome,n_labeled,0.0,,ok,Black NH,LR spline
+outcome,prevalence_source,0.2046500649120736,,ok,Black NH,LR spline
+age,missing_source,0.0,,ok,Black NH,XGBoost
+age,missing_target,0.0,,ok,Black NH,XGBoost
+age,missing_delta,0.0,,ok,Black NH,XGBoost
+age,js,0.0044575739792731,,ok,Black NH,XGBoost
+age,mean_source,49.475864510799006,,ok,Black NH,XGBoost
+age,sd_source,18.702094338860515,,ok,Black NH,XGBoost
+age,q05_source,20.0,,ok,Black NH,XGBoost
+age,q25_source,33.0,,ok,Black NH,XGBoost
+age,q50_source,50.0,,ok,Black NH,XGBoost
+age,q75_source,65.0,,ok,Black NH,XGBoost
+age,q95_source,80.0,,ok,Black NH,XGBoost
+age,mean_target,48.86602600339175,,ok,Black NH,XGBoost
+age,sd_target,18.043362302215368,,ok,Black NH,XGBoost
+age,q05_target,20.0,,ok,Black NH,XGBoost
+age,q25_target,33.0,,ok,Black NH,XGBoost
+age,q50_target,50.0,,ok,Black NH,XGBoost
+age,q75_target,63.0,,ok,Black NH,XGBoost
+age,q95_target,78.0,,ok,Black NH,XGBoost
+age,smd,-0.0331872614326604,,ok,Black NH,XGBoost
+age,ks,0.0430401841062392,,ok,Black NH,XGBoost
+age,wasserstein,0.891611414624194,,ok,Black NH,XGBoost
+sex,missing_source,0.0,,ok,Black NH,XGBoost
+sex,missing_target,0.0,,ok,Black NH,XGBoost
+sex,missing_delta,0.0,,ok,Black NH,XGBoost
+sex,js,6.477155770034001e-06,,ok,Black NH,XGBoost
+sex,smd,-0.0059930468239887,1,ok,Black NH,XGBoost
+sex,smd,0.0059930468239886,2,ok,Black NH,XGBoost
+sex,unseen_target_fraction,0.0,,ok,Black NH,XGBoost
+race_ethnicity,missing_source,0.0,,ok,Black NH,XGBoost
+race_ethnicity,missing_target,0.0,,ok,Black NH,XGBoost
+race_ethnicity,missing_delta,0.0,,ok,Black NH,XGBoost
+race_ethnicity,js,0.9999999718578628,,ok,Black NH,XGBoost
+race_ethnicity,smd,-1.2252508597921847,White NH,ok,Black NH,XGBoost
+race_ethnicity,smd,-1.036524560252098,Hispanic,ok,Black NH,XGBoost
+race_ethnicity,smd,-0.7549251891741465,Other,ok,Black NH,XGBoost
+race_ethnicity,smd,,Black NH,zero_variance,Black NH,XGBoost
+race_ethnicity,unseen_target_fraction,1.0,,ok,Black NH,XGBoost
+bmi,missing_source,0.0207718635666233,,ok,Black NH,XGBoost
+bmi,missing_target,0.0203504804974561,,ok,Black NH,XGBoost
+bmi,missing_delta,-0.0004213830691672,,ok,Black NH,XGBoost
+bmi,js,0.010152015151691,,ok,Black NH,XGBoost
+bmi,mean_source,29.245426057611184,,ok,Black NH,XGBoost
+bmi,sd_source,6.932835315435917,,ok,Black NH,XGBoost
+bmi,q05_source,20.1,,ok,Black NH,XGBoost
+bmi,q25_source,24.4,,ok,Black NH,XGBoost
+bmi,q50_source,28.2,,ok,Black NH,XGBoost
+bmi,q75_source,32.8,,ok,Black NH,XGBoost
+bmi,q95_source,42.4,,ok,Black NH,XGBoost
+bmi,mean_target,30.79936526255049,,ok,Black NH,XGBoost
+bmi,sd_target,8.153321108199501,,ok,Black NH,XGBoost
+bmi,q05_target,20.0,,ok,Black NH,XGBoost
+bmi,q25_target,24.9,,ok,Black NH,XGBoost
+bmi,q50_target,29.5,,ok,Black NH,XGBoost
+bmi,q75_target,35.1,,ok,Black NH,XGBoost
+bmi,q95_target,45.4,,ok,Black NH,XGBoost
+bmi,smd,0.2053377598163404,,ok,Black NH,XGBoost
+bmi,ks,0.1012590775759229,,ok,Black NH,XGBoost
+bmi,wasserstein,1.568899151599299,,ok,Black NH,XGBoost
+smoking_status,missing_source,0.0005901097604154,,ok,Black NH,XGBoost
+smoking_status,missing_target,0.001695873374788,,ok,Black NH,XGBoost
+smoking_status,missing_delta,0.0011057636143725,,ok,Black NH,XGBoost
+smoking_status,js,0.0072412767187054,,ok,Black NH,XGBoost
+smoking_status,smd,-0.1377173992628264,former,ok,Black NH,XGBoost
+smoking_status,smd,0.1727862440202556,current,ok,Black NH,XGBoost
+smoking_status,smd,-0.0251082483158838,never,ok,Black NH,XGBoost
+smoking_status,unseen_target_fraction,0.0,,ok,Black NH,XGBoost
+physical_activity,missing_source,0.0020063731854124,,ok,Black NH,XGBoost
+physical_activity,missing_target,0.0045223289994347,,ok,Black NH,XGBoost
+physical_activity,missing_delta,0.0025159558140222,,ok,Black NH,XGBoost
+physical_activity,js,0.0004324865376452,,ok,Black NH,XGBoost
+physical_activity,smd,0.0200741448635138,1,ok,Black NH,XGBoost
+physical_activity,smd,-0.020074144863514,0,ok,Black NH,XGBoost
+physical_activity,unseen_target_fraction,0.0,,ok,Black NH,XGBoost
+heart_attack,missing_source,0.0474448247374011,,ok,Black NH,XGBoost
+heart_attack,missing_target,0.0440927077444884,,ok,Black NH,XGBoost
+heart_attack,missing_delta,-0.0033521169929127,,ok,Black NH,XGBoost
+heart_attack,js,7.175171795181228e-05,,ok,Black NH,XGBoost
+heart_attack,smd,0.0121351905309133,0,ok,Black NH,XGBoost
+heart_attack,smd,-0.012135190530913,1,ok,Black NH,XGBoost
+heart_attack,unseen_target_fraction,0.0,,ok,Black NH,XGBoost
+stroke,missing_source,0.0469727369290688,,ok,Black NH,XGBoost
+stroke,missing_target,0.0440927077444884,,ok,Black NH,XGBoost
+stroke,missing_delta,-0.0028800291845803,,ok,Black NH,XGBoost
+stroke,js,0.0014592773393628,,ok,Black NH,XGBoost
+stroke,smd,-0.0907886891081862,0,ok,Black NH,XGBoost
+stroke,smd,0.0907886891081861,1,ok,Black NH,XGBoost
+stroke,unseen_target_fraction,0.0,,ok,Black NH,XGBoost
+probability,js,0.0124308948515937,,ok,Black NH,XGBoost
+probability,mean_source,0.2051134860942927,,ok,Black NH,XGBoost
+probability,sd_source,0.1829166937551777,,ok,Black NH,XGBoost
+probability,q05_source,0.0090666614472866,,ok,Black NH,XGBoost
+probability,q25_source,0.0379853211343288,,ok,Black NH,XGBoost
+probability,q50_source,0.1574709266424179,,ok,Black NH,XGBoost
+probability,q75_source,0.3346134126186371,,ok,Black NH,XGBoost
+probability,q95_source,0.5599005222320556,,ok,Black NH,XGBoost
+probability,mean_target,0.251443586247742,,ok,Black NH,XGBoost
+probability,sd_target,0.2003805410746616,,ok,Black NH,XGBoost
+probability,q05_target,0.0107528051361441,,ok,Black NH,XGBoost
+probability,q25_target,0.057303350418806,,ok,Black NH,XGBoost
+probability,q50_target,0.2321294397115707,,ok,Black NH,XGBoost
+probability,q75_target,0.4046574532985687,,ok,Black NH,XGBoost
+probability,q95_target,0.6073379039764404,,ok,Black NH,XGBoost
+probability,smd,0.2414944963578933,,ok,Black NH,XGBoost
+probability,ks,0.1174653341372258,,ok,Black NH,XGBoost
+probability,wasserstein,0.0463301001534492,,ok,Black NH,XGBoost
+logit,js,0.0124308948515937,,ok,Black NH,XGBoost
+logit,mean_source,-1.9573937845321536,,ok,Black NH,XGBoost
+logit,sd_source,1.5684202957226907,,ok,Black NH,XGBoost
+logit,q05_source,-4.6940456441708855,,ok,Black NH,XGBoost
+logit,q25_source,-3.231829910085379,,ok,Black NH,XGBoost
+logit,q50_source,-1.6771673215876168,,ok,Black NH,XGBoost
+logit,q75_source,-0.6873923328743163,,ok,Black NH,XGBoost
+logit,q95_source,0.2407583571886914,,ok,Black NH,XGBoost
+logit,mean_target,-1.6382225992065105,,ok,Black NH,XGBoost
+logit,sd_target,1.6020126806899688,,ok,Black NH,XGBoost
+logit,q05_target,-4.521778396637117,,ok,Black NH,XGBoost
+logit,q25_target,-2.800385450785261,,ok,Black NH,XGBoost
+logit,q50_target,-1.19632603177928,,ok,Black NH,XGBoost
+logit,q75_target,-0.3860960337346453,,ok,Black NH,XGBoost
+logit,q95_target,0.436135879488526,,ok,Black NH,XGBoost
+logit,smd,0.201331031645172,,ok,Black NH,XGBoost
+logit,ks,0.1174653341372258,,ok,Black NH,XGBoost
+logit,wasserstein,0.3191711853256435,,ok,Black NH,XGBoost
+domain,domain_auc,1.0,,ok,Black NH,XGBoost
+outcome,n_labeled,0.0,,ok,Black NH,XGBoost
+outcome,prevalence_source,0.2046500649120736,,ok,Black NH,XGBoost
+age,missing_source,0.0,,ok,Hispanic,LR spline
+age,missing_target,0.0,,ok,Hispanic,LR spline
+age,missing_delta,0.0,,ok,Hispanic,LR spline
+age,js,0.014386564663278,,ok,Hispanic,LR spline
+age,mean_source,50.07851607165544,,ok,Hispanic,LR spline
+age,sd_source,18.779620320940825,,ok,Hispanic,LR spline
+age,q05_source,20.0,,ok,Hispanic,LR spline
+age,q25_source,34.0,,ok,Hispanic,LR spline
+age,q50_source,51.0,,ok,Hispanic,LR spline
+age,q75_source,65.0,,ok,Hispanic,LR spline
+age,q95_source,80.0,,ok,Hispanic,LR spline
+age,mean_target,47.55900900900901,,ok,Hispanic,LR spline
+age,sd_target,17.62466405791875,,ok,Hispanic,LR spline
+age,q05_target,19.0,,ok,Hispanic,LR spline
+age,q25_target,33.0,,ok,Hispanic,LR spline
+age,q50_target,48.5,,ok,Hispanic,LR spline
+age,q75_target,62.0,,ok,Hispanic,LR spline
+age,q95_target,75.0,,ok,Hispanic,LR spline
+age,smd,-0.1383485534277489,,ok,Hispanic,LR spline
+age,ks,0.0798428717117575,,ok,Hispanic,LR spline
+age,wasserstein,2.519507062646435,,ok,Hispanic,LR spline
+sex,missing_source,0.0,,ok,Hispanic,LR spline
+sex,missing_target,0.0,,ok,Hispanic,LR spline
+sex,missing_delta,0.0,,ok,Hispanic,LR spline
+sex,js,0.0010144710253387,,ok,Hispanic,LR spline
+sex,smd,-0.0750466874417359,1,ok,Hispanic,LR spline
+sex,smd,0.0750466874417358,2,ok,Hispanic,LR spline
+sex,unseen_target_fraction,0.0,,ok,Hispanic,LR spline
+race_ethnicity,missing_source,0.0,,ok,Hispanic,LR spline
+race_ethnicity,missing_target,0.0,,ok,Hispanic,LR spline
+race_ethnicity,missing_delta,0.0,,ok,Hispanic,LR spline
+race_ethnicity,js,0.9999999767556356,,ok,Hispanic,LR spline
+race_ethnicity,smd,-1.3093845752954736,White NH,ok,Hispanic,LR spline
+race_ethnicity,smd,-0.9251760119677036,Black NH,ok,Hispanic,LR spline
+race_ethnicity,smd,-0.7919403761726952,Other,ok,Hispanic,LR spline
+race_ethnicity,smd,,Hispanic,zero_variance,Hispanic,LR spline
+race_ethnicity,unseen_target_fraction,1.0,,ok,Hispanic,LR spline
+bmi,missing_source,0.0210900774996823,,ok,Hispanic,LR spline
+bmi,missing_target,0.0234234234234234,,ok,Hispanic,LR spline
+bmi,missing_delta,0.002333345923741,,ok,Hispanic,LR spline
+bmi,js,0.019888714524189,,ok,Hispanic,LR spline
+bmi,mean_source,29.28659312134977,,ok,Hispanic,LR spline
+bmi,sd_source,7.442537617132298,,ok,Hispanic,LR spline
+bmi,q05_source,19.9,,ok,Hispanic,LR spline
+bmi,q25_source,24.0,,ok,Hispanic,LR spline
+bmi,q50_source,28.0,,ok,Hispanic,LR spline
+bmi,q75_source,33.2,,ok,Hispanic,LR spline
+bmi,q95_source,43.27999999999992,,ok,Hispanic,LR spline
+bmi,mean_target,30.59700184501845,,ok,Hispanic,LR spline
+bmi,sd_target,6.812317846389477,,ok,Hispanic,LR spline
+bmi,q05_target,21.135,,ok,Hispanic,LR spline
+bmi,q25_target,26.1,,ok,Hispanic,LR spline
+bmi,q50_target,29.4,,ok,Hispanic,LR spline
+bmi,q75_target,33.8,,ok,Hispanic,LR spline
+bmi,q95_target,43.3,,ok,Hispanic,LR spline
+bmi,smd,0.1836749502497973,,ok,Hispanic,LR spline
+bmi,ks,0.1395788185656029,,ok,Hispanic,LR spline
+bmi,wasserstein,1.365065282044774,,ok,Hispanic,LR spline
+smoking_status,missing_source,0.0006352432981832,,ok,Hispanic,LR spline
+smoking_status,missing_target,0.0018018018018018,,ok,Hispanic,LR spline
+smoking_status,missing_delta,0.0011665585036185,,ok,Hispanic,LR spline
+smoking_status,js,0.0082640025321143,,ok,Hispanic,LR spline
+smoking_status,smd,-0.0319585060082618,former,ok,Hispanic,LR spline
+smoking_status,smd,-0.1957795465880505,current,ok,Hispanic,LR spline
+smoking_status,smd,0.1755402239264965,never,ok,Hispanic,LR spline
+smoking_status,unseen_target_fraction,0.0,,ok,Hispanic,LR spline
+physical_activity,missing_source,0.0025409731927328,,ok,Hispanic,LR spline
+physical_activity,missing_target,0.0018018018018018,,ok,Hispanic,LR spline
+physical_activity,missing_delta,-0.000739171390931,,ok,Hispanic,LR spline
+physical_activity,js,0.0005717968050284,,ok,Hispanic,LR spline
+physical_activity,smd,-0.0540857505845459,1,ok,Hispanic,LR spline
+physical_activity,smd,0.0540857505845459,0,ok,Hispanic,LR spline
+physical_activity,unseen_target_fraction,0.0,,ok,Hispanic,LR spline
+heart_attack,missing_source,0.0423072036590014,,ok,Hispanic,LR spline
+heart_attack,missing_target,0.0554054054054054,,ok,Hispanic,LR spline
+heart_attack,missing_delta,0.013098201746404,,ok,Hispanic,LR spline
+heart_attack,js,0.0012898259170119,,ok,Hispanic,LR spline
+heart_attack,smd,0.0601692290201949,0,ok,Hispanic,LR spline
+heart_attack,smd,-0.0601692290201949,1,ok,Hispanic,LR spline
+heart_attack,unseen_target_fraction,0.0,,ok,Hispanic,LR spline
+stroke,missing_source,0.0417990090204548,,ok,Hispanic,LR spline
+stroke,missing_target,0.0558558558558558,,ok,Hispanic,LR spline
+stroke,missing_delta,0.014056846835401,,ok,Hispanic,LR spline
+stroke,js,0.0030345114134043,,ok,Hispanic,LR spline
+stroke,smd,0.1143573854738648,0,ok,Hispanic,LR spline
+stroke,smd,-0.1143573854738646,1,ok,Hispanic,LR spline
+stroke,unseen_target_fraction,0.0,,ok,Hispanic,LR spline
+probability,js,0.0058513301526594,,ok,Hispanic,LR spline
+probability,mean_source,0.2008744112076774,,ok,Hispanic,LR spline
+probability,sd_source,0.1747256673405784,,ok,Hispanic,LR spline
+probability,q05_source,0.0108527863298805,,ok,Hispanic,LR spline
+probability,q25_source,0.0491178208940893,,ok,Hispanic,LR spline
+probability,q50_source,0.1537134690916329,,ok,Hispanic,LR spline
+probability,q75_source,0.3154688412704252,,ok,Hispanic,LR spline
+probability,q95_source,0.5437927288394226,,ok,Hispanic,LR spline
+probability,mean_target,0.2235666210244344,,ok,Hispanic,LR spline
+probability,sd_target,0.1825259644956189,,ok,Hispanic,LR spline
+probability,q05_target,0.0144554343481592,,ok,Hispanic,LR spline
+probability,q25_target,0.0613356996010274,,ok,Hispanic,LR spline
+probability,q50_target,0.181605119429448,,ok,Hispanic,LR spline
+probability,q75_target,0.3525319443761981,,ok,Hispanic,LR spline
+probability,q95_target,0.5636438086729065,,ok,Hispanic,LR spline
+probability,smd,0.127007412605616,,ok,Hispanic,LR spline
+probability,ks,0.0575342716620825,,ok,Hispanic,LR spline
+probability,wasserstein,0.0226948680865722,,ok,Hispanic,LR spline
+logit,js,0.0058513301526594,,ok,Hispanic,LR spline
+logit,mean_source,-1.909302387265817,,ok,Hispanic,LR spline
+logit,sd_source,1.4603056338600071,,ok,Hispanic,LR spline
+logit,q05_source,-4.512421566451248,,ok,Hispanic,LR spline
+logit,q25_source,-2.963169539041532,,ok,Hispanic,LR spline
+logit,q50_source,-1.7057677122296242,,ok,Hispanic,LR spline
+logit,q75_source,-0.7746742539355824,,ok,Hispanic,LR spline
+logit,q95_source,0.1756209641903608,,ok,Hispanic,LR spline
+logit,mean_target,-1.7027556887533517,,ok,Hispanic,LR spline
+logit,sd_target,1.395967311808871,,ok,Hispanic,LR spline
+logit,q05_target,-4.222124274888875,,ok,Hispanic,LR spline
+logit,q25_target,-2.728096044566149,,ok,Hispanic,LR spline
+logit,q50_target,-1.505510372922252,,ok,Hispanic,LR spline
+logit,q75_target,-0.6079282169225579,,ok,Hispanic,LR spline
+logit,q95_target,0.2559637372596821,,ok,Hispanic,LR spline
+logit,smd,0.1445900463515397,,ok,Hispanic,LR spline
+logit,ks,0.0575342716620825,,ok,Hispanic,LR spline
+logit,wasserstein,0.2065726336188357,,ok,Hispanic,LR spline
+domain,domain_auc,1.0,,ok,Hispanic,LR spline
+outcome,n_labeled,0.0,,ok,Hispanic,LR spline
+outcome,prevalence_source,0.2008639308855291,,ok,Hispanic,LR spline
+age,missing_source,0.0,,ok,Hispanic,XGBoost
+age,missing_target,0.0,,ok,Hispanic,XGBoost
+age,missing_delta,0.0,,ok,Hispanic,XGBoost
+age,js,0.014386564663278,,ok,Hispanic,XGBoost
+age,mean_source,50.07851607165544,,ok,Hispanic,XGBoost
+age,sd_source,18.779620320940825,,ok,Hispanic,XGBoost
+age,q05_source,20.0,,ok,Hispanic,XGBoost
+age,q25_source,34.0,,ok,Hispanic,XGBoost
+age,q50_source,51.0,,ok,Hispanic,XGBoost
+age,q75_source,65.0,,ok,Hispanic,XGBoost
+age,q95_source,80.0,,ok,Hispanic,XGBoost
+age,mean_target,47.55900900900901,,ok,Hispanic,XGBoost
+age,sd_target,17.62466405791875,,ok,Hispanic,XGBoost
+age,q05_target,19.0,,ok,Hispanic,XGBoost
+age,q25_target,33.0,,ok,Hispanic,XGBoost
+age,q50_target,48.5,,ok,Hispanic,XGBoost
+age,q75_target,62.0,,ok,Hispanic,XGBoost
+age,q95_target,75.0,,ok,Hispanic,XGBoost
+age,smd,-0.1383485534277489,,ok,Hispanic,XGBoost
+age,ks,0.0798428717117575,,ok,Hispanic,XGBoost
+age,wasserstein,2.519507062646435,,ok,Hispanic,XGBoost
+sex,missing_source,0.0,,ok,Hispanic,XGBoost
+sex,missing_target,0.0,,ok,Hispanic,XGBoost
+sex,missing_delta,0.0,,ok,Hispanic,XGBoost
+sex,js,0.0010144710253387,,ok,Hispanic,XGBoost
+sex,smd,-0.0750466874417359,1,ok,Hispanic,XGBoost
+sex,smd,0.0750466874417358,2,ok,Hispanic,XGBoost
+sex,unseen_target_fraction,0.0,,ok,Hispanic,XGBoost
+race_ethnicity,missing_source,0.0,,ok,Hispanic,XGBoost
+race_ethnicity,missing_target,0.0,,ok,Hispanic,XGBoost
+race_ethnicity,missing_delta,0.0,,ok,Hispanic,XGBoost
+race_ethnicity,js,0.9999999767556356,,ok,Hispanic,XGBoost
+race_ethnicity,smd,-1.3093845752954736,White NH,ok,Hispanic,XGBoost
+race_ethnicity,smd,-0.9251760119677036,Black NH,ok,Hispanic,XGBoost
+race_ethnicity,smd,-0.7919403761726952,Other,ok,Hispanic,XGBoost
+race_ethnicity,smd,,Hispanic,zero_variance,Hispanic,XGBoost
+race_ethnicity,unseen_target_fraction,1.0,,ok,Hispanic,XGBoost
+bmi,missing_source,0.0210900774996823,,ok,Hispanic,XGBoost
+bmi,missing_target,0.0234234234234234,,ok,Hispanic,XGBoost
+bmi,missing_delta,0.002333345923741,,ok,Hispanic,XGBoost
+bmi,js,0.019888714524189,,ok,Hispanic,XGBoost
+bmi,mean_source,29.28659312134977,,ok,Hispanic,XGBoost
+bmi,sd_source,7.442537617132298,,ok,Hispanic,XGBoost
+bmi,q05_source,19.9,,ok,Hispanic,XGBoost
+bmi,q25_source,24.0,,ok,Hispanic,XGBoost
+bmi,q50_source,28.0,,ok,Hispanic,XGBoost
+bmi,q75_source,33.2,,ok,Hispanic,XGBoost
+bmi,q95_source,43.27999999999992,,ok,Hispanic,XGBoost
+bmi,mean_target,30.59700184501845,,ok,Hispanic,XGBoost
+bmi,sd_target,6.812317846389477,,ok,Hispanic,XGBoost
+bmi,q05_target,21.135,,ok,Hispanic,XGBoost
+bmi,q25_target,26.1,,ok,Hispanic,XGBoost
+bmi,q50_target,29.4,,ok,Hispanic,XGBoost
+bmi,q75_target,33.8,,ok,Hispanic,XGBoost
+bmi,q95_target,43.3,,ok,Hispanic,XGBoost
+bmi,smd,0.1836749502497973,,ok,Hispanic,XGBoost
+bmi,ks,0.1395788185656029,,ok,Hispanic,XGBoost
+bmi,wasserstein,1.365065282044774,,ok,Hispanic,XGBoost
+smoking_status,missing_source,0.0006352432981832,,ok,Hispanic,XGBoost
+smoking_status,missing_target,0.0018018018018018,,ok,Hispanic,XGBoost
+smoking_status,missing_delta,0.0011665585036185,,ok,Hispanic,XGBoost
+smoking_status,js,0.0082640025321143,,ok,Hispanic,XGBoost
+smoking_status,smd,-0.0319585060082618,former,ok,Hispanic,XGBoost
+smoking_status,smd,-0.1957795465880505,current,ok,Hispanic,XGBoost
+smoking_status,smd,0.1755402239264965,never,ok,Hispanic,XGBoost
+smoking_status,unseen_target_fraction,0.0,,ok,Hispanic,XGBoost
+physical_activity,missing_source,0.0025409731927328,,ok,Hispanic,XGBoost
+physical_activity,missing_target,0.0018018018018018,,ok,Hispanic,XGBoost
+physical_activity,missing_delta,-0.000739171390931,,ok,Hispanic,XGBoost
+physical_activity,js,0.0005717968050284,,ok,Hispanic,XGBoost
+physical_activity,smd,-0.0540857505845459,1,ok,Hispanic,XGBoost
+physical_activity,smd,0.0540857505845459,0,ok,Hispanic,XGBoost
+physical_activity,unseen_target_fraction,0.0,,ok,Hispanic,XGBoost
+heart_attack,missing_source,0.0423072036590014,,ok,Hispanic,XGBoost
+heart_attack,missing_target,0.0554054054054054,,ok,Hispanic,XGBoost
+heart_attack,missing_delta,0.013098201746404,,ok,Hispanic,XGBoost
+heart_attack,js,0.0012898259170119,,ok,Hispanic,XGBoost
+heart_attack,smd,0.0601692290201949,0,ok,Hispanic,XGBoost
+heart_attack,smd,-0.0601692290201949,1,ok,Hispanic,XGBoost
+heart_attack,unseen_target_fraction,0.0,,ok,Hispanic,XGBoost
+stroke,missing_source,0.0417990090204548,,ok,Hispanic,XGBoost
+stroke,missing_target,0.0558558558558558,,ok,Hispanic,XGBoost
+stroke,missing_delta,0.014056846835401,,ok,Hispanic,XGBoost
+stroke,js,0.0030345114134043,,ok,Hispanic,XGBoost
+stroke,smd,0.1143573854738648,0,ok,Hispanic,XGBoost
+stroke,smd,-0.1143573854738646,1,ok,Hispanic,XGBoost
+stroke,unseen_target_fraction,0.0,,ok,Hispanic,XGBoost
+probability,js,0.0034515993518385,,ok,Hispanic,XGBoost
+probability,mean_source,0.200494519130098,,ok,Hispanic,XGBoost
+probability,sd_source,0.1785778718203294,,ok,Hispanic,XGBoost
+probability,q05_source,0.0078580845147371,,ok,Hispanic,XGBoost
+probability,q25_source,0.0410274006426334,,ok,Hispanic,XGBoost
+probability,q50_source,0.1549923419952392,,ok,Hispanic,XGBoost
+probability,q75_source,0.3209678083658218,,ok,Hispanic,XGBoost
+probability,q95_source,0.5462280213832855,,ok,Hispanic,XGBoost
+probability,mean_target,0.2167873081352629,,ok,Hispanic,XGBoost
+probability,sd_target,0.1821365014568819,,ok,Hispanic,XGBoost
+probability,q05_target,0.0088628459721803,,ok,Hispanic,XGBoost
+probability,q25_target,0.046647623181343,,ok,Hispanic,XGBoost
+probability,q50_target,0.1727684065699577,,ok,Hispanic,XGBoost
+probability,q75_target,0.3516543284058571,,ok,Hispanic,XGBoost
+probability,q95_target,0.5499914377927776,,ok,Hispanic,XGBoost
+probability,smd,0.0903318381306174,,ok,Hispanic,XGBoost
+probability,ks,0.0510314405372211,,ok,Hispanic,XGBoost
+probability,wasserstein,0.0163142968025374,,ok,Hispanic,XGBoost
+logit,js,0.0034515993518385,,ok,Hispanic,XGBoost
+logit,mean_source,-1.9907414406367865,,ok,Hispanic,XGBoost
+logit,sd_source,1.5729204089563076,,ok,Hispanic,XGBoost
+logit,q05_source,-4.838323587903512,,ok,Hispanic,XGBoost
+logit,q25_source,-3.151622435682727,,ok,Hispanic,XGBoost
+logit,q50_source,-1.6959699808272564,,ok,Hispanic,XGBoost
+logit,q75_source,-0.7493277172884941,,ok,Hispanic,XGBoost
+logit,q95_source,0.1854417399250871,,ok,Hispanic,XGBoost
+logit,mean_target,-1.832031783481388,,ok,Hispanic,XGBoost
+logit,sd_target,1.5218187558539262,,ok,Hispanic,XGBoost
+logit,q05_target,-4.716985253787544,,ok,Hispanic,XGBoost
+logit,q25_target,-3.017363934826223,,ok,Hispanic,XGBoost
+logit,q50_target,-1.5661327296380747,,ok,Hispanic,XGBoost
+logit,q75_target,-0.6117754956931885,,ok,Hispanic,XGBoost
+logit,q95_target,0.200636220455467,,ok,Hispanic,XGBoost
+logit,smd,0.1025534083632217,,ok,Hispanic,XGBoost
+logit,ks,0.0510314405372211,,ok,Hispanic,XGBoost
+logit,wasserstein,0.1588385513572206,,ok,Hispanic,XGBoost
+domain,domain_auc,1.0,,ok,Hispanic,XGBoost
+outcome,n_labeled,0.0,,ok,Hispanic,XGBoost
+outcome,prevalence_source,0.2008639308855291,,ok,Hispanic,XGBoost
+age,missing_source,0.0,,ok,Other,LR spline
+age,missing_target,0.0,,ok,Other,LR spline
+age,missing_delta,0.0,,ok,Other,LR spline
+age,js,0.0173985998794695,,ok,Other,LR spline
+age,mean_source,50.01921143750698,,ok,Other,LR spline
+age,sd_source,18.720835810275503,,ok,Other,LR spline
+age,q05_source,20.0,,ok,Other,LR spline
+age,q25_source,34.0,,ok,Other,LR spline
+age,q50_source,51.0,,ok,Other,LR spline
+age,q75_source,65.0,,ok,Other,LR spline
+age,q95_source,80.0,,ok,Other,LR spline
+age,mean_target,46.05039034776437,,ok,Other,LR spline
+age,sd_target,17.125651577793985,,ok,Other,LR spline
+age,q05_target,19.0,,ok,Other,LR spline
+age,q25_target,31.0,,ok,Other,LR spline
+age,q50_target,46.0,,ok,Other,LR spline
+age,q75_target,60.0,,ok,Other,LR spline
+age,q95_target,75.0,,ok,Other,LR spline
+age,smd,-0.2212153825898297,,ok,Other,LR spline
+age,ks,0.128702869658338,,ok,Other,LR spline
+age,wasserstein,3.968821089742609,,ok,Other,LR spline
+sex,missing_source,0.0,,ok,Other,LR spline
+sex,missing_target,0.0,,ok,Other,LR spline
+sex,missing_delta,0.0,,ok,Other,LR spline
+sex,js,0.0004074725229642,,ok,Other,LR spline
+sex,smd,0.0475454547292793,1,ok,Other,LR spline
+sex,smd,-0.0475454547292795,2,ok,Other,LR spline
+sex,unseen_target_fraction,0.0,,ok,Other,LR spline
+race_ethnicity,missing_source,0.0,,ok,Other,LR spline
+race_ethnicity,missing_target,0.0,,ok,Other,LR spline
+race_ethnicity,missing_delta,0.0,,ok,Other,LR spline
+race_ethnicity,js,0.999999965657826,,ok,Other,LR spline
+race_ethnicity,smd,-1.1686699592631833,White NH,ok,Other,LR spline
+race_ethnicity,smd,-0.8458717032912703,Black NH,ok,Other,LR spline
+race_ethnicity,smd,-0.9941417187752184,Hispanic,ok,Other,LR spline
+race_ethnicity,smd,,Other,zero_variance,Other,LR spline
+race_ethnicity,unseen_target_fraction,1.0,,ok,Other,LR spline
+bmi,missing_source,0.0213336311850776,,ok,Other,LR spline
+bmi,missing_target,0.0220014194464159,,ok,Other,LR spline
+bmi,missing_delta,0.0006677882613382,,ok,Other,LR spline
+bmi,js,0.0564823780680159,,ok,Other,LR spline
+bmi,mean_source,30.19222780187171,,ok,Other,LR spline
+bmi,sd_source,7.344816101201814,,ok,Other,LR spline
+bmi,q05_source,20.3,,ok,Other,LR spline
+bmi,q25_source,25.125,,ok,Other,LR spline
+bmi,q50_source,29.0,,ok,Other,LR spline
+bmi,q75_source,34.0,,ok,Other,LR spline
+bmi,q95_source,43.7,,ok,Other,LR spline
+bmi,mean_target,26.654862119013064,,ok,Other,LR spline
+bmi,sd_target,5.998186147021688,,ok,Other,LR spline
+bmi,q05_target,19.3,,ok,Other,LR spline
+bmi,q25_target,22.6,,ok,Other,LR spline
+bmi,q50_target,25.45,,ok,Other,LR spline
+bmi,q75_target,29.3,,ok,Other,LR spline
+bmi,q95_target,37.9,,ok,Other,LR spline
+bmi,smd,-0.527540484504247,,ok,Other,LR spline
+bmi,ks,0.2474837742739876,,ok,Other,LR spline
+bmi,wasserstein,3.5374341603752053,,ok,Other,LR spline
+smoking_status,missing_source,0.0010052496369931,,ok,Other,LR spline
+smoking_status,missing_target,0.0,,ok,Other,LR spline
+smoking_status,missing_delta,-0.0010052496369931,,ok,Other,LR spline
+smoking_status,js,0.0158091268535434,,ok,Other,LR spline
+smoking_status,smd,-0.2202153973465216,former,ok,Other,LR spline
+smoking_status,smd,-0.1387959458374201,current,ok,Other,LR spline
+smoking_status,smd,0.2912895420637733,never,ok,Other,LR spline
+smoking_status,unseen_target_fraction,0.0,,ok,Other,LR spline
+physical_activity,missing_source,0.0024572768904277,,ok,Other,LR spline
+physical_activity,missing_target,0.0014194464158978,,ok,Other,LR spline
+physical_activity,missing_delta,-0.0010378304745299,,ok,Other,LR spline
+physical_activity,js,0.0009374256603603,,ok,Other,LR spline
+physical_activity,smd,0.0681745444979116,1,ok,Other,LR spline
+physical_activity,smd,-0.0681745444979115,0,ok,Other,LR spline
+physical_activity,unseen_target_fraction,0.0,,ok,Other,LR spline
+heart_attack,missing_source,0.0443426784318105,,ok,Other,LR spline
+heart_attack,missing_target,0.0553584102200141,,ok,Other,LR spline
+heart_attack,missing_delta,0.0110157317882036,,ok,Other,LR spline
+heart_attack,js,0.0018367004569965,,ok,Other,LR spline
+heart_attack,smd,0.0893205273026446,0,ok,Other,LR spline
+heart_attack,smd,-0.0893205273026446,1,ok,Other,LR spline
+heart_attack,unseen_target_fraction,0.0,,ok,Other,LR spline
+stroke,missing_source,0.0443426784318105,,ok,Other,LR spline
+stroke,missing_target,0.0532292405961674,,ok,Other,LR spline
+stroke,missing_delta,0.0088865621643569,,ok,Other,LR spline
+stroke,js,0.0019794387878927,,ok,Other,LR spline
+stroke,smd,0.0983634140341072,0,ok,Other,LR spline
+stroke,smd,-0.0983634140341073,1,ok,Other,LR spline
+stroke,unseen_target_fraction,0.0,,ok,Other,LR spline
+probability,js,0.0253026111922659,,ok,Other,LR spline
+probability,mean_source,0.2123682964213976,,ok,Other,LR spline
+probability,sd_source,0.1755928219090599,,ok,Other,LR spline
+probability,q05_source,0.0100818639927551,,ok,Other,LR spline
+probability,q25_source,0.0546434379413123,,ok,Other,LR spline
+probability,q50_source,0.1743446410918456,,ok,Other,LR spline
+probability,q75_source,0.3345035022775353,,ok,Other,LR spline
+probability,q95_source,0.5467753110969009,,ok,Other,LR spline
+probability,mean_target,0.1542981599123087,,ok,Other,LR spline
+probability,sd_target,0.1479505281507912,,ok,Other,LR spline
+probability,q05_target,0.0095350986528853,,ok,Other,LR spline
+probability,q25_target,0.0364194814616625,,ok,Other,LR spline
+probability,q50_target,0.1049009778116121,,ok,Other,LR spline
+probability,q75_target,0.2318821645015625,,ok,Other,LR spline
+probability,q95_target,0.4533869979703311,,ok,Other,LR spline
+probability,smd,-0.3576605922493944,,ok,Other,LR spline
+probability,ks,0.1587253583634494,,ok,Other,LR spline
+probability,wasserstein,0.0581663018860038,,ok,Other,LR spline
+logit,js,0.0253026111922659,,ok,Other,LR spline
+logit,mean_source,-1.8231128901810976,,ok,Other,LR spline
+logit,sd_source,1.4681068704166151,,ok,Other,LR spline
+logit,q05_source,-4.5868840944767575,,ok,Other,LR spline
+logit,q25_source,-2.850733037530276,,ok,Other,LR spline
+logit,q50_source,-1.5551434092675849,,ok,Other,LR spline
+logit,q75_source,-0.6878860254949976,,ok,Other,LR spline
+logit,q95_source,0.1876499485709982,,ok,Other,LR spline
+logit,mean_target,-2.252846376227856,,ok,Other,LR spline
+logit,sd_target,1.3775352449750276,,ok,Other,LR spline
+logit,q05_target,-4.643194937147676,,ok,Other,LR spline
+logit,q25_target,-3.27555221669995,,ok,Other,LR spline
+logit,q50_target,-2.143917514743566,,ok,Other,LR spline
+logit,q75_target,-1.197713822012524,,ok,Other,LR spline
+logit,q95_target,-0.1869951135048684,,ok,Other,LR spline
+logit,smd,-0.3018763194254494,,ok,Other,LR spline
+logit,ks,0.1587253583634494,,ok,Other,LR spline
+logit,wasserstein,0.4403327058969454,,ok,Other,LR spline
+domain,domain_auc,1.0,,ok,Other,LR spline
+outcome,n_labeled,0.0,,ok,Other,LR spline
+outcome,prevalence_source,0.2123310622137831,,ok,Other,LR spline
+age,missing_source,0.0,,ok,Other,XGBoost
+age,missing_target,0.0,,ok,Other,XGBoost
+age,missing_delta,0.0,,ok,Other,XGBoost
+age,js,0.0173985998794695,,ok,Other,XGBoost
+age,mean_source,50.01921143750698,,ok,Other,XGBoost
+age,sd_source,18.720835810275503,,ok,Other,XGBoost
+age,q05_source,20.0,,ok,Other,XGBoost
+age,q25_source,34.0,,ok,Other,XGBoost
+age,q50_source,51.0,,ok,Other,XGBoost
+age,q75_source,65.0,,ok,Other,XGBoost
+age,q95_source,80.0,,ok,Other,XGBoost
+age,mean_target,46.05039034776437,,ok,Other,XGBoost
+age,sd_target,17.125651577793985,,ok,Other,XGBoost
+age,q05_target,19.0,,ok,Other,XGBoost
+age,q25_target,31.0,,ok,Other,XGBoost
+age,q50_target,46.0,,ok,Other,XGBoost
+age,q75_target,60.0,,ok,Other,XGBoost
+age,q95_target,75.0,,ok,Other,XGBoost
+age,smd,-0.2212153825898297,,ok,Other,XGBoost
+age,ks,0.128702869658338,,ok,Other,XGBoost
+age,wasserstein,3.968821089742609,,ok,Other,XGBoost
+sex,missing_source,0.0,,ok,Other,XGBoost
+sex,missing_target,0.0,,ok,Other,XGBoost
+sex,missing_delta,0.0,,ok,Other,XGBoost
+sex,js,0.0004074725229642,,ok,Other,XGBoost
+sex,smd,0.0475454547292793,1,ok,Other,XGBoost
+sex,smd,-0.0475454547292795,2,ok,Other,XGBoost
+sex,unseen_target_fraction,0.0,,ok,Other,XGBoost
+race_ethnicity,missing_source,0.0,,ok,Other,XGBoost
+race_ethnicity,missing_target,0.0,,ok,Other,XGBoost
+race_ethnicity,missing_delta,0.0,,ok,Other,XGBoost
+race_ethnicity,js,0.999999965657826,,ok,Other,XGBoost
+race_ethnicity,smd,-1.1686699592631833,White NH,ok,Other,XGBoost
+race_ethnicity,smd,-0.8458717032912703,Black NH,ok,Other,XGBoost
+race_ethnicity,smd,-0.9941417187752184,Hispanic,ok,Other,XGBoost
+race_ethnicity,smd,,Other,zero_variance,Other,XGBoost
+race_ethnicity,unseen_target_fraction,1.0,,ok,Other,XGBoost
+bmi,missing_source,0.0213336311850776,,ok,Other,XGBoost
+bmi,missing_target,0.0220014194464159,,ok,Other,XGBoost
+bmi,missing_delta,0.0006677882613382,,ok,Other,XGBoost
+bmi,js,0.0564823780680159,,ok,Other,XGBoost
+bmi,mean_source,30.19222780187171,,ok,Other,XGBoost
+bmi,sd_source,7.344816101201814,,ok,Other,XGBoost
+bmi,q05_source,20.3,,ok,Other,XGBoost
+bmi,q25_source,25.125,,ok,Other,XGBoost
+bmi,q50_source,29.0,,ok,Other,XGBoost
+bmi,q75_source,34.0,,ok,Other,XGBoost
+bmi,q95_source,43.7,,ok,Other,XGBoost
+bmi,mean_target,26.654862119013064,,ok,Other,XGBoost
+bmi,sd_target,5.998186147021688,,ok,Other,XGBoost
+bmi,q05_target,19.3,,ok,Other,XGBoost
+bmi,q25_target,22.6,,ok,Other,XGBoost
+bmi,q50_target,25.45,,ok,Other,XGBoost
+bmi,q75_target,29.3,,ok,Other,XGBoost
+bmi,q95_target,37.9,,ok,Other,XGBoost
+bmi,smd,-0.527540484504247,,ok,Other,XGBoost
+bmi,ks,0.2474837742739876,,ok,Other,XGBoost
+bmi,wasserstein,3.5374341603752053,,ok,Other,XGBoost
+smoking_status,missing_source,0.0010052496369931,,ok,Other,XGBoost
+smoking_status,missing_target,0.0,,ok,Other,XGBoost
+smoking_status,missing_delta,-0.0010052496369931,,ok,Other,XGBoost
+smoking_status,js,0.0158091268535434,,ok,Other,XGBoost
+smoking_status,smd,-0.2202153973465216,former,ok,Other,XGBoost
+smoking_status,smd,-0.1387959458374201,current,ok,Other,XGBoost
+smoking_status,smd,0.2912895420637733,never,ok,Other,XGBoost
+smoking_status,unseen_target_fraction,0.0,,ok,Other,XGBoost
+physical_activity,missing_source,0.0024572768904277,,ok,Other,XGBoost
+physical_activity,missing_target,0.0014194464158978,,ok,Other,XGBoost
+physical_activity,missing_delta,-0.0010378304745299,,ok,Other,XGBoost
+physical_activity,js,0.0009374256603603,,ok,Other,XGBoost
+physical_activity,smd,0.0681745444979116,1,ok,Other,XGBoost
+physical_activity,smd,-0.0681745444979115,0,ok,Other,XGBoost
+physical_activity,unseen_target_fraction,0.0,,ok,Other,XGBoost
+heart_attack,missing_source,0.0443426784318105,,ok,Other,XGBoost
+heart_attack,missing_target,0.0553584102200141,,ok,Other,XGBoost
+heart_attack,missing_delta,0.0110157317882036,,ok,Other,XGBoost
+heart_attack,js,0.0018367004569965,,ok,Other,XGBoost
+heart_attack,smd,0.0893205273026446,0,ok,Other,XGBoost
+heart_attack,smd,-0.0893205273026446,1,ok,Other,XGBoost
+heart_attack,unseen_target_fraction,0.0,,ok,Other,XGBoost
+stroke,missing_source,0.0443426784318105,,ok,Other,XGBoost
+stroke,missing_target,0.0532292405961674,,ok,Other,XGBoost
+stroke,missing_delta,0.0088865621643569,,ok,Other,XGBoost
+stroke,js,0.0019794387878927,,ok,Other,XGBoost
+stroke,smd,0.0983634140341072,0,ok,Other,XGBoost
+stroke,smd,-0.0983634140341073,1,ok,Other,XGBoost
+stroke,unseen_target_fraction,0.0,,ok,Other,XGBoost
+probability,js,0.0241926347905335,,ok,Other,XGBoost
+probability,mean_source,0.2123472058638611,,ok,Other,XGBoost
+probability,sd_source,0.1792063829610197,,ok,Other,XGBoost
+probability,q05_source,0.0091479413211345,,ok,Other,XGBoost
+probability,q25_source,0.0451779179275035,,ok,Other,XGBoost
+probability,q50_source,0.175061747431755,,ok,Other,XGBoost
+probability,q75_source,0.3409878611564636,,ok,Other,XGBoost
+probability,q95_source,0.5462427616119385,,ok,Other,XGBoost
+probability,mean_target,0.1549432112052415,,ok,Other,XGBoost
+probability,sd_target,0.1550440539870046,,ok,Other,XGBoost
+probability,q05_target,0.0088574839755892,,ok,Other,XGBoost
+probability,q25_target,0.0300172828137874,,ok,Other,XGBoost
+probability,q50_target,0.104052647948265,,ok,Other,XGBoost
+probability,q75_target,0.2437285184860229,,ok,Other,XGBoost
+probability,q95_target,0.488576167821884,,ok,Other,XGBoost
+probability,smd,-0.3425850160120581,,ok,Other,XGBoost
+probability,ks,0.1596702819241275,,ok,Other,XGBoost
+probability,wasserstein,0.0574243228503218,,ok,Other,XGBoost
+logit,js,0.0241926347905335,,ok,Other,XGBoost
+logit,mean_source,-1.873189768225891,,ok,Other,XGBoost
+logit,sd_source,1.5330129818348894,,ok,Other,XGBoost
+logit,q05_source,-4.685036487911138,,ok,Other,XGBoost
+logit,q25_source,-3.050916595593653,,ok,Other,XGBoost
+logit,q50_source,-1.5501697840053807,,ok,Other,XGBoost
+logit,q75_source,-0.6588950755610035,,ok,Other,XGBoost
+logit,q95_source,0.1855011575234183,,ok,Other,XGBoost
+logit,mean_target,-2.32488437941016,,ok,Other,XGBoost
+logit,sd_target,1.4722967997778866,,ok,Other,XGBoost
+logit,q05_target,-4.717595585686402,,ok,Other,XGBoost
+logit,q25_target,-3.4755049444281503,,ok,Other,XGBoost
+logit,q50_target,-2.152984651055893,,ok,Other,XGBoost
+logit,q75_target,-1.1323454375431343,,ok,Other,XGBoost
+logit,q95_target,-0.0457033078614647,,ok,Other,XGBoost
+logit,smd,-0.300536377530736,,ok,Other,XGBoost
+logit,ks,0.1596702819241275,,ok,Other,XGBoost
+logit,wasserstein,0.4555663707387533,,ok,Other,XGBoost
+domain,domain_auc,1.0,,ok,Other,XGBoost
+outcome,n_labeled,0.0,,ok,Other,XGBoost
+outcome,prevalence_source,0.2123310622137831,,ok,Other,XGBoost

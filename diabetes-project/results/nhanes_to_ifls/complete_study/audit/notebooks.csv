@@ -1,0 +1,15 @@
+notebook,code,unexecuted,errors,outputs,role,sha256
+01_data_preprocessing.ipynb,77.0,42.0,0.0,69.0,legacy,6ae1c82298847b8f1074be58b9ca37b85bec8818710aa24b6d2260c174acc875
+02_eda.ipynb,15.0,0.0,0.0,14.0,legacy,b7d4357812768d6e2d41b49f2604bbc10766fdc546374a88af01e7a64c1a0531
+03_modeling.ipynb,45.0,0.0,0.0,67.0,legacy,46043c8e1f4851b5af6e1d7e5fe34ca00b1814dfa442ca1e985d39fe6ae0e753
+04_external_validation.ipynb,12.0,0.0,0.0,16.0,legacy,4e7a7be97d69418488dd97f14b172d92d0020f5f44aa14462d9307314ba3456c
+05_fairness.ipynb,19.0,0.0,0.0,38.0,legacy,9a515649ffee16fa53ef28a23730e4ab316e03048cd3f2cca64cb11835a2f808
+06_explainability.ipynb,6.0,0.0,0.0,9.0,legacy,e119b334a830dd5c493a5f5266062a4d80e74533542fa52a1097fcedb874dcc0
+07_auc_ap_dataset_shift.ipynb,17.0,0.0,0.0,50.0,legacy,a7076d1b391abec9c430edeee6fdbc3c79cc82bbf231d63b5fd91bbec7917177
+08_reverse_validation.ipynb,20.0,12.0,0.0,39.0,legacy,c3fedddc6ebb7d1f58139acf7683ef38f07f5c3c401c629513ccd385768e4e93
+09_steps_pilot.ipynb,8.0,2.0,0.0,8.0,legacy,7a26147fe25719aadf416f4f92e9cb464f9f043984511b6d5e331a312aa08323
+10_label_harmonization.ipynb,,,,,empty placeholder,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+11_feature_harmonization.ipynb,,,,,empty placeholder,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+12_feature_ablation.ipynb,,,,,empty placeholder,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+14_ifls_transfer.ipynb,7.0,0.0,0.0,16.0,baseline,548eea5069aff0e4df96e2f8cdf810fed77cd0b5f1b1133b326483204ca3ec52
+15_nhanes_ifls_complete_study.ipynb,20.0,0.0,0.0,76.0,study,a11c77924e62e456fa393a1557bac0e5914f2379b99614fe9c9f49a3c2d458d4

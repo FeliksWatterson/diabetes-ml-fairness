@@ -1,0 +1,15 @@
+model,n_labels,M0,M1,M2,M3
+LR spline,0,100,0,0,0
+LR spline,25,100,0,0,0
+LR spline,50,93,3,4,0
+LR spline,100,92,7,1,0
+LR spline,200,73,21,6,0
+LR spline,400,38,43,19,0
+LR spline,800,82,13,3,2
+XGBoost,0,100,0,0,0
+XGBoost,25,100,0,0,0
+XGBoost,50,86,6,8,0
+XGBoost,100,78,13,9,0
+XGBoost,200,49,26,25,0
+XGBoost,400,14,25,49,12
+XGBoost,800,1,9,65,25

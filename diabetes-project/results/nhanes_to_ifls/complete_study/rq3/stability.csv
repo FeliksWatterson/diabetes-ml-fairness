@@ -1,0 +1,321 @@
+stage,target,model,criterion,sustained,budget,probability
+D1,Black NH,LR spline,joint,False,0,1.0
+D1,Black NH,LR spline,joint,False,25,0.0
+D1,Black NH,LR spline,joint,False,50,0.0
+D1,Black NH,LR spline,joint,False,100,0.0
+D1,Black NH,LR spline,joint,False,200,0.0
+D1,Black NH,LR spline,joint,False,400,0.0
+D1,Black NH,LR spline,joint,False,800,0.0
+D1,Black NH,LR spline,joint,False,not_reached,0.0
+D1,Black NH,LR spline,joint,True,0,1.0
+D1,Black NH,LR spline,joint,True,25,0.0
+D1,Black NH,LR spline,joint,True,50,0.0
+D1,Black NH,LR spline,joint,True,100,0.0
+D1,Black NH,LR spline,joint,True,200,0.0
+D1,Black NH,LR spline,joint,True,400,0.0
+D1,Black NH,LR spline,joint,True,800,0.0
+D1,Black NH,LR spline,joint,True,not_reached,0.0
+D1,Black NH,LR spline,discrimination,False,0,0.0
+D1,Black NH,LR spline,discrimination,False,25,0.0
+D1,Black NH,LR spline,discrimination,False,50,0.0
+D1,Black NH,LR spline,discrimination,False,100,0.0
+D1,Black NH,LR spline,discrimination,False,200,0.0
+D1,Black NH,LR spline,discrimination,False,400,0.0
+D1,Black NH,LR spline,discrimination,False,800,0.0
+D1,Black NH,LR spline,discrimination,False,not_reached,1.0
+D1,Black NH,LR spline,discrimination,True,0,0.0
+D1,Black NH,LR spline,discrimination,True,25,0.0
+D1,Black NH,LR spline,discrimination,True,50,0.0
+D1,Black NH,LR spline,discrimination,True,100,0.0
+D1,Black NH,LR spline,discrimination,True,200,0.0
+D1,Black NH,LR spline,discrimination,True,400,0.0
+D1,Black NH,LR spline,discrimination,True,800,0.0
+D1,Black NH,LR spline,discrimination,True,not_reached,1.0
+D1,Black NH,XGBoost,joint,False,0,1.0
+D1,Black NH,XGBoost,joint,False,25,0.0
+D1,Black NH,XGBoost,joint,False,50,0.0
+D1,Black NH,XGBoost,joint,False,100,0.0
+D1,Black NH,XGBoost,joint,False,200,0.0
+D1,Black NH,XGBoost,joint,False,400,0.0
+D1,Black NH,XGBoost,joint,False,800,0.0
+D1,Black NH,XGBoost,joint,False,not_reached,0.0
+D1,Black NH,XGBoost,joint,True,0,1.0
+D1,Black NH,XGBoost,joint,True,25,0.0
+D1,Black NH,XGBoost,joint,True,50,0.0
+D1,Black NH,XGBoost,joint,True,100,0.0
+D1,Black NH,XGBoost,joint,True,200,0.0
+D1,Black NH,XGBoost,joint,True,400,0.0
+D1,Black NH,XGBoost,joint,True,800,0.0
+D1,Black NH,XGBoost,joint,True,not_reached,0.0
+D1,Black NH,XGBoost,discrimination,False,0,0.0
+D1,Black NH,XGBoost,discrimination,False,25,0.0
+D1,Black NH,XGBoost,discrimination,False,50,0.0
+D1,Black NH,XGBoost,discrimination,False,100,0.0
+D1,Black NH,XGBoost,discrimination,False,200,0.0
+D1,Black NH,XGBoost,discrimination,False,400,0.0
+D1,Black NH,XGBoost,discrimination,False,800,0.0
+D1,Black NH,XGBoost,discrimination,False,not_reached,1.0
+D1,Black NH,XGBoost,discrimination,True,0,0.0
+D1,Black NH,XGBoost,discrimination,True,25,0.0
+D1,Black NH,XGBoost,discrimination,True,50,0.0
+D1,Black NH,XGBoost,discrimination,True,100,0.0
+D1,Black NH,XGBoost,discrimination,True,200,0.0
+D1,Black NH,XGBoost,discrimination,True,400,0.0
+D1,Black NH,XGBoost,discrimination,True,800,0.0
+D1,Black NH,XGBoost,discrimination,True,not_reached,1.0
+D1,Hispanic,LR spline,joint,False,0,1.0
+D1,Hispanic,LR spline,joint,False,25,0.0
+D1,Hispanic,LR spline,joint,False,50,0.0
+D1,Hispanic,LR spline,joint,False,100,0.0
+D1,Hispanic,LR spline,joint,False,200,0.0
+D1,Hispanic,LR spline,joint,False,400,0.0
+D1,Hispanic,LR spline,joint,False,800,0.0
+D1,Hispanic,LR spline,joint,False,not_reached,0.0
+D1,Hispanic,LR spline,joint,True,0,0.8312
+D1,Hispanic,LR spline,joint,True,25,0.0
+D1,Hispanic,LR spline,joint,True,50,0.0
+D1,Hispanic,LR spline,joint,True,100,0.0
+D1,Hispanic,LR spline,joint,True,200,0.0
+D1,Hispanic,LR spline,joint,True,400,0.0
+D1,Hispanic,LR spline,joint,True,800,0.0
+D1,Hispanic,LR spline,joint,True,not_reached,0.1688
+D1,Hispanic,LR spline,discrimination,False,0,0.0
+D1,Hispanic,LR spline,discrimination,False,25,0.0
+D1,Hispanic,LR spline,discrimination,False,50,0.0
+D1,Hispanic,LR spline,discrimination,False,100,0.0
+D1,Hispanic,LR spline,discrimination,False,200,0.0
+D1,Hispanic,LR spline,discrimination,False,400,0.0
+D1,Hispanic,LR spline,discrimination,False,800,0.0
+D1,Hispanic,LR spline,discrimination,False,not_reached,1.0
+D1,Hispanic,LR spline,discrimination,True,0,0.0
+D1,Hispanic,LR spline,discrimination,True,25,0.0
+D1,Hispanic,LR spline,discrimination,True,50,0.0
+D1,Hispanic,LR spline,discrimination,True,100,0.0
+D1,Hispanic,LR spline,discrimination,True,200,0.0
+D1,Hispanic,LR spline,discrimination,True,400,0.0
+D1,Hispanic,LR spline,discrimination,True,800,0.0
+D1,Hispanic,LR spline,discrimination,True,not_reached,1.0
+D1,Hispanic,XGBoost,joint,False,0,0.0
+D1,Hispanic,XGBoost,joint,False,25,0.0
+D1,Hispanic,XGBoost,joint,False,50,0.0
+D1,Hispanic,XGBoost,joint,False,100,0.0
+D1,Hispanic,XGBoost,joint,False,200,0.0
+D1,Hispanic,XGBoost,joint,False,400,0.0
+D1,Hispanic,XGBoost,joint,False,800,0.0
+D1,Hispanic,XGBoost,joint,False,not_reached,1.0
+D1,Hispanic,XGBoost,joint,True,0,0.0
+D1,Hispanic,XGBoost,joint,True,25,0.0
+D1,Hispanic,XGBoost,joint,True,50,0.0
+D1,Hispanic,XGBoost,joint,True,100,0.0
+D1,Hispanic,XGBoost,joint,True,200,0.0
+D1,Hispanic,XGBoost,joint,True,400,0.0
+D1,Hispanic,XGBoost,joint,True,800,0.0
+D1,Hispanic,XGBoost,joint,True,not_reached,1.0
+D1,Hispanic,XGBoost,discrimination,False,0,0.0
+D1,Hispanic,XGBoost,discrimination,False,25,0.0
+D1,Hispanic,XGBoost,discrimination,False,50,0.0
+D1,Hispanic,XGBoost,discrimination,False,100,0.0
+D1,Hispanic,XGBoost,discrimination,False,200,0.0
+D1,Hispanic,XGBoost,discrimination,False,400,0.0
+D1,Hispanic,XGBoost,discrimination,False,800,0.0
+D1,Hispanic,XGBoost,discrimination,False,not_reached,1.0
+D1,Hispanic,XGBoost,discrimination,True,0,0.0
+D1,Hispanic,XGBoost,discrimination,True,25,0.0
+D1,Hispanic,XGBoost,discrimination,True,50,0.0
+D1,Hispanic,XGBoost,discrimination,True,100,0.0
+D1,Hispanic,XGBoost,discrimination,True,200,0.0
+D1,Hispanic,XGBoost,discrimination,True,400,0.0
+D1,Hispanic,XGBoost,discrimination,True,800,0.0
+D1,Hispanic,XGBoost,discrimination,True,not_reached,1.0
+D1,Other,LR spline,joint,False,0,0.0
+D1,Other,LR spline,joint,False,25,0.0
+D1,Other,LR spline,joint,False,50,0.0
+D1,Other,LR spline,joint,False,100,0.0
+D1,Other,LR spline,joint,False,200,0.0
+D1,Other,LR spline,joint,False,400,0.0
+D1,Other,LR spline,joint,False,800,0.0
+D1,Other,LR spline,joint,False,not_reached,1.0
+D1,Other,LR spline,joint,True,0,0.0
+D1,Other,LR spline,joint,True,25,0.0
+D1,Other,LR spline,joint,True,50,0.0
+D1,Other,LR spline,joint,True,100,0.0
+D1,Other,LR spline,joint,True,200,0.0
+D1,Other,LR spline,joint,True,400,0.0
+D1,Other,LR spline,joint,True,800,0.0
+D1,Other,LR spline,joint,True,not_reached,1.0
+D1,Other,LR spline,discrimination,False,0,0.0
+D1,Other,LR spline,discrimination,False,25,0.0
+D1,Other,LR spline,discrimination,False,50,0.0
+D1,Other,LR spline,discrimination,False,100,0.0
+D1,Other,LR spline,discrimination,False,200,0.0
+D1,Other,LR spline,discrimination,False,400,0.0
+D1,Other,LR spline,discrimination,False,800,0.0
+D1,Other,LR spline,discrimination,False,not_reached,1.0
+D1,Other,LR spline,discrimination,True,0,0.0
+D1,Other,LR spline,discrimination,True,25,0.0
+D1,Other,LR spline,discrimination,True,50,0.0
+D1,Other,LR spline,discrimination,True,100,0.0
+D1,Other,LR spline,discrimination,True,200,0.0
+D1,Other,LR spline,discrimination,True,400,0.0
+D1,Other,LR spline,discrimination,True,800,0.0
+D1,Other,LR spline,discrimination,True,not_reached,1.0
+D1,Other,XGBoost,joint,False,0,0.0
+D1,Other,XGBoost,joint,False,25,0.0
+D1,Other,XGBoost,joint,False,50,0.0
+D1,Other,XGBoost,joint,False,100,0.0
+D1,Other,XGBoost,joint,False,200,0.0
+D1,Other,XGBoost,joint,False,400,0.0
+D1,Other,XGBoost,joint,False,800,0.0
+D1,Other,XGBoost,joint,False,not_reached,1.0
+D1,Other,XGBoost,joint,True,0,0.0
+D1,Other,XGBoost,joint,True,25,0.0
+D1,Other,XGBoost,joint,True,50,0.0
+D1,Other,XGBoost,joint,True,100,0.0
+D1,Other,XGBoost,joint,True,200,0.0
+D1,Other,XGBoost,joint,True,400,0.0
+D1,Other,XGBoost,joint,True,800,0.0
+D1,Other,XGBoost,joint,True,not_reached,1.0
+D1,Other,XGBoost,discrimination,False,0,0.0
+D1,Other,XGBoost,discrimination,False,25,0.0
+D1,Other,XGBoost,discrimination,False,50,0.0
+D1,Other,XGBoost,discrimination,False,100,0.0
+D1,Other,XGBoost,discrimination,False,200,0.0
+D1,Other,XGBoost,discrimination,False,400,0.0
+D1,Other,XGBoost,discrimination,False,800,0.0
+D1,Other,XGBoost,discrimination,False,not_reached,1.0
+D1,Other,XGBoost,discrimination,True,0,0.0
+D1,Other,XGBoost,discrimination,True,25,0.0
+D1,Other,XGBoost,discrimination,True,50,0.0
+D1,Other,XGBoost,discrimination,True,100,0.0
+D1,Other,XGBoost,discrimination,True,200,0.0
+D1,Other,XGBoost,discrimination,True,400,0.0
+D1,Other,XGBoost,discrimination,True,800,0.0
+D1,Other,XGBoost,discrimination,True,not_reached,1.0
+D1,White NH,LR spline,joint,False,0,0.0
+D1,White NH,LR spline,joint,False,25,0.0
+D1,White NH,LR spline,joint,False,50,0.0
+D1,White NH,LR spline,joint,False,100,0.0
+D1,White NH,LR spline,joint,False,200,0.0
+D1,White NH,LR spline,joint,False,400,0.0001
+D1,White NH,LR spline,joint,False,800,0.6617
+D1,White NH,LR spline,joint,False,not_reached,0.3382
+D1,White NH,LR spline,joint,True,0,0.0
+D1,White NH,LR spline,joint,True,25,0.0
+D1,White NH,LR spline,joint,True,50,0.0
+D1,White NH,LR spline,joint,True,100,0.0
+D1,White NH,LR spline,joint,True,200,0.0
+D1,White NH,LR spline,joint,True,400,0.0
+D1,White NH,LR spline,joint,True,800,0.6617
+D1,White NH,LR spline,joint,True,not_reached,0.3383
+D1,White NH,LR spline,discrimination,False,0,0.0
+D1,White NH,LR spline,discrimination,False,25,0.0
+D1,White NH,LR spline,discrimination,False,50,0.0
+D1,White NH,LR spline,discrimination,False,100,0.0
+D1,White NH,LR spline,discrimination,False,200,0.0
+D1,White NH,LR spline,discrimination,False,400,0.0
+D1,White NH,LR spline,discrimination,False,800,0.0
+D1,White NH,LR spline,discrimination,False,not_reached,1.0
+D1,White NH,LR spline,discrimination,True,0,0.0
+D1,White NH,LR spline,discrimination,True,25,0.0
+D1,White NH,LR spline,discrimination,True,50,0.0
+D1,White NH,LR spline,discrimination,True,100,0.0
+D1,White NH,LR spline,discrimination,True,200,0.0
+D1,White NH,LR spline,discrimination,True,400,0.0
+D1,White NH,LR spline,discrimination,True,800,0.0
+D1,White NH,LR spline,discrimination,True,not_reached,1.0
+D1,White NH,XGBoost,joint,False,0,0.0
+D1,White NH,XGBoost,joint,False,25,0.0
+D1,White NH,XGBoost,joint,False,50,0.0
+D1,White NH,XGBoost,joint,False,100,0.0
+D1,White NH,XGBoost,joint,False,200,0.0
+D1,White NH,XGBoost,joint,False,400,0.0001
+D1,White NH,XGBoost,joint,False,800,0.9648
+D1,White NH,XGBoost,joint,False,not_reached,0.0351
+D1,White NH,XGBoost,joint,True,0,0.0
+D1,White NH,XGBoost,joint,True,25,0.0
+D1,White NH,XGBoost,joint,True,50,0.0
+D1,White NH,XGBoost,joint,True,100,0.0
+D1,White NH,XGBoost,joint,True,200,0.0
+D1,White NH,XGBoost,joint,True,400,0.0001
+D1,White NH,XGBoost,joint,True,800,0.9648
+D1,White NH,XGBoost,joint,True,not_reached,0.0351
+D1,White NH,XGBoost,discrimination,False,0,0.0
+D1,White NH,XGBoost,discrimination,False,25,0.0
+D1,White NH,XGBoost,discrimination,False,50,0.0
+D1,White NH,XGBoost,discrimination,False,100,0.0
+D1,White NH,XGBoost,discrimination,False,200,0.0
+D1,White NH,XGBoost,discrimination,False,400,0.0
+D1,White NH,XGBoost,discrimination,False,800,0.0
+D1,White NH,XGBoost,discrimination,False,not_reached,1.0
+D1,White NH,XGBoost,discrimination,True,0,0.0
+D1,White NH,XGBoost,discrimination,True,25,0.0
+D1,White NH,XGBoost,discrimination,True,50,0.0
+D1,White NH,XGBoost,discrimination,True,100,0.0
+D1,White NH,XGBoost,discrimination,True,200,0.0
+D1,White NH,XGBoost,discrimination,True,400,0.0
+D1,White NH,XGBoost,discrimination,True,800,0.0
+D1,White NH,XGBoost,discrimination,True,not_reached,1.0
+D2,IFLS5,LR spline,joint,False,0,0.0
+D2,IFLS5,LR spline,joint,False,25,0.0
+D2,IFLS5,LR spline,joint,False,50,0.0
+D2,IFLS5,LR spline,joint,False,100,0.0
+D2,IFLS5,LR spline,joint,False,200,0.0
+D2,IFLS5,LR spline,joint,False,400,0.0
+D2,IFLS5,LR spline,joint,False,800,0.0
+D2,IFLS5,LR spline,joint,False,not_reached,1.0
+D2,IFLS5,LR spline,joint,True,0,0.0
+D2,IFLS5,LR spline,joint,True,25,0.0
+D2,IFLS5,LR spline,joint,True,50,0.0
+D2,IFLS5,LR spline,joint,True,100,0.0
+D2,IFLS5,LR spline,joint,True,200,0.0
+D2,IFLS5,LR spline,joint,True,400,0.0
+D2,IFLS5,LR spline,joint,True,800,0.0
+D2,IFLS5,LR spline,joint,True,not_reached,1.0
+D2,IFLS5,LR spline,discrimination,False,0,0.0
+D2,IFLS5,LR spline,discrimination,False,25,0.0
+D2,IFLS5,LR spline,discrimination,False,50,0.0
+D2,IFLS5,LR spline,discrimination,False,100,0.0
+D2,IFLS5,LR spline,discrimination,False,200,0.0
+D2,IFLS5,LR spline,discrimination,False,400,0.0
+D2,IFLS5,LR spline,discrimination,False,800,0.0
+D2,IFLS5,LR spline,discrimination,False,not_reached,1.0
+D2,IFLS5,LR spline,discrimination,True,0,0.0
+D2,IFLS5,LR spline,discrimination,True,25,0.0
+D2,IFLS5,LR spline,discrimination,True,50,0.0
+D2,IFLS5,LR spline,discrimination,True,100,0.0
+D2,IFLS5,LR spline,discrimination,True,200,0.0
+D2,IFLS5,LR spline,discrimination,True,400,0.0
+D2,IFLS5,LR spline,discrimination,True,800,0.0
+D2,IFLS5,LR spline,discrimination,True,not_reached,1.0
+D2,IFLS5,XGBoost,joint,False,0,0.0
+D2,IFLS5,XGBoost,joint,False,25,0.0
+D2,IFLS5,XGBoost,joint,False,50,0.0
+D2,IFLS5,XGBoost,joint,False,100,0.0
+D2,IFLS5,XGBoost,joint,False,200,0.0
+D2,IFLS5,XGBoost,joint,False,400,0.0
+D2,IFLS5,XGBoost,joint,False,800,0.0
+D2,IFLS5,XGBoost,joint,False,not_reached,1.0
+D2,IFLS5,XGBoost,joint,True,0,0.0
+D2,IFLS5,XGBoost,joint,True,25,0.0
+D2,IFLS5,XGBoost,joint,True,50,0.0
+D2,IFLS5,XGBoost,joint,True,100,0.0
+D2,IFLS5,XGBoost,joint,True,200,0.0
+D2,IFLS5,XGBoost,joint,True,400,0.0
+D2,IFLS5,XGBoost,joint,True,800,0.0
+D2,IFLS5,XGBoost,joint,True,not_reached,1.0
+D2,IFLS5,XGBoost,discrimination,False,0,0.0
+D2,IFLS5,XGBoost,discrimination,False,25,0.0
+D2,IFLS5,XGBoost,discrimination,False,50,0.0
+D2,IFLS5,XGBoost,discrimination,False,100,0.0
+D2,IFLS5,XGBoost,discrimination,False,200,0.0
+D2,IFLS5,XGBoost,discrimination,False,400,0.0
+D2,IFLS5,XGBoost,discrimination,False,800,0.0
+D2,IFLS5,XGBoost,discrimination,False,not_reached,1.0
+D2,IFLS5,XGBoost,discrimination,True,0,0.0
+D2,IFLS5,XGBoost,discrimination,True,25,0.0
+D2,IFLS5,XGBoost,discrimination,True,50,0.0
+D2,IFLS5,XGBoost,discrimination,True,100,0.0
+D2,IFLS5,XGBoost,discrimination,True,200,0.0
+D2,IFLS5,XGBoost,discrimination,True,400,0.0
+D2,IFLS5,XGBoost,discrimination,True,800,0.0
+D2,IFLS5,XGBoost,discrimination,True,not_reached,1.0

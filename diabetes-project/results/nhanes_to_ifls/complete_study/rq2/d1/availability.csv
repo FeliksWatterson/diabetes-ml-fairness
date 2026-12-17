@@ -1,0 +1,721 @@
+target,model,n_labels,method,effective,status,reason,count,rate
+Black NH,LR spline,0,Adaptive,M0,ok,,100,1.0
+Black NH,LR spline,0,Local-only,Local-only,unavailable,no_labels,100,1.0
+Black NH,LR spline,0,M0,M0,ok,,100,1.0
+Black NH,LR spline,0,M1,M0,fallback,no_labels,100,1.0
+Black NH,LR spline,0,M2,M0,fallback,no_labels,100,1.0
+Black NH,LR spline,0,M3,M0,fallback,no_labels,100,1.0
+Black NH,LR spline,0,Oracle,M0,ok,,100,1.0
+Black NH,LR spline,0,Pooled,M0,ok,,100,1.0
+Black NH,LR spline,0,Target-trained,Target-trained,ok,,100,1.0
+Black NH,LR spline,0,U0-EM,U0-EM,ok,,100,1.0
+Black NH,LR spline,0,U0-IW,U0-IW,unavailable,see_zero_diagnostics,100,1.0
+Black NH,LR spline,25,Adaptive,M0,ok,,99,0.99
+Black NH,LR spline,25,Adaptive,M1,ok,,1,0.01
+Black NH,LR spline,25,Local-only,Local-only,ok,,100,1.0
+Black NH,LR spline,25,M0,M0,ok,,100,1.0
+Black NH,LR spline,25,M1,M1,ok,,100,1.0
+Black NH,LR spline,25,M2,M1,fallback,fewer_than_50_units,100,1.0
+Black NH,LR spline,25,M3,M1,fallback,fewer_than_50_units,100,1.0
+Black NH,LR spline,25,Oracle,M0,ok,,79,0.79
+Black NH,LR spline,25,Oracle,M1,ok,,21,0.21
+Black NH,LR spline,25,Pooled,Pooled,ok,,100,1.0
+Black NH,LR spline,25,Target-trained,Target-trained,ok,,100,1.0
+Black NH,LR spline,50,Adaptive,M0,ok,,99,0.99
+Black NH,LR spline,50,Adaptive,M2,ok,,1,0.01
+Black NH,LR spline,50,Local-only,Local-only,ok,,100,1.0
+Black NH,LR spline,50,M0,M0,ok,,100,1.0
+Black NH,LR spline,50,M1,M1,ok,,100,1.0
+Black NH,LR spline,50,M2,M2,ok,,100,1.0
+Black NH,LR spline,50,M3,M2,fallback,insufficient_units_for_revision,100,1.0
+Black NH,LR spline,50,Oracle,M0,ok,,81,0.81
+Black NH,LR spline,50,Oracle,M1,ok,,19,0.19
+Black NH,LR spline,50,Pooled,Pooled,ok,,100,1.0
+Black NH,LR spline,50,Target-trained,Target-trained,ok,,100,1.0
+Black NH,LR spline,100,Adaptive,M0,ok,,97,0.97
+Black NH,LR spline,100,Adaptive,M1,ok,,2,0.02
+Black NH,LR spline,100,Adaptive,M2,ok,,1,0.01
+Black NH,LR spline,100,Local-only,Local-only,ok,,100,1.0
+Black NH,LR spline,100,M0,M0,ok,,100,1.0
+Black NH,LR spline,100,M1,M1,ok,,100,1.0
+Black NH,LR spline,100,M2,M2,ok,,100,1.0
+Black NH,LR spline,100,M3,M2,fallback,insufficient_units_for_revision,100,1.0
+Black NH,LR spline,100,Oracle,M0,ok,,67,0.67
+Black NH,LR spline,100,Oracle,M1,ok,,29,0.29
+Black NH,LR spline,100,Oracle,M2,ok,,4,0.04
+Black NH,LR spline,100,Pooled,Pooled,ok,,100,1.0
+Black NH,LR spline,100,Target-trained,Target-trained,ok,,100,1.0
+Black NH,LR spline,200,Adaptive,M0,ok,,96,0.96
+Black NH,LR spline,200,Adaptive,M1,ok,,3,0.03
+Black NH,LR spline,200,Adaptive,M2,ok,,1,0.01
+Black NH,LR spline,200,Local-only,Local-only,ok,,100,1.0
+Black NH,LR spline,200,M0,M0,ok,,100,1.0
+Black NH,LR spline,200,M1,M1,ok,,100,1.0
+Black NH,LR spline,200,M2,M2,ok,,100,1.0
+Black NH,LR spline,200,M3,M2,fallback,insufficient_units_for_revision,100,1.0
+Black NH,LR spline,200,Oracle,M0,ok,,58,0.58
+Black NH,LR spline,200,Oracle,M1,ok,,29,0.29
+Black NH,LR spline,200,Oracle,M2,ok,,13,0.13
+Black NH,LR spline,200,Pooled,Pooled,ok,,100,1.0
+Black NH,LR spline,200,Target-trained,Target-trained,ok,,100,1.0
+Black NH,LR spline,400,Adaptive,M0,ok,,95,0.95
+Black NH,LR spline,400,Adaptive,M1,ok,,4,0.04
+Black NH,LR spline,400,Adaptive,M2,ok,,1,0.01
+Black NH,LR spline,400,Local-only,Local-only,ok,,100,1.0
+Black NH,LR spline,400,M0,M0,ok,,100,1.0
+Black NH,LR spline,400,M1,M1,ok,,100,1.0
+Black NH,LR spline,400,M2,M2,ok,,100,1.0
+Black NH,LR spline,400,M3,M2,fallback,insufficient_units_for_revision,100,1.0
+Black NH,LR spline,400,Oracle,M0,ok,,34,0.34
+Black NH,LR spline,400,Oracle,M1,ok,,45,0.45
+Black NH,LR spline,400,Oracle,M2,ok,,21,0.21
+Black NH,LR spline,400,Pooled,Pooled,ok,,100,1.0
+Black NH,LR spline,400,Target-trained,Target-trained,ok,,100,1.0
+Black NH,LR spline,800,Adaptive,M0,ok,,99,0.99
+Black NH,LR spline,800,Adaptive,M2,ok,,1,0.01
+Black NH,LR spline,800,Local-only,Local-only,ok,,100,1.0
+Black NH,LR spline,800,M0,M0,ok,,100,1.0
+Black NH,LR spline,800,M1,M1,ok,,100,1.0
+Black NH,LR spline,800,M2,M2,ok,,100,1.0
+Black NH,LR spline,800,M3,M3,ok,,100,1.0
+Black NH,LR spline,800,Oracle,M0,ok,,17,0.17
+Black NH,LR spline,800,Oracle,M1,ok,,40,0.4
+Black NH,LR spline,800,Oracle,M2,ok,,38,0.38
+Black NH,LR spline,800,Oracle,M3,ok,,5,0.05
+Black NH,LR spline,800,Pooled,Pooled,ok,,100,1.0
+Black NH,LR spline,800,Target-trained,Target-trained,ok,,100,1.0
+Black NH,XGBoost,0,Adaptive,M0,ok,,100,1.0
+Black NH,XGBoost,0,Local-only,Local-only,unavailable,no_labels,100,1.0
+Black NH,XGBoost,0,M0,M0,ok,,100,1.0
+Black NH,XGBoost,0,M1,M0,fallback,no_labels,100,1.0
+Black NH,XGBoost,0,M2,M0,fallback,no_labels,100,1.0
+Black NH,XGBoost,0,M3,M0,fallback,no_labels,100,1.0
+Black NH,XGBoost,0,Oracle,M0,ok,,100,1.0
+Black NH,XGBoost,0,Pooled,M0,ok,,100,1.0
+Black NH,XGBoost,0,Target-trained,Target-trained,ok,,100,1.0
+Black NH,XGBoost,0,U0-EM,U0-EM,ok,,100,1.0
+Black NH,XGBoost,0,U0-IW,U0-IW,unavailable,see_zero_diagnostics,100,1.0
+Black NH,XGBoost,25,Adaptive,M0,ok,,99,0.99
+Black NH,XGBoost,25,Adaptive,M1,ok,,1,0.01
+Black NH,XGBoost,25,Local-only,Local-only,ok,,100,1.0
+Black NH,XGBoost,25,M0,M0,ok,,100,1.0
+Black NH,XGBoost,25,M1,M1,ok,,100,1.0
+Black NH,XGBoost,25,M2,M1,fallback,fewer_than_50_units,100,1.0
+Black NH,XGBoost,25,M3,M1,fallback,fewer_than_50_units,100,1.0
+Black NH,XGBoost,25,Oracle,M0,ok,,69,0.69
+Black NH,XGBoost,25,Oracle,M1,ok,,31,0.31
+Black NH,XGBoost,25,Pooled,Pooled,ok,,100,1.0
+Black NH,XGBoost,25,Target-trained,Target-trained,ok,,100,1.0
+Black NH,XGBoost,50,Adaptive,M0,ok,,97,0.97
+Black NH,XGBoost,50,Adaptive,M1,ok,,1,0.01
+Black NH,XGBoost,50,Adaptive,M2,ok,,2,0.02
+Black NH,XGBoost,50,Local-only,Local-only,ok,,100,1.0
+Black NH,XGBoost,50,M0,M0,ok,,100,1.0
+Black NH,XGBoost,50,M1,M1,ok,,100,1.0
+Black NH,XGBoost,50,M2,M2,ok,,100,1.0
+Black NH,XGBoost,50,M3,M2,fallback,insufficient_units_for_revision,100,1.0
+Black NH,XGBoost,50,Oracle,M0,ok,,62,0.62
+Black NH,XGBoost,50,Oracle,M1,ok,,32,0.32
+Black NH,XGBoost,50,Oracle,M2,ok,,6,0.06
+Black NH,XGBoost,50,Pooled,Pooled,ok,,100,1.0
+Black NH,XGBoost,50,Target-trained,Target-trained,ok,,100,1.0
+Black NH,XGBoost,100,Adaptive,M0,ok,,97,0.97
+Black NH,XGBoost,100,Adaptive,M1,ok,,2,0.02
+Black NH,XGBoost,100,Adaptive,M2,ok,,1,0.01
+Black NH,XGBoost,100,Local-only,Local-only,ok,,100,1.0
+Black NH,XGBoost,100,M0,M0,ok,,100,1.0
+Black NH,XGBoost,100,M1,M1,ok,,100,1.0
+Black NH,XGBoost,100,M2,M2,ok,,100,1.0
+Black NH,XGBoost,100,M3,M2,fallback,insufficient_units_for_revision,100,1.0
+Black NH,XGBoost,100,Oracle,M0,ok,,49,0.49
+Black NH,XGBoost,100,Oracle,M1,ok,,35,0.35
+Black NH,XGBoost,100,Oracle,M2,ok,,16,0.16
+Black NH,XGBoost,100,Pooled,Pooled,ok,,100,1.0
+Black NH,XGBoost,100,Target-trained,Target-trained,ok,,100,1.0
+Black NH,XGBoost,200,Adaptive,M0,ok,,94,0.94
+Black NH,XGBoost,200,Adaptive,M1,ok,,3,0.03
+Black NH,XGBoost,200,Adaptive,M2,ok,,2,0.02
+Black NH,XGBoost,200,Adaptive,M3,ok,,1,0.01
+Black NH,XGBoost,200,Local-only,Local-only,ok,,100,1.0
+Black NH,XGBoost,200,M0,M0,ok,,100,1.0
+Black NH,XGBoost,200,M1,M1,ok,,100,1.0
+Black NH,XGBoost,200,M2,M2,ok,,100,1.0
+Black NH,XGBoost,200,M3,M3,ok,,100,1.0
+Black NH,XGBoost,200,Oracle,M0,ok,,29,0.29
+Black NH,XGBoost,200,Oracle,M1,ok,,37,0.37
+Black NH,XGBoost,200,Oracle,M2,ok,,34,0.34
+Black NH,XGBoost,200,Pooled,Pooled,ok,,100,1.0
+Black NH,XGBoost,200,Target-trained,Target-trained,ok,,100,1.0
+Black NH,XGBoost,400,Adaptive,M0,ok,,93,0.93
+Black NH,XGBoost,400,Adaptive,M1,ok,,3,0.03
+Black NH,XGBoost,400,Adaptive,M2,ok,,1,0.01
+Black NH,XGBoost,400,Adaptive,M3,ok,,3,0.03
+Black NH,XGBoost,400,Local-only,Local-only,ok,,100,1.0
+Black NH,XGBoost,400,M0,M0,ok,,100,1.0
+Black NH,XGBoost,400,M1,M1,ok,,100,1.0
+Black NH,XGBoost,400,M2,M2,ok,,100,1.0
+Black NH,XGBoost,400,M3,M3,ok,,100,1.0
+Black NH,XGBoost,400,Oracle,M0,ok,,13,0.13
+Black NH,XGBoost,400,Oracle,M1,ok,,38,0.38
+Black NH,XGBoost,400,Oracle,M2,ok,,47,0.47
+Black NH,XGBoost,400,Oracle,M3,ok,,2,0.02
+Black NH,XGBoost,400,Pooled,Pooled,ok,,100,1.0
+Black NH,XGBoost,400,Target-trained,Target-trained,ok,,100,1.0
+Black NH,XGBoost,800,Adaptive,M0,ok,,86,0.86
+Black NH,XGBoost,800,Adaptive,M1,ok,,12,0.12
+Black NH,XGBoost,800,Adaptive,M2,ok,,2,0.02
+Black NH,XGBoost,800,Local-only,Local-only,ok,,100,1.0
+Black NH,XGBoost,800,M0,M0,ok,,100,1.0
+Black NH,XGBoost,800,M1,M1,ok,,100,1.0
+Black NH,XGBoost,800,M2,M2,ok,,100,1.0
+Black NH,XGBoost,800,M3,M3,ok,,100,1.0
+Black NH,XGBoost,800,Oracle,M0,ok,,1,0.01
+Black NH,XGBoost,800,Oracle,M1,ok,,24,0.24
+Black NH,XGBoost,800,Oracle,M2,ok,,69,0.69
+Black NH,XGBoost,800,Oracle,M3,ok,,6,0.06
+Black NH,XGBoost,800,Pooled,Pooled,ok,,100,1.0
+Black NH,XGBoost,800,Target-trained,Target-trained,ok,,100,1.0
+Hispanic,LR spline,0,Adaptive,M0,ok,,100,1.0
+Hispanic,LR spline,0,Local-only,Local-only,unavailable,no_labels,100,1.0
+Hispanic,LR spline,0,M0,M0,ok,,100,1.0
+Hispanic,LR spline,0,M1,M0,fallback,no_labels,100,1.0
+Hispanic,LR spline,0,M2,M0,fallback,no_labels,100,1.0
+Hispanic,LR spline,0,M3,M0,fallback,no_labels,100,1.0
+Hispanic,LR spline,0,Oracle,M0,ok,,100,1.0
+Hispanic,LR spline,0,Pooled,M0,ok,,100,1.0
+Hispanic,LR spline,0,Target-trained,Target-trained,ok,,100,1.0
+Hispanic,LR spline,0,U0-EM,U0-EM,ok,,100,1.0
+Hispanic,LR spline,0,U0-IW,U0-IW,unavailable,see_zero_diagnostics,100,1.0
+Hispanic,LR spline,25,Adaptive,M0,ok,,99,0.99
+Hispanic,LR spline,25,Adaptive,M1,ok,,1,0.01
+Hispanic,LR spline,25,Local-only,Local-only,ok,,100,1.0
+Hispanic,LR spline,25,M0,M0,ok,,100,1.0
+Hispanic,LR spline,25,M1,M1,ok,,100,1.0
+Hispanic,LR spline,25,M2,M1,fallback,fewer_than_50_units,100,1.0
+Hispanic,LR spline,25,M3,M1,fallback,fewer_than_50_units,100,1.0
+Hispanic,LR spline,25,Oracle,M0,ok,,86,0.86
+Hispanic,LR spline,25,Oracle,M1,ok,,14,0.14
+Hispanic,LR spline,25,Pooled,Pooled,ok,,100,1.0
+Hispanic,LR spline,25,Target-trained,Target-trained,ok,,100,1.0
+Hispanic,LR spline,50,Adaptive,M0,ok,,98,0.98
+Hispanic,LR spline,50,Adaptive,M1,ok,,2,0.02
+Hispanic,LR spline,50,Local-only,Local-only,ok,,100,1.0
+Hispanic,LR spline,50,M0,M0,ok,,100,1.0
+Hispanic,LR spline,50,M1,M1,ok,,100,1.0
+Hispanic,LR spline,50,M2,M2,ok,,100,1.0
+Hispanic,LR spline,50,M3,M2,fallback,insufficient_units_for_revision,100,1.0
+Hispanic,LR spline,50,Oracle,M0,ok,,72,0.72
+Hispanic,LR spline,50,Oracle,M1,ok,,22,0.22
+Hispanic,LR spline,50,Oracle,M2,ok,,6,0.06
+Hispanic,LR spline,50,Pooled,Pooled,ok,,100,1.0
+Hispanic,LR spline,50,Target-trained,Target-trained,ok,,100,1.0
+Hispanic,LR spline,100,Adaptive,M0,ok,,97,0.97
+Hispanic,LR spline,100,Adaptive,M1,ok,,3,0.03
+Hispanic,LR spline,100,Local-only,Local-only,ok,,100,1.0
+Hispanic,LR spline,100,M0,M0,ok,,100,1.0
+Hispanic,LR spline,100,M1,M1,ok,,100,1.0
+Hispanic,LR spline,100,M2,M2,ok,,100,1.0
+Hispanic,LR spline,100,M3,M2,fallback,insufficient_units_for_revision,100,1.0
+Hispanic,LR spline,100,Oracle,M0,ok,,59,0.59
+Hispanic,LR spline,100,Oracle,M1,ok,,26,0.26
+Hispanic,LR spline,100,Oracle,M2,ok,,15,0.15
+Hispanic,LR spline,100,Pooled,Pooled,ok,,100,1.0
+Hispanic,LR spline,100,Target-trained,Target-trained,ok,,100,1.0
+Hispanic,LR spline,200,Adaptive,M0,ok,,98,0.98
+Hispanic,LR spline,200,Adaptive,M2,ok,,2,0.02
+Hispanic,LR spline,200,Local-only,Local-only,ok,,100,1.0
+Hispanic,LR spline,200,M0,M0,ok,,100,1.0
+Hispanic,LR spline,200,M1,M1,ok,,100,1.0
+Hispanic,LR spline,200,M2,M2,ok,,100,1.0
+Hispanic,LR spline,200,M3,M2,fallback,insufficient_units_for_revision,100,1.0
+Hispanic,LR spline,200,Oracle,M0,ok,,49,0.49
+Hispanic,LR spline,200,Oracle,M1,ok,,29,0.29
+Hispanic,LR spline,200,Oracle,M2,ok,,22,0.22
+Hispanic,LR spline,200,Pooled,Pooled,ok,,100,1.0
+Hispanic,LR spline,200,Target-trained,Target-trained,ok,,100,1.0
+Hispanic,LR spline,400,Adaptive,M0,ok,,97,0.97
+Hispanic,LR spline,400,Adaptive,M1,ok,,2,0.02
+Hispanic,LR spline,400,Adaptive,M2,ok,,1,0.01
+Hispanic,LR spline,400,Local-only,Local-only,ok,,100,1.0
+Hispanic,LR spline,400,M0,M0,ok,,100,1.0
+Hispanic,LR spline,400,M1,M1,ok,,100,1.0
+Hispanic,LR spline,400,M2,M2,ok,,100,1.0
+Hispanic,LR spline,400,M3,M2,fallback,insufficient_units_for_revision,100,1.0
+Hispanic,LR spline,400,Oracle,M0,ok,,29,0.29
+Hispanic,LR spline,400,Oracle,M1,ok,,38,0.38
+Hispanic,LR spline,400,Oracle,M2,ok,,33,0.33
+Hispanic,LR spline,400,Pooled,Pooled,ok,,100,1.0
+Hispanic,LR spline,400,Target-trained,Target-trained,ok,,100,1.0
+Hispanic,LR spline,800,Adaptive,M0,ok,,82,0.82
+Hispanic,LR spline,800,Adaptive,M1,ok,,1,0.01
+Hispanic,LR spline,800,Adaptive,M3,ok,,17,0.17
+Hispanic,LR spline,800,Local-only,Local-only,ok,,100,1.0
+Hispanic,LR spline,800,M0,M0,ok,,100,1.0
+Hispanic,LR spline,800,M1,M1,ok,,100,1.0
+Hispanic,LR spline,800,M2,M2,ok,,100,1.0
+Hispanic,LR spline,800,M3,M3,ok,,100,1.0
+Hispanic,LR spline,800,Oracle,M0,ok,,8,0.08
+Hispanic,LR spline,800,Oracle,M1,ok,,39,0.39
+Hispanic,LR spline,800,Oracle,M2,ok,,53,0.53
+Hispanic,LR spline,800,Pooled,Pooled,ok,,100,1.0
+Hispanic,LR spline,800,Target-trained,Target-trained,ok,,100,1.0
+Hispanic,XGBoost,0,Adaptive,M0,ok,,100,1.0
+Hispanic,XGBoost,0,Local-only,Local-only,unavailable,no_labels,100,1.0
+Hispanic,XGBoost,0,M0,M0,ok,,100,1.0
+Hispanic,XGBoost,0,M1,M0,fallback,no_labels,100,1.0
+Hispanic,XGBoost,0,M2,M0,fallback,no_labels,100,1.0
+Hispanic,XGBoost,0,M3,M0,fallback,no_labels,100,1.0
+Hispanic,XGBoost,0,Oracle,M0,ok,,100,1.0
+Hispanic,XGBoost,0,Pooled,M0,ok,,100,1.0
+Hispanic,XGBoost,0,Target-trained,Target-trained,ok,,100,1.0
+Hispanic,XGBoost,0,U0-EM,U0-EM,ok,,100,1.0
+Hispanic,XGBoost,0,U0-IW,U0-IW,unavailable,see_zero_diagnostics,100,1.0
+Hispanic,XGBoost,25,Adaptive,M0,ok,,97,0.97
+Hispanic,XGBoost,25,Adaptive,M1,ok,,3,0.03
+Hispanic,XGBoost,25,Local-only,Local-only,ok,,100,1.0
+Hispanic,XGBoost,25,M0,M0,ok,,100,1.0
+Hispanic,XGBoost,25,M1,M1,ok,,100,1.0
+Hispanic,XGBoost,25,M2,M1,fallback,fewer_than_50_units,100,1.0
+Hispanic,XGBoost,25,M3,M1,fallback,fewer_than_50_units,100,1.0
+Hispanic,XGBoost,25,Oracle,M0,ok,,75,0.75
+Hispanic,XGBoost,25,Oracle,M1,ok,,25,0.25
+Hispanic,XGBoost,25,Pooled,Pooled,ok,,100,1.0
+Hispanic,XGBoost,25,Target-trained,Target-trained,ok,,100,1.0
+Hispanic,XGBoost,50,Adaptive,M0,ok,,96,0.96
+Hispanic,XGBoost,50,Adaptive,M1,ok,,3,0.03
+Hispanic,XGBoost,50,Adaptive,M2,ok,,1,0.01
+Hispanic,XGBoost,50,Local-only,Local-only,ok,,100,1.0
+Hispanic,XGBoost,50,M0,M0,ok,,100,1.0
+Hispanic,XGBoost,50,M1,M1,ok,,100,1.0
+Hispanic,XGBoost,50,M2,M2,ok,,100,1.0
+Hispanic,XGBoost,50,M3,M2,fallback,insufficient_units_for_revision,100,1.0
+Hispanic,XGBoost,50,Oracle,M0,ok,,62,0.62
+Hispanic,XGBoost,50,Oracle,M1,ok,,26,0.26
+Hispanic,XGBoost,50,Oracle,M2,ok,,12,0.12
+Hispanic,XGBoost,50,Pooled,Pooled,ok,,100,1.0
+Hispanic,XGBoost,50,Target-trained,Target-trained,ok,,100,1.0
+Hispanic,XGBoost,100,Adaptive,M0,ok,,96,0.96
+Hispanic,XGBoost,100,Adaptive,M1,ok,,3,0.03
+Hispanic,XGBoost,100,Adaptive,M2,ok,,1,0.01
+Hispanic,XGBoost,100,Local-only,Local-only,ok,,100,1.0
+Hispanic,XGBoost,100,M0,M0,ok,,100,1.0
+Hispanic,XGBoost,100,M1,M1,ok,,100,1.0
+Hispanic,XGBoost,100,M2,M2,ok,,100,1.0
+Hispanic,XGBoost,100,M3,M2,fallback,insufficient_units_for_revision,100,1.0
+Hispanic,XGBoost,100,Oracle,M0,ok,,41,0.41
+Hispanic,XGBoost,100,Oracle,M1,ok,,33,0.33
+Hispanic,XGBoost,100,Oracle,M2,ok,,26,0.26
+Hispanic,XGBoost,100,Pooled,Pooled,ok,,100,1.0
+Hispanic,XGBoost,100,Target-trained,Target-trained,ok,,100,1.0
+Hispanic,XGBoost,200,Adaptive,M0,ok,,95,0.95
+Hispanic,XGBoost,200,Adaptive,M1,ok,,1,0.01
+Hispanic,XGBoost,200,Adaptive,M2,ok,,2,0.02
+Hispanic,XGBoost,200,Adaptive,M3,ok,,2,0.02
+Hispanic,XGBoost,200,Local-only,Local-only,ok,,100,1.0
+Hispanic,XGBoost,200,M0,M0,ok,,100,1.0
+Hispanic,XGBoost,200,M1,M1,ok,,100,1.0
+Hispanic,XGBoost,200,M2,M2,ok,,100,1.0
+Hispanic,XGBoost,200,M3,M3,ok,,100,1.0
+Hispanic,XGBoost,200,Oracle,M0,ok,,30,0.3
+Hispanic,XGBoost,200,Oracle,M1,ok,,35,0.35
+Hispanic,XGBoost,200,Oracle,M2,ok,,34,0.34
+Hispanic,XGBoost,200,Oracle,M3,ok,,1,0.01
+Hispanic,XGBoost,200,Pooled,Pooled,ok,,100,1.0
+Hispanic,XGBoost,200,Target-trained,Target-trained,ok,,100,1.0
+Hispanic,XGBoost,400,Adaptive,M0,ok,,95,0.95
+Hispanic,XGBoost,400,Adaptive,M1,ok,,2,0.02
+Hispanic,XGBoost,400,Adaptive,M3,ok,,3,0.03
+Hispanic,XGBoost,400,Local-only,Local-only,ok,,100,1.0
+Hispanic,XGBoost,400,M0,M0,ok,,100,1.0
+Hispanic,XGBoost,400,M1,M1,ok,,100,1.0
+Hispanic,XGBoost,400,M2,M2,ok,,100,1.0
+Hispanic,XGBoost,400,M3,M3,ok,,100,1.0
+Hispanic,XGBoost,400,Oracle,M0,ok,,11,0.11
+Hispanic,XGBoost,400,Oracle,M1,ok,,32,0.32
+Hispanic,XGBoost,400,Oracle,M2,ok,,56,0.56
+Hispanic,XGBoost,400,Oracle,M3,ok,,1,0.01
+Hispanic,XGBoost,400,Pooled,Pooled,ok,,100,1.0
+Hispanic,XGBoost,400,Target-trained,Target-trained,ok,,100,1.0
+Hispanic,XGBoost,800,Adaptive,M0,ok,,96,0.96
+Hispanic,XGBoost,800,Adaptive,M1,ok,,1,0.01
+Hispanic,XGBoost,800,Adaptive,M2,ok,,2,0.02
+Hispanic,XGBoost,800,Adaptive,M3,ok,,1,0.01
+Hispanic,XGBoost,800,Local-only,Local-only,ok,,100,1.0
+Hispanic,XGBoost,800,M0,M0,ok,,100,1.0
+Hispanic,XGBoost,800,M1,M1,ok,,100,1.0
+Hispanic,XGBoost,800,M2,M2,ok,,100,1.0
+Hispanic,XGBoost,800,M3,M3,ok,,100,1.0
+Hispanic,XGBoost,800,Oracle,M0,ok,,1,0.01
+Hispanic,XGBoost,800,Oracle,M1,ok,,31,0.31
+Hispanic,XGBoost,800,Oracle,M2,ok,,63,0.63
+Hispanic,XGBoost,800,Oracle,M3,ok,,5,0.05
+Hispanic,XGBoost,800,Pooled,Pooled,ok,,100,1.0
+Hispanic,XGBoost,800,Target-trained,Target-trained,ok,,100,1.0
+Other,LR spline,0,Adaptive,M0,ok,,100,1.0
+Other,LR spline,0,Local-only,Local-only,unavailable,no_labels,100,1.0
+Other,LR spline,0,M0,M0,ok,,100,1.0
+Other,LR spline,0,M1,M0,fallback,no_labels,100,1.0
+Other,LR spline,0,M2,M0,fallback,no_labels,100,1.0
+Other,LR spline,0,M3,M0,fallback,no_labels,100,1.0
+Other,LR spline,0,Oracle,M0,ok,,100,1.0
+Other,LR spline,0,Pooled,M0,ok,,100,1.0
+Other,LR spline,0,Target-trained,Target-trained,ok,,100,1.0
+Other,LR spline,0,U0-EM,U0-EM,unavailable,see_zero_diagnostics,100,1.0
+Other,LR spline,0,U0-IW,U0-IW,unavailable,see_zero_diagnostics,100,1.0
+Other,LR spline,25,Adaptive,M0,fallback,single_class,1,0.01
+Other,LR spline,25,Adaptive,M0,ok,,96,0.96
+Other,LR spline,25,Adaptive,M1,ok,,3,0.03
+Other,LR spline,25,Local-only,Local-only,ok,,99,0.99
+Other,LR spline,25,Local-only,Local-only,unavailable,single_class,1,0.01
+Other,LR spline,25,M0,M0,ok,,100,1.0
+Other,LR spline,25,M1,M0,fallback,single_class,1,0.01
+Other,LR spline,25,M1,M1,ok,,99,0.99
+Other,LR spline,25,M2,M0,fallback,single_class,1,0.01
+Other,LR spline,25,M2,M1,fallback,fewer_than_50_units,99,0.99
+Other,LR spline,25,M3,M0,fallback,single_class,1,0.01
+Other,LR spline,25,M3,M1,fallback,fewer_than_50_units,99,0.99
+Other,LR spline,25,Oracle,M0,ok,,44,0.44
+Other,LR spline,25,Oracle,M1,ok,,56,0.56
+Other,LR spline,25,Pooled,Pooled,ok,,100,1.0
+Other,LR spline,25,Target-trained,Target-trained,ok,,100,1.0
+Other,LR spline,50,Adaptive,M0,ok,,93,0.93
+Other,LR spline,50,Adaptive,M1,ok,,6,0.06
+Other,LR spline,50,Adaptive,M2,ok,,1,0.01
+Other,LR spline,50,Local-only,Local-only,ok,,100,1.0
+Other,LR spline,50,M0,M0,ok,,100,1.0
+Other,LR spline,50,M1,M1,ok,,100,1.0
+Other,LR spline,50,M2,M2,ok,,100,1.0
+Other,LR spline,50,M3,M2,fallback,insufficient_units_for_revision,100,1.0
+Other,LR spline,50,Oracle,M0,ok,,28,0.28
+Other,LR spline,50,Oracle,M1,ok,,47,0.47
+Other,LR spline,50,Oracle,M2,ok,,25,0.25
+Other,LR spline,50,Pooled,Pooled,ok,,100,1.0
+Other,LR spline,50,Target-trained,Target-trained,ok,,100,1.0
+Other,LR spline,100,Adaptive,M0,ok,,88,0.88
+Other,LR spline,100,Adaptive,M1,ok,,9,0.09
+Other,LR spline,100,Adaptive,M2,ok,,3,0.03
+Other,LR spline,100,Local-only,Local-only,ok,,100,1.0
+Other,LR spline,100,M0,M0,ok,,100,1.0
+Other,LR spline,100,M1,M1,ok,,100,1.0
+Other,LR spline,100,M2,M2,ok,,100,1.0
+Other,LR spline,100,M3,M2,fallback,insufficient_units_for_revision,100,1.0
+Other,LR spline,100,Oracle,M0,ok,,18,0.18
+Other,LR spline,100,Oracle,M1,ok,,37,0.37
+Other,LR spline,100,Oracle,M2,ok,,45,0.45
+Other,LR spline,100,Pooled,Pooled,ok,,100,1.0
+Other,LR spline,100,Target-trained,Target-trained,ok,,100,1.0
+Other,LR spline,200,Adaptive,M0,ok,,70,0.7
+Other,LR spline,200,Adaptive,M1,ok,,26,0.26
+Other,LR spline,200,Adaptive,M2,ok,,4,0.04
+Other,LR spline,200,Local-only,Local-only,ok,,100,1.0
+Other,LR spline,200,M0,M0,ok,,100,1.0
+Other,LR spline,200,M1,M1,ok,,100,1.0
+Other,LR spline,200,M2,M2,ok,,100,1.0
+Other,LR spline,200,M3,M2,fallback,insufficient_units_for_revision,100,1.0
+Other,LR spline,200,Oracle,M0,ok,,4,0.04
+Other,LR spline,200,Oracle,M1,ok,,30,0.3
+Other,LR spline,200,Oracle,M2,ok,,66,0.66
+Other,LR spline,200,Pooled,Pooled,ok,,100,1.0
+Other,LR spline,200,Target-trained,Target-trained,ok,,100,1.0
+Other,LR spline,400,Adaptive,M0,ok,,40,0.4
+Other,LR spline,400,Adaptive,M1,ok,,56,0.56
+Other,LR spline,400,Adaptive,M2,ok,,4,0.04
+Other,LR spline,400,Local-only,Local-only,ok,,100,1.0
+Other,LR spline,400,M0,M0,ok,,100,1.0
+Other,LR spline,400,M1,M1,ok,,100,1.0
+Other,LR spline,400,M2,M2,ok,,100,1.0
+Other,LR spline,400,M3,M2,fallback,insufficient_units_for_revision,100,1.0
+Other,LR spline,400,Oracle,M1,ok,,21,0.21
+Other,LR spline,400,Oracle,M2,ok,,79,0.79
+Other,LR spline,400,Pooled,Pooled,ok,,100,1.0
+Other,LR spline,400,Target-trained,Target-trained,ok,,100,1.0
+Other,LR spline,800,Adaptive,M0,ok,,31,0.31
+Other,LR spline,800,Adaptive,M1,ok,,64,0.64
+Other,LR spline,800,Adaptive,M2,ok,,3,0.03
+Other,LR spline,800,Adaptive,M3,ok,,2,0.02
+Other,LR spline,800,Local-only,Local-only,ok,,100,1.0
+Other,LR spline,800,M0,M0,ok,,100,1.0
+Other,LR spline,800,M1,M1,ok,,100,1.0
+Other,LR spline,800,M2,M2,ok,,100,1.0
+Other,LR spline,800,M3,M3,ok,,100,1.0
+Other,LR spline,800,Oracle,M2,ok,,59,0.59
+Other,LR spline,800,Oracle,M3,ok,,41,0.41
+Other,LR spline,800,Pooled,Pooled,ok,,100,1.0
+Other,LR spline,800,Target-trained,Target-trained,ok,,100,1.0
+Other,XGBoost,0,Adaptive,M0,ok,,100,1.0
+Other,XGBoost,0,Local-only,Local-only,unavailable,no_labels,100,1.0
+Other,XGBoost,0,M0,M0,ok,,100,1.0
+Other,XGBoost,0,M1,M0,fallback,no_labels,100,1.0
+Other,XGBoost,0,M2,M0,fallback,no_labels,100,1.0
+Other,XGBoost,0,M3,M0,fallback,no_labels,100,1.0
+Other,XGBoost,0,Oracle,M0,ok,,100,1.0
+Other,XGBoost,0,Pooled,M0,ok,,100,1.0
+Other,XGBoost,0,Target-trained,Target-trained,ok,,100,1.0
+Other,XGBoost,0,U0-EM,U0-EM,unavailable,see_zero_diagnostics,100,1.0
+Other,XGBoost,0,U0-IW,U0-IW,unavailable,see_zero_diagnostics,100,1.0
+Other,XGBoost,25,Adaptive,M0,fallback,single_class,1,0.01
+Other,XGBoost,25,Adaptive,M0,ok,,96,0.96
+Other,XGBoost,25,Adaptive,M1,ok,,3,0.03
+Other,XGBoost,25,Local-only,Local-only,ok,,99,0.99
+Other,XGBoost,25,Local-only,Local-only,unavailable,single_class,1,0.01
+Other,XGBoost,25,M0,M0,ok,,100,1.0
+Other,XGBoost,25,M1,M0,fallback,single_class,1,0.01
+Other,XGBoost,25,M1,M1,ok,,99,0.99
+Other,XGBoost,25,M2,M0,fallback,single_class,1,0.01
+Other,XGBoost,25,M2,M1,fallback,fewer_than_50_units,99,0.99
+Other,XGBoost,25,M3,M0,fallback,single_class,1,0.01
+Other,XGBoost,25,M3,M1,fallback,fewer_than_50_units,99,0.99
+Other,XGBoost,25,Oracle,M0,ok,,41,0.41
+Other,XGBoost,25,Oracle,M1,ok,,59,0.59
+Other,XGBoost,25,Pooled,Pooled,ok,,100,1.0
+Other,XGBoost,25,Target-trained,Target-trained,ok,,100,1.0
+Other,XGBoost,50,Adaptive,M0,ok,,92,0.92
+Other,XGBoost,50,Adaptive,M1,ok,,5,0.05
+Other,XGBoost,50,Adaptive,M2,ok,,3,0.03
+Other,XGBoost,50,Local-only,Local-only,ok,,100,1.0
+Other,XGBoost,50,M0,M0,ok,,100,1.0
+Other,XGBoost,50,M1,M1,ok,,100,1.0
+Other,XGBoost,50,M2,M2,ok,,100,1.0
+Other,XGBoost,50,M3,M2,fallback,insufficient_units_for_revision,100,1.0
+Other,XGBoost,50,Oracle,M0,ok,,27,0.27
+Other,XGBoost,50,Oracle,M1,ok,,45,0.45
+Other,XGBoost,50,Oracle,M2,ok,,28,0.28
+Other,XGBoost,50,Pooled,Pooled,ok,,100,1.0
+Other,XGBoost,50,Target-trained,Target-trained,ok,,100,1.0
+Other,XGBoost,100,Adaptive,M0,ok,,86,0.86
+Other,XGBoost,100,Adaptive,M1,ok,,11,0.11
+Other,XGBoost,100,Adaptive,M2,ok,,3,0.03
+Other,XGBoost,100,Local-only,Local-only,ok,,100,1.0
+Other,XGBoost,100,M0,M0,ok,,100,1.0
+Other,XGBoost,100,M1,M1,ok,,100,1.0
+Other,XGBoost,100,M2,M2,ok,,100,1.0
+Other,XGBoost,100,M3,M2,fallback,insufficient_units_for_revision,100,1.0
+Other,XGBoost,100,Oracle,M0,ok,,16,0.16
+Other,XGBoost,100,Oracle,M1,ok,,39,0.39
+Other,XGBoost,100,Oracle,M2,ok,,45,0.45
+Other,XGBoost,100,Pooled,Pooled,ok,,100,1.0
+Other,XGBoost,100,Target-trained,Target-trained,ok,,100,1.0
+Other,XGBoost,200,Adaptive,M0,ok,,77,0.77
+Other,XGBoost,200,Adaptive,M1,ok,,15,0.15
+Other,XGBoost,200,Adaptive,M2,ok,,3,0.03
+Other,XGBoost,200,Adaptive,M3,ok,,5,0.05
+Other,XGBoost,200,Local-only,Local-only,ok,,100,1.0
+Other,XGBoost,200,M0,M0,ok,,100,1.0
+Other,XGBoost,200,M1,M1,ok,,100,1.0
+Other,XGBoost,200,M2,M2,ok,,100,1.0
+Other,XGBoost,200,M3,M3,ok,,100,1.0
+Other,XGBoost,200,Oracle,M0,ok,,1,0.01
+Other,XGBoost,200,Oracle,M1,ok,,36,0.36
+Other,XGBoost,200,Oracle,M2,ok,,40,0.4
+Other,XGBoost,200,Oracle,M3,ok,,23,0.23
+Other,XGBoost,200,Pooled,Pooled,ok,,100,1.0
+Other,XGBoost,200,Target-trained,Target-trained,ok,,100,1.0
+Other,XGBoost,400,Adaptive,M0,ok,,53,0.53
+Other,XGBoost,400,Adaptive,M1,ok,,40,0.4
+Other,XGBoost,400,Adaptive,M2,ok,,1,0.01
+Other,XGBoost,400,Adaptive,M3,ok,,6,0.06
+Other,XGBoost,400,Local-only,Local-only,ok,,100,1.0
+Other,XGBoost,400,M0,M0,ok,,100,1.0
+Other,XGBoost,400,M1,M1,ok,,100,1.0
+Other,XGBoost,400,M2,M2,ok,,100,1.0
+Other,XGBoost,400,M3,M3,ok,,100,1.0
+Other,XGBoost,400,Oracle,M1,ok,,24,0.24
+Other,XGBoost,400,Oracle,M2,ok,,23,0.23
+Other,XGBoost,400,Oracle,M3,ok,,53,0.53
+Other,XGBoost,400,Pooled,Pooled,ok,,100,1.0
+Other,XGBoost,400,Target-trained,Target-trained,ok,,100,1.0
+Other,XGBoost,800,Adaptive,M0,ok,,8,0.08
+Other,XGBoost,800,Adaptive,M1,ok,,83,0.83
+Other,XGBoost,800,Adaptive,M3,ok,,9,0.09
+Other,XGBoost,800,Local-only,Local-only,ok,,100,1.0
+Other,XGBoost,800,M0,M0,ok,,100,1.0
+Other,XGBoost,800,M1,M1,ok,,100,1.0
+Other,XGBoost,800,M2,M2,ok,,100,1.0
+Other,XGBoost,800,M3,M3,ok,,100,1.0
+Other,XGBoost,800,Oracle,M1,ok,,4,0.04
+Other,XGBoost,800,Oracle,M2,ok,,2,0.02
+Other,XGBoost,800,Oracle,M3,ok,,94,0.94
+Other,XGBoost,800,Pooled,Pooled,ok,,100,1.0
+Other,XGBoost,800,Target-trained,Target-trained,ok,,100,1.0
+White NH,LR spline,0,Adaptive,M0,ok,,100,1.0
+White NH,LR spline,0,Local-only,Local-only,unavailable,no_labels,100,1.0
+White NH,LR spline,0,M0,M0,ok,,100,1.0
+White NH,LR spline,0,M1,M0,fallback,no_labels,100,1.0
+White NH,LR spline,0,M2,M0,fallback,no_labels,100,1.0
+White NH,LR spline,0,M3,M0,fallback,no_labels,100,1.0
+White NH,LR spline,0,Oracle,M0,ok,,100,1.0
+White NH,LR spline,0,Pooled,M0,ok,,100,1.0
+White NH,LR spline,0,Target-trained,Target-trained,ok,,100,1.0
+White NH,LR spline,0,U0-EM,U0-EM,ok,,100,1.0
+White NH,LR spline,0,U0-IW,U0-IW,unavailable,see_zero_diagnostics,100,1.0
+White NH,LR spline,25,Adaptive,M0,fallback,single_class,1,0.01
+White NH,LR spline,25,Adaptive,M0,ok,,86,0.86
+White NH,LR spline,25,Adaptive,M1,ok,,13,0.13
+White NH,LR spline,25,Local-only,Local-only,ok,,99,0.99
+White NH,LR spline,25,Local-only,Local-only,unavailable,single_class,1,0.01
+White NH,LR spline,25,M0,M0,ok,,100,1.0
+White NH,LR spline,25,M1,M0,fallback,single_class,1,0.01
+White NH,LR spline,25,M1,M1,ok,,99,0.99
+White NH,LR spline,25,M2,M0,fallback,single_class,1,0.01
+White NH,LR spline,25,M2,M1,fallback,fewer_than_50_units,99,0.99
+White NH,LR spline,25,M3,M0,fallback,single_class,1,0.01
+White NH,LR spline,25,M3,M1,fallback,fewer_than_50_units,99,0.99
+White NH,LR spline,25,Oracle,M0,ok,,26,0.26
+White NH,LR spline,25,Oracle,M1,ok,,74,0.74
+White NH,LR spline,25,Pooled,Pooled,ok,,100,1.0
+White NH,LR spline,25,Target-trained,Target-trained,ok,,100,1.0
+White NH,LR spline,50,Adaptive,M0,ok,,72,0.72
+White NH,LR spline,50,Adaptive,M1,ok,,23,0.23
+White NH,LR spline,50,Adaptive,M2,ok,,5,0.05
+White NH,LR spline,50,Local-only,Local-only,ok,,100,1.0
+White NH,LR spline,50,M0,M0,ok,,100,1.0
+White NH,LR spline,50,M1,M1,ok,,100,1.0
+White NH,LR spline,50,M2,M2,ok,,100,1.0
+White NH,LR spline,50,M3,M2,fallback,insufficient_units_for_revision,100,1.0
+White NH,LR spline,50,Oracle,M0,ok,,6,0.06
+White NH,LR spline,50,Oracle,M1,ok,,78,0.78
+White NH,LR spline,50,Oracle,M2,ok,,16,0.16
+White NH,LR spline,50,Pooled,Pooled,ok,,100,1.0
+White NH,LR spline,50,Target-trained,Target-trained,ok,,100,1.0
+White NH,LR spline,100,Adaptive,M0,ok,,49,0.49
+White NH,LR spline,100,Adaptive,M1,ok,,47,0.47
+White NH,LR spline,100,Adaptive,M2,ok,,4,0.04
+White NH,LR spline,100,Local-only,Local-only,ok,,100,1.0
+White NH,LR spline,100,M0,M0,ok,,100,1.0
+White NH,LR spline,100,M1,M1,ok,,100,1.0
+White NH,LR spline,100,M2,M2,ok,,100,1.0
+White NH,LR spline,100,M3,M2,fallback,insufficient_units_for_revision,100,1.0
+White NH,LR spline,100,Oracle,M1,ok,,81,0.81
+White NH,LR spline,100,Oracle,M2,ok,,19,0.19
+White NH,LR spline,100,Pooled,Pooled,ok,,100,1.0
+White NH,LR spline,100,Target-trained,Target-trained,ok,,100,1.0
+White NH,LR spline,200,Adaptive,M0,ok,,15,0.15
+White NH,LR spline,200,Adaptive,M1,ok,,80,0.8
+White NH,LR spline,200,Adaptive,M2,ok,,5,0.05
+White NH,LR spline,200,Local-only,Local-only,ok,,100,1.0
+White NH,LR spline,200,M0,M0,ok,,100,1.0
+White NH,LR spline,200,M1,M1,ok,,100,1.0
+White NH,LR spline,200,M2,M2,ok,,100,1.0
+White NH,LR spline,200,M3,M2,fallback,insufficient_units_for_revision,100,1.0
+White NH,LR spline,200,Oracle,M1,ok,,68,0.68
+White NH,LR spline,200,Oracle,M2,ok,,32,0.32
+White NH,LR spline,200,Pooled,Pooled,ok,,100,1.0
+White NH,LR spline,200,Target-trained,Target-trained,ok,,100,1.0
+White NH,LR spline,400,Adaptive,M1,ok,,96,0.96
+White NH,LR spline,400,Adaptive,M2,ok,,4,0.04
+White NH,LR spline,400,Local-only,Local-only,ok,,100,1.0
+White NH,LR spline,400,M0,M0,ok,,100,1.0
+White NH,LR spline,400,M1,M1,ok,,100,1.0
+White NH,LR spline,400,M2,M2,ok,,100,1.0
+White NH,LR spline,400,M3,M2,fallback,insufficient_units_for_revision,100,1.0
+White NH,LR spline,400,Oracle,M1,ok,,51,0.51
+White NH,LR spline,400,Oracle,M2,ok,,49,0.49
+White NH,LR spline,400,Pooled,Pooled,ok,,100,1.0
+White NH,LR spline,400,Target-trained,Target-trained,ok,,100,1.0
+White NH,LR spline,800,Adaptive,M1,ok,,88,0.88
+White NH,LR spline,800,Adaptive,M2,ok,,1,0.01
+White NH,LR spline,800,Adaptive,M3,ok,,11,0.11
+White NH,LR spline,800,Local-only,Local-only,ok,,100,1.0
+White NH,LR spline,800,M0,M0,ok,,100,1.0
+White NH,LR spline,800,M1,M1,ok,,100,1.0
+White NH,LR spline,800,M2,M2,ok,,100,1.0
+White NH,LR spline,800,M3,M3,ok,,100,1.0
+White NH,LR spline,800,Oracle,M1,ok,,25,0.25
+White NH,LR spline,800,Oracle,M2,ok,,38,0.38
+White NH,LR spline,800,Oracle,M3,ok,,37,0.37
+White NH,LR spline,800,Pooled,Pooled,ok,,100,1.0
+White NH,LR spline,800,Target-trained,Target-trained,ok,,100,1.0
+White NH,XGBoost,0,Adaptive,M0,ok,,100,1.0
+White NH,XGBoost,0,Local-only,Local-only,unavailable,no_labels,100,1.0
+White NH,XGBoost,0,M0,M0,ok,,100,1.0
+White NH,XGBoost,0,M1,M0,fallback,no_labels,100,1.0
+White NH,XGBoost,0,M2,M0,fallback,no_labels,100,1.0
+White NH,XGBoost,0,M3,M0,fallback,no_labels,100,1.0
+White NH,XGBoost,0,Oracle,M0,ok,,100,1.0
+White NH,XGBoost,0,Pooled,M0,ok,,100,1.0
+White NH,XGBoost,0,Target-trained,Target-trained,ok,,100,1.0
+White NH,XGBoost,0,U0-EM,U0-EM,ok,,100,1.0
+White NH,XGBoost,0,U0-IW,U0-IW,unavailable,see_zero_diagnostics,100,1.0
+White NH,XGBoost,25,Adaptive,M0,fallback,single_class,1,0.01
+White NH,XGBoost,25,Adaptive,M0,ok,,94,0.94
+White NH,XGBoost,25,Adaptive,M1,ok,,5,0.05
+White NH,XGBoost,25,Local-only,Local-only,ok,,99,0.99
+White NH,XGBoost,25,Local-only,Local-only,unavailable,single_class,1,0.01
+White NH,XGBoost,25,M0,M0,ok,,100,1.0
+White NH,XGBoost,25,M1,M0,fallback,single_class,1,0.01
+White NH,XGBoost,25,M1,M1,ok,,99,0.99
+White NH,XGBoost,25,M2,M0,fallback,single_class,1,0.01
+White NH,XGBoost,25,M2,M1,fallback,fewer_than_50_units,99,0.99
+White NH,XGBoost,25,M3,M0,fallback,single_class,1,0.01
+White NH,XGBoost,25,M3,M1,fallback,fewer_than_50_units,99,0.99
+White NH,XGBoost,25,Oracle,M0,ok,,34,0.34
+White NH,XGBoost,25,Oracle,M1,ok,,66,0.66
+White NH,XGBoost,25,Pooled,Pooled,ok,,100,1.0
+White NH,XGBoost,25,Target-trained,Target-trained,ok,,100,1.0
+White NH,XGBoost,50,Adaptive,M0,ok,,81,0.81
+White NH,XGBoost,50,Adaptive,M1,ok,,13,0.13
+White NH,XGBoost,50,Adaptive,M2,ok,,6,0.06
+White NH,XGBoost,50,Local-only,Local-only,ok,,100,1.0
+White NH,XGBoost,50,M0,M0,ok,,100,1.0
+White NH,XGBoost,50,M1,M1,ok,,100,1.0
+White NH,XGBoost,50,M2,M2,ok,,100,1.0
+White NH,XGBoost,50,M3,M2,fallback,insufficient_units_for_revision,100,1.0
+White NH,XGBoost,50,Oracle,M0,ok,,14,0.14
+White NH,XGBoost,50,Oracle,M1,ok,,63,0.63
+White NH,XGBoost,50,Oracle,M2,ok,,23,0.23
+White NH,XGBoost,50,Pooled,Pooled,ok,,100,1.0
+White NH,XGBoost,50,Target-trained,Target-trained,ok,,100,1.0
+White NH,XGBoost,100,Adaptive,M0,ok,,64,0.64
+White NH,XGBoost,100,Adaptive,M1,ok,,33,0.33
+White NH,XGBoost,100,Adaptive,M2,ok,,3,0.03
+White NH,XGBoost,100,Local-only,Local-only,ok,,100,1.0
+White NH,XGBoost,100,M0,M0,ok,,100,1.0
+White NH,XGBoost,100,M1,M1,ok,,100,1.0
+White NH,XGBoost,100,M2,M2,ok,,100,1.0
+White NH,XGBoost,100,M3,M2,fallback,insufficient_units_for_revision,100,1.0
+White NH,XGBoost,100,Oracle,M0,ok,,3,0.03
+White NH,XGBoost,100,Oracle,M1,ok,,67,0.67
+White NH,XGBoost,100,Oracle,M2,ok,,30,0.3
+White NH,XGBoost,100,Pooled,Pooled,ok,,100,1.0
+White NH,XGBoost,100,Target-trained,Target-trained,ok,,100,1.0
+White NH,XGBoost,200,Adaptive,M0,ok,,43,0.43
+White NH,XGBoost,200,Adaptive,M1,ok,,54,0.54
+White NH,XGBoost,200,Adaptive,M2,ok,,1,0.01
+White NH,XGBoost,200,Adaptive,M3,ok,,2,0.02
+White NH,XGBoost,200,Local-only,Local-only,ok,,100,1.0
+White NH,XGBoost,200,M0,M0,ok,,100,1.0
+White NH,XGBoost,200,M1,M1,ok,,100,1.0
+White NH,XGBoost,200,M2,M2,ok,,100,1.0
+White NH,XGBoost,200,M3,M3,ok,,100,1.0
+White NH,XGBoost,200,Oracle,M1,ok,,45,0.45
+White NH,XGBoost,200,Oracle,M2,ok,,27,0.27
+White NH,XGBoost,200,Oracle,M3,ok,,28,0.28
+White NH,XGBoost,200,Pooled,Pooled,ok,,100,1.0
+White NH,XGBoost,200,Target-trained,Target-trained,ok,,100,1.0
+White NH,XGBoost,400,Adaptive,M0,ok,,10,0.1
+White NH,XGBoost,400,Adaptive,M1,ok,,85,0.85
+White NH,XGBoost,400,Adaptive,M2,ok,,2,0.02
+White NH,XGBoost,400,Adaptive,M3,ok,,3,0.03
+White NH,XGBoost,400,Local-only,Local-only,ok,,100,1.0
+White NH,XGBoost,400,M0,M0,ok,,100,1.0
+White NH,XGBoost,400,M1,M1,ok,,100,1.0
+White NH,XGBoost,400,M2,M2,ok,,100,1.0
+White NH,XGBoost,400,M3,M3,ok,,100,1.0
+White NH,XGBoost,400,Oracle,M1,ok,,18,0.18
+White NH,XGBoost,400,Oracle,M2,ok,,29,0.29
+White NH,XGBoost,400,Oracle,M3,ok,,53,0.53
+White NH,XGBoost,400,Pooled,Pooled,ok,,100,1.0
+White NH,XGBoost,400,Target-trained,Target-trained,ok,,100,1.0
+White NH,XGBoost,800,Adaptive,M1,ok,,89,0.89
+White NH,XGBoost,800,Adaptive,M2,ok,,5,0.05
+White NH,XGBoost,800,Adaptive,M3,ok,,6,0.06
+White NH,XGBoost,800,Local-only,Local-only,ok,,100,1.0
+White NH,XGBoost,800,M0,M0,ok,,100,1.0
+White NH,XGBoost,800,M1,M1,ok,,100,1.0
+White NH,XGBoost,800,M2,M2,ok,,100,1.0
+White NH,XGBoost,800,M3,M3,ok,,100,1.0
+White NH,XGBoost,800,Oracle,M1,ok,,6,0.06
+White NH,XGBoost,800,Oracle,M2,ok,,12,0.12
+White NH,XGBoost,800,Oracle,M3,ok,,82,0.82
+White NH,XGBoost,800,Pooled,Pooled,ok,,100,1.0
+White NH,XGBoost,800,Target-trained,Target-trained,ok,,100,1.0

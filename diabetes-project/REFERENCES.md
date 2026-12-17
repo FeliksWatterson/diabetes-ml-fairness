@@ -1,5 +1,9 @@
 # Nguồn phương pháp và cách áp dụng trong nghiên cứu NHANES–IFLS5
 
+## Phase 5 · Đối chiếu Riley 2021
+
+[Riley et al., Statistics in Medicine, 2021](https://doi.org/10.1002/sim.9025), đặc biệt phương trình 7 về độ chính xác slope. [Mã nguồn R pmvalsampsize cho biến nhị phân](https://github.com/cran/pmvalsampsize/blob/master/R/pmvalsampsize_bin.R) và [ví dụ kiểm chứng](https://pmvalsampsize.readthedocs.io/en/latest/example.html). Kết quả đối chiếu trong [example.json](results/nhanes_to_ifls/complete_study/rq3/example.json).
+
 Đối chiếu ngày 16/12/2026, Phase 1. Các mục về RQ2–RQ4 là căn cứ để thảo luận protocol. Chưa có thực nghiệm cập nhật mô hình hay tính cỡ mẫu ở giai đoạn này.
 
 ## RQ1 — Đánh giá mô hình

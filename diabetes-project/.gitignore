@@ -23,3 +23,7 @@ results/nhanes_to_ifls/complete_study/replay*/
 results/nhanes_to_ifls/complete_study/.runtime/
 results/nhanes_to_ifls/complete_study/phase2/smoke/
 results/nhanes_to_ifls/complete_study/phase2/smoke.json
+
+results/nhanes_to_ifls/complete_study/rq2/d1/smoke/
+results/nhanes_to_ifls/complete_study/rq2/d1/[0-3]_*/
+results/nhanes_to_ifls/complete_study/rq2/d2/batches/

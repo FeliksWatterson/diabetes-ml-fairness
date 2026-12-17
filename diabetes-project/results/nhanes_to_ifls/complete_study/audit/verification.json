@@ -1,0 +1,78 @@
+{
+  "utc": "2026-12-17T05:39:33.791263+00:00",
+  "pipeline_hash": "d7fd5bb5ceeca9232a1a30afe3ae7d61b29b30e4bfce8947fcec70f55efa0861",
+  "rq1": {
+    "targets": [
+      "Black NH",
+      "Hispanic",
+      "IFLS5",
+      "Other",
+      "White NH"
+    ],
+    "aggregate_rows": 1600,
+    "bootstrap_rows": 160000,
+    "baseline_matches": 120,
+    "png_pdf_pairs": 7,
+    "identity": "bfae5004eeb007cb48d2fc0e5c899f4be7f10f028e35cf01154a4d12ab85443f"
+  },
+  "phase2": {
+    "identity": "fece03e7925b55aa128cc7761a0439fbe85f6b130f7fa808c344c50dabc2265e",
+    "repetitions": 13000,
+    "synthetic_only": true,
+    "checkpoint_files": 16,
+    "integration_arms": 112,
+    "zero_label_rows": 20,
+    "png_pdf_pairs": 2
+  },
+  "draws": 7000,
+  "decision_rows": 25400,
+  "figures": 25,
+  "source": {
+    "src/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/audit_study.py": "5b262b840b2799d3a3fa2a4a23c57f55f6588edfedbe23ec93719e60f58153ff",
+    "src/d1.py": "9898c3b82eb9a4267d4f3379e26690ac3b945b63912311f7d6ce4eb24c9c3de0",
+    "src/d1_finalize.py": "5f9d28e8eab1c0cd466496ec93cc695f468859a777c2636faf662d81412576fa",
+    "src/d1_plots.py": "e5e369aed45f1bc54f3b8e92ac06f37fe57e703b6af3135120f82c88673556e6",
+    "src/d2.py": "168547ea38d7b3bc19a62c915bfb2d654f4227e6efbdb94a58059f462daffe76",
+    "src/d2_report.py": "c4af8d17ab2aea634810b775411276f9893887e6d7015537e900096c94b5bd41",
+    "src/dataset_shift.py": "573d1a75352e81fd4992d4cf5b87a978d765892af52142f9fe53b989ec5e550f",
+    "src/model_updating.py": "ccecff8541a62a492a0a7c85ebe9e561fbad7d73cb552eb825857f7d14f91a9f",
+    "src/phase2_plots.py": "77d480df1dabdbb81dbe4a4c82f4f90293bc599d0e5f0c6762c63de44ce02e8e",
+    "src/phase2_validation.py": "f2de047067f0864a3cab68bcb5a0a70b64963420e0c422de12ba009856032188",
+    "src/rq1.py": "7f7441021f66ef2a8608fb472d03cafd7916903d95c10465ddf9af041b8329df",
+    "src/rq1_metrics.py": "8679440bc2d020f7132b849db0f01a8a11cefb170f5aee8972badbd9561c5392",
+    "src/rq1_plots.py": "385b32fdcc9bfb12cc4d7f521d027a6d6cdac06caa6488e47cc424aea6db0953",
+    "src/rq34.py": "a0c5fe31c3abc7b96e7ae9cc243673a32bc7f3664da8eeea9250f6e87cb9a2ed",
+    "src/rq34_report.py": "156f7424cb43626242cb8f2ad32ca710eb79dd63f261a731664e57a74fd26c79",
+    "src/shift_diagnosis.py": "7e7553ae34cb12a01de6eb619285d89581458a5e908b3bf8fa57d1f21a8f4f30",
+    "src/study_data.py": "d7032308096501464d49e0d12b600f31f2ee37fe938137c7edc63c291e4e8cc7",
+    "src/update_evaluation.py": "92c1bb1b9618b1aa3b4459ebd7a4f2fbf548061f077db187c8deaeb45a2b9e70",
+    "src/utils.py": "2b109fb824b47d1b06f3685ff5cd9d3a5fef3082a71e06b1de05952bbca3b1b1",
+    "src/verify_phase2.py": "c858421958f9e2387b664866a231b724dc492ce4577a9f94bbf9b40d4eab5096",
+    "src/verify_rq1.py": "c63e8596ecaf7207e07f4b36f375d6684d5e20895c0a7435846cf2dd5e9951c1",
+    "src/zero_label.py": "e6e4012379c36a05f9ea1123bb33d129c163d46ad116e85c5a23c50f25c71497",
+    "tests/test_audit_study.py": "64f1d4518cb0d64a983d96b3d4c08b51230d4dcef07da294d9fa0978145814d6",
+    "tests/test_d1.py": "21833f079bd9b6be39326919859c9225d0145f2383c7f4528b2d9d41186a9c31",
+    "tests/test_d2.py": "cb7b78c744bdc5dd94b95b6552d8aca8b9a3f3ead2782cdfceb018f8574a8a92",
+    "tests/test_dataset_shift.py": "c30c2bac5754bb6b222e15660acbf29d7231f094cf781e070ba60ca3d341eb76",
+    "tests/test_model_updating.py": "15da41044b776c55d6795cf05c44374ad33e0526c968486631527d3411f69458",
+    "tests/test_research_statistics.py": "7b138006321b5304d3cb864c258a865a9c83c090a5a3326449fe74a42d29b865",
+    "tests/test_rq1.py": "61d35ad1bc64fcdccc30ee39508201d396dab8df6f2f886b829ae85f253b634e",
+    "tests/test_rq34.py": "ecdd1b617ead199cf0bda7e15bffae51336d5846c49a5678beac710270b17242",
+    "tests/test_shift_diagnosis.py": "6c7e33df89b9fe2a9953ea0b943f2e06f8dbea773dd62e4d472908d7d079714c",
+    "tests/test_zero_label.py": "268f75212fa9ec4b483303f06a3ddf2439e72062270a94211c3edcac57ed6b9c"
+  },
+  "tables": {
+    "figures.csv": "3e6bca51f0e3b2db728c32004dbc0e3bc7a7c9f24f876b1d66616857496fa224",
+    "ifls.csv": "65582885f536e8c4d6027c463c126418082bd7ea83ff749b0fa6031e51622297",
+    "notebooks.csv": "f6d04e2f8c9866ec16849e39139e06a8acbb60a9aa0de5ca8ef4b5cf4033f3e2",
+    "splits.csv": "e813eab4f466a4e8eca37e793bbc9cc6aaeaa53f3cb65082c6eda48fb82ac415"
+  },
+  "d2_cache": true,
+  "protocols": {
+    "protocol.yaml": "260397dedeac42735fa433b7662c15cc84c4356f3836261f72ad15b36973dc67",
+    "protocol_d1.yaml": "30c056d1c70de4904f12421e21d4a364c713192ae3a4fd88b4f4e19388a37f0c",
+    "protocol_phase2.yaml": "974012496a7cb2220037eb2ab27c9a28b0c678cde81ae846e738c85e038deba4",
+    "protocol_phase2_1.yaml": "ce7088ccaf75d4bc57137f7dc6496b8ed4f4a203029cfcfdb9ef9e7cda0308e4"
+  }
+}

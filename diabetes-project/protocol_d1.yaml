@@ -1,0 +1,16 @@
+stage: D1
+inherits: [protocol.yaml, protocol_phase2.yaml, protocol_phase2_1.yaml]
+seed: 42
+domains: [White NH, Black NH, Hispanic, Other]
+budgets: [0, 25, 50, 100, 200, 400, 800]
+repetitions: 100
+alpha: [0.01, 0.025, 0.05, 0.10, 0.20]
+primary: log_loss
+selection: "One shared alpha minimizing macro mean regret across balanced domain/family/positive budget cells. Same ordering as mean log loss. Ties within 1e-12: lower worst-domain mean regret then smaller alpha. Leave-one-domain-out stability descriptive only. No small-regret cutoff or nominal error claim."
+oracle: "Available M0-M3 only for positive budgets. At zero compare M0, EM and full IW without external prior. Same peers for zero-label oracle. No reduced IW or oracle prevalence in selection."
+zero: "Choose globally among methods available in all eight arms, minimize macro regret then worst domain then M0, EM, IW. Failure on future domain => M0. No independent external prior supplied; pi sensitivity only from aggregate train-label oracle."
+sampling: "SeedSequence [42, domain index starting at 0, repetition starting at 0]. Uniform nested prefixes within target train. Stratified 25% test per Phase 1."
+models: "Phase 1 hyperparameters and preprocessing fit anew for local and pooled, each row unit weight. No local labels or failed local => explicitly unavailable. Pooled zero equals M0. Target-trained separate full benchmark."
+tests: "Phase 2.1, iid. Diagnosis descriptive only. Unavailable fixed methods step down, failed adaptive tests revert M0. Estimate calibration on test for evaluation only."
+uncertainty: "Descriptive 10th–90th quantiles over draws on fixed tests. Zero-label comparison 1000 paired individual bootstrap draws per target seed 42. Repeated zero budgets deterministic."
+freeze: "After complete D1 checks, hash canonical JSON excluding pipeline_hash, bind code, configuration and selection evidence. No D2."

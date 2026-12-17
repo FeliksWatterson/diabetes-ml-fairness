@@ -1,0 +1,28 @@
+{
+  "utc": "2026-12-17T05:17:40.643122+00:00",
+  "files": {
+    "availability.csv": "e9ee27b4958a07b3367fcafb924ac64e881345eb74a93c6f08b900d107de7fbd",
+    "campaign.json": "f68df0cce314a608fd0507020d2d9ca56ed8e8683bcc9f1c1fae52b539105822",
+    "complete.json": "61ee41ff6a5ed8c7232e331729fe20d9abc6ebb76f49a26f0ea06259aaeb41db",
+    "decisions.parquet": "bff5a335c01356971bc3a73b86dc27c182ef5aa8b147124eb9e2e1885f04325c",
+    "log_loss.pdf": "907f66c1a96acb8085c9f3281db723cf10e6125008103a643c9b70de7175b743",
+    "log_loss.png": "2be3df1a3a0f1836fc45358ce8ca27de175afd4aa6abf5ec0e2304c91fad5918",
+    "metrics.parquet": "4ddc8f22db9b6b4e6b5f9619df3558a0805965e44ef596f52f723465a7fd2ecc",
+    "paired.pdf": "2b7750778a6b5554368556498a803f28fe7ef3671d60a196f9a99b67f60442db",
+    "paired.png": "9f00fbb1035665bf72de1f3afac23d3e25b353d6ecd8df2882fc44abd52fa481",
+    "paired_ci.csv": "a2953384dc3d48aebb3277a0d398932e0ef55da5f205d41fdce6589452f65869",
+    "regret.pdf": "06a6961e939d3f529b020cafa5a7768f9106144fe8de1358d38db18d11fec959",
+    "regret.png": "31020dd6bb004098c50a8bc3dde029274e44095b2a4049d8ee0b600a73bf9db7",
+    "samples.parquet": "99db1e6666a5b709468e21c20ce0d3d8c4ea28e7f4f6317f42f960ec59ccc2e7",
+    "selection.csv": "15b37d0a416ca281a370b3869bf3c11ea0332a0e722d4c543c0be45af1a1579c",
+    "selection.pdf": "6af556634926b83d72c9d1994e9877d2035599841d306201d92346abe77ee82e",
+    "selection.png": "06fc177348901265426d7223770739d4d4d24a98da1cfd97666aa60bc90ef457",
+    "shift_LR spline.csv": "f86ad98aa470d24a2f052a65107590d99797556cbf722b30e780c851303c229a",
+    "shift_XGBoost.csv": "3edc1462b397bdfa7b327230efa7e606a51d435e9a0c161cbe5a669860b76f15",
+    "summary.csv": "ba5db88e1a4fee5c995f68641d8013fd5629c81733bf956df358a40212df19bb",
+    "zero_LR spline.csv": "7ee5c56fe6e9a5e2378951ad1d3bd17f3c524f7892505cdc0900eb6d1e3cbe5e",
+    "zero_XGBoost.csv": "7ee5c56fe6e9a5e2378951ad1d3bd17f3c524f7892505cdc0900eb6d1e3cbe5e"
+  },
+  "pipeline_hash": "d7fd5bb5ceeca9232a1a30afe3ae7d61b29b30e4bfce8947fcec70f55efa0861",
+  "reporter": "c4af8d17ab2aea634810b775411276f9893887e6d7015537e900096c94b5bd41"
+}

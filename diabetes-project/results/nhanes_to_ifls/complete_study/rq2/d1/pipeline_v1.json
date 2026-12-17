@@ -1,0 +1,190 @@
+{
+  "version": "pipeline-v1",
+  "frozen_utc": "2026-12-17T04:47:06.144250+00:00",
+  "alpha": 0.025,
+  "binding": "Use the frozen alpha and zero_default. No retuning or test-time prevalence input.",
+  "zero_default": "M0",
+  "zero_failure": "M0",
+  "primary": "log_loss",
+  "protocol_hash": "30c056d1c70de4904f12421e21d4a364c713192ae3a4fd88b4f4e19388a37f0c",
+  "inputs": {
+    "protocol_d1.yaml": "30c056d1c70de4904f12421e21d4a364c713192ae3a4fd88b4f4e19388a37f0c",
+    "protocol.yaml": "260397dedeac42735fa433b7662c15cc84c4356f3836261f72ad15b36973dc67",
+    "protocol_phase2.yaml": "974012496a7cb2220037eb2ab27c9a28b0c678cde81ae846e738c85e038deba4",
+    "protocol_phase2_1.yaml": "ce7088ccaf75d4bc57137f7dc6496b8ed4f4a203029cfcfdb9ef9e7cda0308e4",
+    "data/processed/nhanes_2015_2018.parquet": "826343c606786bea11080a266d06793bfa5e5399b483f8fcb29952c81d730fa5",
+    "src/d1.py": "9898c3b82eb9a4267d4f3379e26690ac3b945b63912311f7d6ce4eb24c9c3de0",
+    "src/rq1.py": "7f7441021f66ef2a8608fb472d03cafd7916903d95c10465ddf9af041b8329df",
+    "src/study_data.py": "d7032308096501464d49e0d12b600f31f2ee37fe938137c7edc63c291e4e8cc7",
+    "src/utils.py": "2b109fb824b47d1b06f3685ff5cd9d3a5fef3082a71e06b1de05952bbca3b1b1",
+    "src/rq1_metrics.py": "8679440bc2d020f7132b849db0f01a8a11cefb170f5aee8972badbd9561c5392",
+    "src/model_updating.py": "ccecff8541a62a492a0a7c85ebe9e561fbad7d73cb552eb825857f7d14f91a9f",
+    "src/zero_label.py": "e6e4012379c36a05f9ea1123bb33d129c163d46ad116e85c5a23c50f25c71497",
+    "src/shift_diagnosis.py": "7e7553ae34cb12a01de6eb619285d89581458a5e908b3bf8fa57d1f21a8f4f30",
+    "src/phase2_validation.py": "f2de047067f0864a3cab68bcb5a0a70b64963420e0c422de12ba009856032188",
+    "src/update_evaluation.py": "92c1bb1b9618b1aa3b4459ebd7a4f2fbf548061f077db187c8deaeb45a2b9e70"
+  },
+  "finalizer": "5f9d28e8eab1c0cd466496ec93cc695f468859a777c2636faf662d81412576fa",
+  "development": {
+    "stage": "D1",
+    "inherits": [
+      "protocol.yaml",
+      "protocol_phase2.yaml",
+      "protocol_phase2_1.yaml"
+    ],
+    "seed": 42,
+    "domains": [
+      "White NH",
+      "Black NH",
+      "Hispanic",
+      "Other"
+    ],
+    "budgets": [
+      0,
+      25,
+      50,
+      100,
+      200,
+      400,
+      800
+    ],
+    "repetitions": 100,
+    "alpha": [
+      0.01,
+      0.025,
+      0.05,
+      0.1,
+      0.2
+    ],
+    "primary": "log_loss",
+    "selection": "One shared alpha minimizing macro mean regret across balanced domain/family/positive budget cells. Same ordering as mean log loss. Ties within 1e-12: lower worst-domain mean regret then smaller alpha. Leave-one-domain-out stability descriptive only. No small-regret cutoff or nominal error claim.",
+    "oracle": "Available M0-M3 only for positive budgets. At zero compare M0, EM and full IW without external prior. Same peers for zero-label oracle. No reduced IW or oracle prevalence in selection.",
+    "zero": "Choose globally among methods available in all eight arms, minimize macro regret then worst domain then M0, EM, IW. Failure on future domain => M0. No independent external prior supplied; pi sensitivity only from aggregate train-label oracle.",
+    "sampling": "SeedSequence [42, domain index starting at 0, repetition starting at 0]. Uniform nested prefixes within target train. Stratified 25% test per Phase 1.",
+    "models": "Phase 1 hyperparameters and preprocessing fit anew for local and pooled, each row unit weight. No local labels or failed local => explicitly unavailable. Pooled zero equals M0. Target-trained separate full benchmark.",
+    "tests": "Phase 2.1, iid. Diagnosis descriptive only. Unavailable fixed methods step down, failed adaptive tests revert M0. Estimate calibration on test for evaluation only.",
+    "uncertainty": "Descriptive 10th–90th quantiles over draws on fixed tests. Zero-label comparison 1000 paired individual bootstrap draws per target seed 42. Repeated zero budgets deterministic.",
+    "freeze": "After complete D1 checks, hash canonical JSON excluding pipeline_hash, bind code, configuration and selection evidence. No D2."
+  },
+  "updates": {
+    "source": "unchanged 8-feature Phase 1 pipelines",
+    "logit_clip": 1e-12,
+    "M0": "original probabilities, finite interior logit for updates",
+    "M1": "unpenalized logistic with fixed logit offset and fitted intercept",
+    "M2": "unpenalized logistic intercept and unrestricted slope, flag nonpositive slopes",
+    "M3_lr": "unpenalized revision on all identifiable source spline and one-hot directions, explicitly retaining [1,z]",
+    "M3_xgb": "unpenalized correction on frozen source logit plus source-imputed age, BMI and sex=2 indicator, maximum 5 parameters including [1,z]",
+    "design": "QR pivot independent extra directions after projecting out [1,z], scale and retain transform for new cases, no outcome-based column choice",
+    "rank_tolerance": 1e-09,
+    "max_condition": 10000000000.0,
+    "max_iterations": 80,
+    "score_tolerance": 1e-08,
+    "min_units_m2": 50,
+    "min_units_m3": 200,
+    "min_units_per_m3_parameter": 25,
+    "tiers": "Independent units are persons or households. At positive n use M1 as minimum full alternative, M2 or M3 if size and rank permit. Set ceiling from predictors and units only. These thresholds are study safeguards, not sample-size formulae.",
+    "failures": "n=0 or single class => M0. No fit for separated or ill-conditioned candidates, no finite MLE or no convergence. Unavailable full model or invalid test => M0 with reason; never search smaller full alternatives by p-value. Fixed strategies fall back downwards and log effective level."
+  },
+  "closed_testing": {
+    "nulls": "M0 fixed, M1 fixed slope 1, M2 no extra effects. Test ordered nested restrictions against one common design-eligible full model. Stop at first p >= alpha. Select full if all rejected.",
+    "independent": "Twice the unpenalized log likelihood difference, chi-square with rank difference. For full=M1 use exact two-sided Poisson-binomial tail under M0.",
+    "grouped": "One random representative per observed household for testing only. Draw once without outcomes using fixed independent permutation seed 42, shared across all candidates and alpha. Apply exact count or unpenalized closed LRT on these independent rows using the original dimension safeguards. No cluster score; the minimum of 50 groups for cluster scores no longer applies.",
+    "claims": "conditional on source and design, model assumptions and adequate independent units; no exact nominal guarantee for asymptotics or later tuned alpha",
+    "estimation": "Use the same identifiable columns selected on representative X for fitting all n observations. Log both likelihoods separately. If inference or selected refit fails, fall back to M0. Non-adaptive fixed strategies still follow availability with the common basis.",
+    "limits": "Independent households, correct conditional means on representatives, selection unrelated to outcome conditional on design. Household-size weighting and loss of power may change the estimand. Extension separate from original Vergouwe. No assumed nominal control after tuning.",
+    "representative_seed": 42
+  },
+  "diagnosis": {
+    "role": "descriptive_only",
+    "inputs": "source X, unlabeled target train X, frozen predictions, outcomes only for explicitly released labels",
+    "smd": "target minus source, pooled sample SD or pooled Bernoulli SD per category",
+    "ks_wasserstein": "continuous observed values, original units",
+    "js": "base 2, 1e-6 per bin, distinct source decile cuts or categorical union plus missing bin",
+    "domain": "cross-fitted logistic C=1, 5 shuffled folds per domain, target groups intact, fold-local imputation scaling and one-hot",
+    "probability_and_logit": "mean, SD and quantiles 0.05 0.25 0.5 0.75 0.95"
+  },
+  "zero_label": {
+    "U0_pi": "solve mean on unlabeled target-train with external or separately marked oracle_train aggregate prior",
+    "factors": [
+      0.8,
+      0.9,
+      1.0,
+      1.1,
+      1.2
+    ],
+    "clip": 1e-06,
+    "U0_EM": "Saerens binary prior update with source prior and source validation diagnostic, tolerance 1e-8, 1000 iterations, report nonidentifiability or boundary",
+    "U0_IW": "Five-fold cross-fit logistic domain C=1, target group folds, impute/scale numeric, impute+onehot categorical fold-locally. Target odds times fold source/target n, clip [0.05,20] then mean-normalize. ESS, clipping, domain AUROC and support diagnostics.",
+    "support": "No full IW on novel categories, disjoint ranges, source column unavailable or perfect separation. Report extrapolation. Separately labeled reduced ratio excluding race, retaining all 8 outcome predictors, does not restore full support.",
+    "fallback": "unavailable with reason, use frozen M0 if prediction required",
+    "n0_default": "M0"
+  },
+  "models": {
+    "LR spline": {
+      "spline": {
+        "degree": 3,
+        "n_knots": 4,
+        "knots": "quantile",
+        "include_bias": false
+      },
+      "logistic": {
+        "C": 1.0,
+        "max_iter": 2000,
+        "solver": "lbfgs"
+      }
+    },
+    "XGBoost": {
+      "n_estimators": 200,
+      "max_depth": 3,
+      "learning_rate": 0.05,
+      "min_child_weight": 1,
+      "subsample": 0.8,
+      "colsample_bytree": 0.8,
+      "reg_alpha": 0,
+      "reg_lambda": 1,
+      "tree_method": "hist",
+      "objective": "binary:logistic",
+      "eval_metric": "logloss",
+      "n_jobs": 1
+    }
+  },
+  "preprocessing": "Train only. Median age/bmi, no scaling. Most frequent categorical, dense full one-hot ignore unknown. LR only spline numeric.",
+  "features": [
+    "age",
+    "sex",
+    "race_ethnicity",
+    "bmi",
+    "smoking_status",
+    "physical_activity",
+    "heart_attack",
+    "stroke"
+  ],
+  "seed": 42,
+  "python": "3.12.10",
+  "versions": {
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "pandas": "3.0.6",
+    "xgboost": "3.4.1",
+    "pyarrow": "26.0.0"
+  },
+  "evidence": {
+    "availability.csv": "7ef4af79792b72c9c3447abd3841a617de68214b304567268b11ab676a23d48e",
+    "decisions.parquet": "f8075ca7e7775206373729a835bdc07580d41fd40236c500b95929cc60f9985c",
+    "grid_alpha.csv": "8f1e1900cce811fc5ac4c765ccc0e6ed8977c7495ebd1a1963607a93ef984042",
+    "grid_method.csv": "6fbbf036bcc5773836cffb1846105935f3a9c50d48c77b81a746cd770ae65490",
+    "metrics.parquet": "3fe3e08d96479659eb0fc6fd0c5494cf422b9443a946fee479513d2d18fd6adf",
+    "positive_budgets.csv": "f4e898913acb5837b314759a01c8895f1386f10a6829f1a7c257c4ce0914b1f4",
+    "recovery.csv": "9df7d90d4505370e5d1dd22645d5c0b08599e4828d13e985c93cafd18be92a75",
+    "samples.parquet": "ad8305dc4b257e9d16dbb28f44f11be64517b73d0ee47a437d037757db4dccbd",
+    "selection.csv": "1dc95d3d173a158edc873cf9322cd82904dcf7b1d0ccb586b4cacbfae1671556",
+    "shift.csv": "e40e22c169551240d9f1b0ceecb0c24dfb39f4e66a86d915ab9b84a0cee129e6",
+    "stability.csv": "9d3edffa04214f2ec8030f5f55dfddfcbe05b0ec040ea705a30ca841288a8460",
+    "summary.csv": "84b91a1ca6196de97c7efbb1850ab86fa949e1f3430322f68c6ef5677c49b445",
+    "zero.csv": "129e462e5350a37362d38c79182001d624f5b7d8a422fdbee1c914df4d96b3e1",
+    "zero_bins.csv": "2ae8a602c6fde4e6051d77b4fad93b47d2197f57873af99855385c48fe66dd76",
+    "zero_diagnostics.csv": "2b69680a286338760c1397e77dc509a6bb9b5cb926e77d6453e722c4e0794e66"
+  },
+  "pipeline_hash": "d7fd5bb5ceeca9232a1a30afe3ae7d61b29b30e4bfce8947fcec70f55efa0861"
+}

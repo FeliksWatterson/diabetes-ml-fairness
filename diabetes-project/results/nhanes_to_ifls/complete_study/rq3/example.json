@@ -1,0 +1,13 @@
+{
+  "reference": {
+    "oe_package": 905,
+    "slope": 4544,
+    "auroc": 4252
+  },
+  "quadrature": {
+    "oe": 906,
+    "oe_package": 905,
+    "slope": 4554,
+    "auroc": 4252
+  }
+}

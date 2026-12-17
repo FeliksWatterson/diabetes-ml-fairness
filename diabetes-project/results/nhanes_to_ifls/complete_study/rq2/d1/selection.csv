@@ -1,0 +1,148 @@
+target,model,n_labels,effective,rate
+Black NH,LR spline,0,M0,1.0
+Black NH,LR spline,25,M0,0.99
+Black NH,LR spline,25,M1,0.01
+Black NH,LR spline,50,M0,0.99
+Black NH,LR spline,50,M2,0.01
+Black NH,LR spline,100,M0,0.97
+Black NH,LR spline,100,M1,0.02
+Black NH,LR spline,100,M2,0.01
+Black NH,LR spline,200,M0,0.96
+Black NH,LR spline,200,M1,0.03
+Black NH,LR spline,200,M2,0.01
+Black NH,LR spline,400,M0,0.95
+Black NH,LR spline,400,M1,0.04
+Black NH,LR spline,400,M2,0.01
+Black NH,LR spline,800,M0,0.99
+Black NH,LR spline,800,M2,0.01
+Black NH,XGBoost,0,M0,1.0
+Black NH,XGBoost,25,M0,0.99
+Black NH,XGBoost,25,M1,0.01
+Black NH,XGBoost,50,M0,0.97
+Black NH,XGBoost,50,M1,0.01
+Black NH,XGBoost,50,M2,0.02
+Black NH,XGBoost,100,M0,0.97
+Black NH,XGBoost,100,M1,0.02
+Black NH,XGBoost,100,M2,0.01
+Black NH,XGBoost,200,M0,0.94
+Black NH,XGBoost,200,M1,0.03
+Black NH,XGBoost,200,M2,0.02
+Black NH,XGBoost,200,M3,0.01
+Black NH,XGBoost,400,M0,0.93
+Black NH,XGBoost,400,M1,0.03
+Black NH,XGBoost,400,M2,0.01
+Black NH,XGBoost,400,M3,0.03
+Black NH,XGBoost,800,M0,0.86
+Black NH,XGBoost,800,M1,0.12
+Black NH,XGBoost,800,M2,0.02
+Hispanic,LR spline,0,M0,1.0
+Hispanic,LR spline,25,M0,0.99
+Hispanic,LR spline,25,M1,0.01
+Hispanic,LR spline,50,M0,0.98
+Hispanic,LR spline,50,M1,0.02
+Hispanic,LR spline,100,M0,0.97
+Hispanic,LR spline,100,M1,0.03
+Hispanic,LR spline,200,M0,0.98
+Hispanic,LR spline,200,M2,0.02
+Hispanic,LR spline,400,M0,0.97
+Hispanic,LR spline,400,M1,0.02
+Hispanic,LR spline,400,M2,0.01
+Hispanic,LR spline,800,M0,0.82
+Hispanic,LR spline,800,M1,0.01
+Hispanic,LR spline,800,M3,0.17
+Hispanic,XGBoost,0,M0,1.0
+Hispanic,XGBoost,25,M0,0.97
+Hispanic,XGBoost,25,M1,0.03
+Hispanic,XGBoost,50,M0,0.96
+Hispanic,XGBoost,50,M1,0.03
+Hispanic,XGBoost,50,M2,0.01
+Hispanic,XGBoost,100,M0,0.96
+Hispanic,XGBoost,100,M1,0.03
+Hispanic,XGBoost,100,M2,0.01
+Hispanic,XGBoost,200,M0,0.95
+Hispanic,XGBoost,200,M1,0.01
+Hispanic,XGBoost,200,M2,0.02
+Hispanic,XGBoost,200,M3,0.02
+Hispanic,XGBoost,400,M0,0.95
+Hispanic,XGBoost,400,M1,0.02
+Hispanic,XGBoost,400,M3,0.03
+Hispanic,XGBoost,800,M0,0.96
+Hispanic,XGBoost,800,M1,0.01
+Hispanic,XGBoost,800,M2,0.02
+Hispanic,XGBoost,800,M3,0.01
+Other,LR spline,0,M0,1.0
+Other,LR spline,25,M0,0.97
+Other,LR spline,25,M1,0.03
+Other,LR spline,50,M0,0.93
+Other,LR spline,50,M1,0.06
+Other,LR spline,50,M2,0.01
+Other,LR spline,100,M0,0.88
+Other,LR spline,100,M1,0.09
+Other,LR spline,100,M2,0.03
+Other,LR spline,200,M0,0.7
+Other,LR spline,200,M1,0.26
+Other,LR spline,200,M2,0.04
+Other,LR spline,400,M0,0.4
+Other,LR spline,400,M1,0.56
+Other,LR spline,400,M2,0.04
+Other,LR spline,800,M0,0.31
+Other,LR spline,800,M1,0.64
+Other,LR spline,800,M2,0.03
+Other,LR spline,800,M3,0.02
+Other,XGBoost,0,M0,1.0
+Other,XGBoost,25,M0,0.97
+Other,XGBoost,25,M1,0.03
+Other,XGBoost,50,M0,0.92
+Other,XGBoost,50,M1,0.05
+Other,XGBoost,50,M2,0.03
+Other,XGBoost,100,M0,0.86
+Other,XGBoost,100,M1,0.11
+Other,XGBoost,100,M2,0.03
+Other,XGBoost,200,M0,0.77
+Other,XGBoost,200,M1,0.15
+Other,XGBoost,200,M2,0.03
+Other,XGBoost,200,M3,0.05
+Other,XGBoost,400,M0,0.53
+Other,XGBoost,400,M1,0.4
+Other,XGBoost,400,M2,0.01
+Other,XGBoost,400,M3,0.06
+Other,XGBoost,800,M0,0.08
+Other,XGBoost,800,M1,0.83
+Other,XGBoost,800,M3,0.09
+White NH,LR spline,0,M0,1.0
+White NH,LR spline,25,M0,0.87
+White NH,LR spline,25,M1,0.13
+White NH,LR spline,50,M0,0.72
+White NH,LR spline,50,M1,0.23
+White NH,LR spline,50,M2,0.05
+White NH,LR spline,100,M0,0.49
+White NH,LR spline,100,M1,0.47
+White NH,LR spline,100,M2,0.04
+White NH,LR spline,200,M0,0.15
+White NH,LR spline,200,M1,0.8
+White NH,LR spline,200,M2,0.05
+White NH,LR spline,400,M1,0.96
+White NH,LR spline,400,M2,0.04
+White NH,LR spline,800,M1,0.88
+White NH,LR spline,800,M2,0.01
+White NH,LR spline,800,M3,0.11
+White NH,XGBoost,0,M0,1.0
+White NH,XGBoost,25,M0,0.95
+White NH,XGBoost,25,M1,0.05
+White NH,XGBoost,50,M0,0.81
+White NH,XGBoost,50,M1,0.13
+White NH,XGBoost,50,M2,0.06
+White NH,XGBoost,100,M0,0.64
+White NH,XGBoost,100,M1,0.33
+White NH,XGBoost,100,M2,0.03
+White NH,XGBoost,200,M0,0.43
+White NH,XGBoost,200,M1,0.54
+White NH,XGBoost,200,M2,0.01
+White NH,XGBoost,200,M3,0.02
+White NH,XGBoost,400,M0,0.1
+White NH,XGBoost,400,M1,0.85
+White NH,XGBoost,400,M2,0.02
+White NH,XGBoost,400,M3,0.03
+White NH,XGBoost,800,M1,0.89
+White NH,XGBoost,800,M2,0.05
+White NH,XGBoost,800,M3,0.06
