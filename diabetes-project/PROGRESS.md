@@ -1,5 +1,15 @@
 # Trạng thái nghiên cứu
 
+## 2026-12-17 · checkpoint Phase 2
+
+Đã hoàn thành triển khai và kiểm tra trên dữ liệu giả. **Dừng trước Phase 3.** Không dùng nhãn khảo sát cho các thử nghiệm cập nhật. Chưa chọn α, mặc định n=0 hay khóa pipeline-v1.
+
+- Phase 1 đã xác minh 120 đối chiếu, 1.600 dòng tổng hợp và 160.000 dòng bootstrap. Không thay đổi notebook 14. Notebook 15 nay gồm 24 cell, đã chạy lại, bổ sung 2 cell code và 6 output cho Phase 2. Hash notebook ghi trong logs/tests.log của Phase 1 chỉ áp dụng cho bản cũ.
+- Đọc protocol_phase2.yaml cùng **protocol_phase2_1.yaml** và DECISIONS.md. Mã trong src/shift_diagnosis.py, model_updating.py, zero_label.py, update_evaluation.py. Điều phối và hình trong src/phase2_validation.py và phase2_plots.py. Kiểm tra bằng src/verify_phase2.py và ba tệp test tương ứng.
+- [Checkpoint hiện hành](results/nhanes_to_ifls/complete_study/phase2/checkpoint.json) trỏ đến [kết quả v2.1](results/nhanes_to_ifls/complete_study/phase2/validation/fece03e7925b55aa/). Đã qua 44/44 test, 64 lượt smoke riêng, 13.000 lượt kiểm chứng, 16 checkpoint Parquet, 112 dòng đánh giá tích hợp và 20 dòng không nhãn. Sáu CSV và 16 Parquet khớp từng byte với bản 8481f27b70c2a4e0. Không cộng các lần tái lập thành mẫu mới. Bản 07cb85514ec70ed6 là v2.0 đã loại.
+- Từ diabetes-project dùng Python của ../.venv312 để chạy lần lượt `-m unittest discover -s tests`, `-m src.phase2_validation --smoke`, `-m src.phase2_validation`, `-m src.verify_phase2`. Script dùng lại các lô có hash hợp lệ. Chỉ có dữ liệu mô phỏng.
+- Trước D1, cần thống nhất chấp nhận kiểm định xấp xỉ như quy tắc lựa chọn dự báo hay yêu cầu thẩm định thêm kiểm soát sai số. Chốt tiêu chí lựa chọn D1 và xử lý thiếu hỗ trợ của IW. Các test khóa cấu hình pipeline và bất biến D2 chờ Phase 3–4.
+
 ## 2026-12-16 · checkpoint cuối Phase 1
 
 **Đã hoàn tất RQ1-E01 đến E04. Dừng tại đây.** Chưa bắt đầu Phase 2, chưa phát triển trên D1 hay đánh giá thích nghi trên D2. Các kết quả LOGO và IFLS5 ở giai đoạn này chỉ thuộc RQ1. Chưa có pipeline-v1. Không có blocker hiện tại cho Phase 1.

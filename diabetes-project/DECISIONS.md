@@ -1,5 +1,12 @@
 # Nhật ký quyết định phương pháp
 
+## 2026-12-17 · Phase 2
+
+- Shift chỉ mô tả. Dùng SMD đích trừ nguồn, KS và Wasserstein cho số, JS theo bit với phân vị nguồn hoặc hợp mức và ô thiếu, cộng 10⁻⁶ mỗi ô. Logistic phân miền dự đoán ngoài fold với 5 fold, tách hộ. Prevalence đích chỉ dùng nhãn đã cấp.
+- Theo [Vergouwe et al.](https://doi.org/10.1002/sim.7179), kiểm tra từng ràng buộc lồng nhau với cùng mô hình đầy đủ. Bậc tự do bằng chênh lệch hạng, không dùng số cây. M1 dịch intercept, M2 slope tự do (âm đảo thứ tự), M3 LR giữ các hướng spline và one-hot độc lập sau QR bảo toàn 1 và z. M3 XGBoost là mở rộng logistic thêm tuổi, BMI và giới trên logit cố định. Không phạt khi cập nhật. M2 cần 50 đơn vị, M3 cần ít nhất max(200, 25 × số tham số). Đây là quy tắc thận trọng của nghiên cứu. Khi chỉ so M0 với M1 dùng hai đuôi Poisson-binomial. Dừng tại lần đầu p ≥ α. Nếu kiểm định không khả dụng, giữ M0 và ghi lý do.
+- [Phiên bản 2.0](results/nhanes_to_ifls/complete_study/phase2/validation/07cb85514ec70ed6/family_null.csv) dùng score theo cụm dựa trên [Rotnitzky và Jewell](https://doi.org/10.1093/biomet/77.3.485). LR chọn cập nhật sai 194/1.000 lần khi M0 đúng, vượt ngưỡng rà soát 7,5%. Loại phương án này. Bản 2.1 dùng một đại diện ngẫu nhiên mỗi hộ cho mọi kiểm định, rồi ước lượng trên đủ n nhãn với cùng cơ sở biến. Đây là mở rộng của dự án lấy ý tưởng từ [Hoffman et al.](https://doi.org/10.1093/biomet/88.4.1121), chỉ rút một lần. Cần các hộ độc lập, mô hình đúng trên đại diện và lưu ý thay đổi trọng số theo kích thước hộ, giảm lực kiểm định. Không khẳng định kiểm soát đúng 5%.
+- π phải khai nguồn external hoặc oracle_train. EM cần hiệu chỉnh nguồn và giả định label shift. IW ước lượng odds ngoài fold nhân tỷ số cỡ mẫu, chặn [0,05, 20], chuẩn hóa trung bình 1. Nếu thiếu mức sắc tộc, báo unavailable. Biến thể bỏ race chỉ trong classifier miền không khôi phục hỗ trợ đầy đủ. Không chọn mặc định n=0 dựa trên mô phỏng.
+
 ## 2026-12-16 · trước thực nghiệm RQ1
 
 - **Đối tượng.** Ước lượng khả năng phân loại đái tháo đường hiện mắc trong các mẫu phân tích cắt ngang. Giữ nhãn của 01 và 14 dù đo lường khác nhau để có thể tái lập. Không xem đây là theo dõi mắc mới. Không có trọng số thiết kế nên kết quả không đại diện toàn quốc. Xem NOTEBOOK14_AUDIT.md và REFERENCES.md.

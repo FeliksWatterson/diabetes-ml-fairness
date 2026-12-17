@@ -1,0 +1,253 @@
+variable,metric,value,level,status,model
+age,missing_source,0.0,,ok,LR spline
+age,missing_target,0.0,,ok,LR spline
+age,missing_delta,0.0,,ok,LR spline
+age,js,0.0019827228470256936,,ok,LR spline
+age,mean_source,45.98854166666667,,ok,LR spline
+age,sd_source,13.428907759593995,,ok,LR spline
+age,q05_source,24.0,,ok,LR spline
+age,q25_source,36.0,,ok,LR spline
+age,q50_source,46.0,,ok,LR spline
+age,q75_source,55.0,,ok,LR spline
+age,q95_source,69.0,,ok,LR spline
+age,mean_target,45.20666666666666,,ok,LR spline
+age,sd_target,13.468244825404787,,ok,LR spline
+age,q05_target,22.0,,ok,LR spline
+age,q25_target,36.0,,ok,LR spline
+age,q50_target,45.0,,ok,LR spline
+age,q75_target,55.0,,ok,LR spline
+age,q95_target,68.0,,ok,LR spline
+age,smd,-0.05813806211290933,,ok,LR spline
+age,ks,0.037708333333333344,,ok,LR spline
+age,wasserstein,0.7861805555555554,,ok,LR spline
+sex,missing_source,0.0,,ok,LR spline
+sex,missing_target,0.0,,ok,LR spline
+sex,missing_delta,0.0,,ok,LR spline
+sex,js,0.0008873499376196306,,ok,LR spline
+sex,smd,-0.07018234425206668,2,ok,LR spline
+sex,smd,0.07018234425206668,1,ok,LR spline
+sex,unseen_target_fraction,0.0,,ok,LR spline
+race_ethnicity,missing_source,0.0,,ok,LR spline
+race_ethnicity,missing_target,0.0,,ok,LR spline
+race_ethnicity,missing_delta,0.0,,ok,LR spline
+race_ethnicity,js,0.00011417045627744463,,ok,LR spline
+race_ethnicity,smd,0.00981824811280371,A,ok,LR spline
+race_ethnicity,smd,0.014722219108933452,D,ok,LR spline
+race_ethnicity,smd,-0.022877595385330476,C,ok,LR spline
+race_ethnicity,smd,-0.002082089200412189,B,ok,LR spline
+race_ethnicity,unseen_target_fraction,0.0,,ok,LR spline
+bmi,missing_source,0.021041666666666667,,ok,LR spline
+bmi,missing_target,0.017777777777777778,,ok,LR spline
+bmi,missing_delta,-0.003263888888888889,,ok,LR spline
+bmi,js,0.0019875427441410926,,ok,LR spline
+bmi,mean_source,24.53135723058427,,ok,LR spline
+bmi,sd_source,4.594232584980233,,ok,LR spline
+bmi,q05_source,16.98071415737765,,ok,LR spline
+bmi,q25_source,21.357218136329116,,ok,LR spline
+bmi,q50_source,24.543216254568353,,ok,LR spline
+bmi,q75_source,27.639857958579295,,ok,LR spline
+bmi,q95_source,32.15923505563638,,ok,LR spline
+bmi,mean_target,24.309151603081435,,ok,LR spline
+bmi,sd_target,4.5162034922042436,,ok,LR spline
+bmi,q05_target,16.88775372177982,,ok,LR spline
+bmi,q25_target,21.256833462462453,,ok,LR spline
+bmi,q50_target,24.264271691378063,,ok,LR spline
+bmi,q75_target,27.31127223244784,,ok,LR spline
+bmi,q95_target,31.949691389732042,,ok,LR spline
+bmi,smd,-0.0487786700936821,,ok,LR spline
+bmi,ks,0.029260702431151753,,ok,LR spline
+bmi,wasserstein,0.22504591188896367,,ok,LR spline
+smoking_status,missing_source,0.0,,ok,LR spline
+smoking_status,missing_target,0.0,,ok,LR spline
+smoking_status,missing_delta,0.0,,ok,LR spline
+smoking_status,js,0.00056196844926083,,ok,LR spline
+smoking_status,smd,-0.03752117773919395,current,ok,LR spline
+smoking_status,smd,-0.017594818601912445,former,ok,LR spline
+smoking_status,smd,0.05464334238032527,never,ok,LR spline
+smoking_status,unseen_target_fraction,0.0,,ok,LR spline
+physical_activity,missing_source,0.07458333333333333,,ok,LR spline
+physical_activity,missing_target,0.07055555555555555,,ok,LR spline
+physical_activity,missing_delta,-0.004027777777777783,,ok,LR spline
+physical_activity,js,0.00011505864232801732,,ok,LR spline
+physical_activity,smd,0.02068933916676446,1.0,ok,LR spline
+physical_activity,smd,-0.02068933916676435,0.0,ok,LR spline
+physical_activity,unseen_target_fraction,0.0,,ok,LR spline
+heart_attack,missing_source,0.0,,ok,LR spline
+heart_attack,missing_target,0.0,,ok,LR spline
+heart_attack,missing_delta,0.0,,ok,LR spline
+heart_attack,js,0.00024680568157037534,,ok,LR spline
+heart_attack,smd,0.03699052620826667,0,ok,LR spline
+heart_attack,smd,-0.036990526208266816,1,ok,LR spline
+heart_attack,unseen_target_fraction,0.0,,ok,LR spline
+stroke,missing_source,0.0,,ok,LR spline
+stroke,missing_target,0.0,,ok,LR spline
+stroke,missing_delta,0.0,,ok,LR spline
+stroke,js,0.0004307790689772811,,ok,LR spline
+stroke,smd,0.04886071099415883,0,ok,LR spline
+stroke,smd,-0.048860710994158875,1,ok,LR spline
+stroke,unseen_target_fraction,0.0,,ok,LR spline
+probability,js,0.002374142807879327,,ok,LR spline
+probability,mean_source,0.214819069349822,,ok,LR spline
+probability,sd_source,0.1930391561979897,,ok,LR spline
+probability,q05_source,0.022475499962490243,,ok,LR spline
+probability,q25_source,0.06663859975834135,,ok,LR spline
+probability,q50_source,0.14409758646783014,,ok,LR spline
+probability,q75_source,0.31756293777134437,,ok,LR spline
+probability,q95_source,0.6278753826980378,,ok,LR spline
+probability,mean_target,0.19759855215089941,,ok,LR spline
+probability,sd_target,0.17847643386091325,,ok,LR spline
+probability,q05_target,0.02099497679914214,,ok,LR spline
+probability,q25_target,0.06157267611099037,,ok,LR spline
+probability,q50_target,0.13532506668553418,,ok,LR spline
+probability,q75_target,0.282060619958792,,ok,LR spline
+probability,q95_target,0.5831333397912932,,ok,LR spline
+probability,smd,-0.0926330052844372,,ok,LR spline
+probability,ks,0.040000000000000036,,ok,LR spline
+probability,wasserstein,0.01722060496267812,,ok,LR spline
+logit,js,0.002374142807879327,,ok,LR spline
+logit,mean_source,-1.7016071709396472,,ok,LR spline
+logit,sd_source,1.3038353077927511,,ok,LR spline
+logit,q05_source,-3.7725975349905236,,ok,LR spline
+logit,q25_source,-2.6395085046345264,,ok,LR spline
+logit,q50_source,-1.7816656135708984,,ok,LR spline
+logit,q75_source,-0.7649943946859046,,ok,LR spline
+logit,q95_source,0.5231130404435473,,ok,LR spline
+logit,mean_target,-1.8088134325564995,,ok,LR spline
+logit,sd_target,1.2595170801994215,,ok,LR spline
+logit,q05_target,-3.8422536044904985,,ok,LR spline
+logit,q25_target,-2.7239872249242234,,ok,LR spline
+logit,q50_target,-1.8546738815702082,,ok,LR spline
+logit,q75_target,-0.9342631790116068,,ok,LR spline
+logit,q95_target,0.33564958752840957,,ok,LR spline
+logit,smd,-0.08363285743656007,,ok,LR spline
+logit,ks,0.040000000000000036,,ok,LR spline
+logit,wasserstein,0.10721787318314181,,ok,LR spline
+domain,domain_auc,0.5240606481481481,,ok,LR spline
+outcome,n_labeled,0.0,,ok,LR spline
+outcome,prevalence_source,0.21479166666666666,,ok,LR spline
+age,missing_source,0.0,,ok,XGBoost
+age,missing_target,0.0,,ok,XGBoost
+age,missing_delta,0.0,,ok,XGBoost
+age,js,0.0019827228470256936,,ok,XGBoost
+age,mean_source,45.98854166666667,,ok,XGBoost
+age,sd_source,13.428907759593995,,ok,XGBoost
+age,q05_source,24.0,,ok,XGBoost
+age,q25_source,36.0,,ok,XGBoost
+age,q50_source,46.0,,ok,XGBoost
+age,q75_source,55.0,,ok,XGBoost
+age,q95_source,69.0,,ok,XGBoost
+age,mean_target,45.20666666666666,,ok,XGBoost
+age,sd_target,13.468244825404787,,ok,XGBoost
+age,q05_target,22.0,,ok,XGBoost
+age,q25_target,36.0,,ok,XGBoost
+age,q50_target,45.0,,ok,XGBoost
+age,q75_target,55.0,,ok,XGBoost
+age,q95_target,68.0,,ok,XGBoost
+age,smd,-0.05813806211290933,,ok,XGBoost
+age,ks,0.037708333333333344,,ok,XGBoost
+age,wasserstein,0.7861805555555554,,ok,XGBoost
+sex,missing_source,0.0,,ok,XGBoost
+sex,missing_target,0.0,,ok,XGBoost
+sex,missing_delta,0.0,,ok,XGBoost
+sex,js,0.0008873499376196306,,ok,XGBoost
+sex,smd,-0.07018234425206668,2,ok,XGBoost
+sex,smd,0.07018234425206668,1,ok,XGBoost
+sex,unseen_target_fraction,0.0,,ok,XGBoost
+race_ethnicity,missing_source,0.0,,ok,XGBoost
+race_ethnicity,missing_target,0.0,,ok,XGBoost
+race_ethnicity,missing_delta,0.0,,ok,XGBoost
+race_ethnicity,js,0.00011417045627744463,,ok,XGBoost
+race_ethnicity,smd,0.00981824811280371,A,ok,XGBoost
+race_ethnicity,smd,0.014722219108933452,D,ok,XGBoost
+race_ethnicity,smd,-0.022877595385330476,C,ok,XGBoost
+race_ethnicity,smd,-0.002082089200412189,B,ok,XGBoost
+race_ethnicity,unseen_target_fraction,0.0,,ok,XGBoost
+bmi,missing_source,0.021041666666666667,,ok,XGBoost
+bmi,missing_target,0.017777777777777778,,ok,XGBoost
+bmi,missing_delta,-0.003263888888888889,,ok,XGBoost
+bmi,js,0.0019875427441410926,,ok,XGBoost
+bmi,mean_source,24.53135723058427,,ok,XGBoost
+bmi,sd_source,4.594232584980233,,ok,XGBoost
+bmi,q05_source,16.98071415737765,,ok,XGBoost
+bmi,q25_source,21.357218136329116,,ok,XGBoost
+bmi,q50_source,24.543216254568353,,ok,XGBoost
+bmi,q75_source,27.639857958579295,,ok,XGBoost
+bmi,q95_source,32.15923505563638,,ok,XGBoost
+bmi,mean_target,24.309151603081435,,ok,XGBoost
+bmi,sd_target,4.5162034922042436,,ok,XGBoost
+bmi,q05_target,16.88775372177982,,ok,XGBoost
+bmi,q25_target,21.256833462462453,,ok,XGBoost
+bmi,q50_target,24.264271691378063,,ok,XGBoost
+bmi,q75_target,27.31127223244784,,ok,XGBoost
+bmi,q95_target,31.949691389732042,,ok,XGBoost
+bmi,smd,-0.0487786700936821,,ok,XGBoost
+bmi,ks,0.029260702431151753,,ok,XGBoost
+bmi,wasserstein,0.22504591188896367,,ok,XGBoost
+smoking_status,missing_source,0.0,,ok,XGBoost
+smoking_status,missing_target,0.0,,ok,XGBoost
+smoking_status,missing_delta,0.0,,ok,XGBoost
+smoking_status,js,0.00056196844926083,,ok,XGBoost
+smoking_status,smd,-0.03752117773919395,current,ok,XGBoost
+smoking_status,smd,-0.017594818601912445,former,ok,XGBoost
+smoking_status,smd,0.05464334238032527,never,ok,XGBoost
+smoking_status,unseen_target_fraction,0.0,,ok,XGBoost
+physical_activity,missing_source,0.07458333333333333,,ok,XGBoost
+physical_activity,missing_target,0.07055555555555555,,ok,XGBoost
+physical_activity,missing_delta,-0.004027777777777783,,ok,XGBoost
+physical_activity,js,0.00011505864232801732,,ok,XGBoost
+physical_activity,smd,0.02068933916676446,1.0,ok,XGBoost
+physical_activity,smd,-0.02068933916676435,0.0,ok,XGBoost
+physical_activity,unseen_target_fraction,0.0,,ok,XGBoost
+heart_attack,missing_source,0.0,,ok,XGBoost
+heart_attack,missing_target,0.0,,ok,XGBoost
+heart_attack,missing_delta,0.0,,ok,XGBoost
+heart_attack,js,0.00024680568157037534,,ok,XGBoost
+heart_attack,smd,0.03699052620826667,0,ok,XGBoost
+heart_attack,smd,-0.036990526208266816,1,ok,XGBoost
+heart_attack,unseen_target_fraction,0.0,,ok,XGBoost
+stroke,missing_source,0.0,,ok,XGBoost
+stroke,missing_target,0.0,,ok,XGBoost
+stroke,missing_delta,0.0,,ok,XGBoost
+stroke,js,0.0004307790689772811,,ok,XGBoost
+stroke,smd,0.04886071099415883,0,ok,XGBoost
+stroke,smd,-0.048860710994158875,1,ok,XGBoost
+stroke,unseen_target_fraction,0.0,,ok,XGBoost
+probability,js,0.0017873369296893273,,ok,XGBoost
+probability,mean_source,0.21476209979048386,,ok,XGBoost
+probability,sd_source,0.19910513553920844,,ok,XGBoost
+probability,q05_source,0.01688209269195795,,ok,XGBoost
+probability,q25_source,0.060008008033037186,,ok,XGBoost
+probability,q50_source,0.13982194662094116,,ok,XGBoost
+probability,q75_source,0.32182417064905167,,ok,XGBoost
+probability,q95_source,0.6326592981815339,,ok,XGBoost
+probability,mean_target,0.1979130596287238,,ok,XGBoost
+probability,sd_target,0.18618856829436098,,ok,XGBoost
+probability,q05_target,0.01690473631024361,,ok,XGBoost
+probability,q25_target,0.0539602329954505,,ok,XGBoost
+probability,q50_target,0.12979543209075928,,ok,XGBoost
+probability,q75_target,0.29517751932144165,,ok,XGBoost
+probability,q95_target,0.5834391623735427,,ok,XGBoost
+probability,smd,-0.08741165519047686,,ok,XGBoost
+probability,ks,0.04069444444444448,,ok,XGBoost
+probability,wasserstein,0.016872141038539762,,ok,XGBoost
+logit,js,0.0017873369296893273,,ok,XGBoost
+logit,mean_source,-1.7588725566143997,,ok,XGBoost
+logit,sd_source,1.4127332212514745,,ok,XGBoost
+logit,q05_source,-4.064475649661977,,ok,XGBoost
+logit,q25_source,-2.7513935730065704,,ok,XGBoost
+logit,q50_source,-1.8167696033084715,,ok,XGBoost
+logit,q75_source,-0.7454015269600116,,ok,XGBoost
+logit,q95_source,0.5436423054426829,,ok,XGBoost
+logit,mean_target,-1.867966465676461,,ok,XGBoost
+logit,sd_target,1.3781515761059133,,ok,XGBoost
+logit,q05_target,-4.06312240601989,,ok,XGBoost
+logit,q25_target,-2.8640372559833973,,ok,XGBoost
+logit,q50_target,-1.9027697933917773,,ok,XGBoost
+logit,q75_target,-0.8703690545169032,,ok,XGBoost
+logit,q95_target,0.3369079928762724,,ok,XGBoost
+logit,smd,-0.07817272519544136,,ok,XGBoost
+logit,ks,0.04069444444444448,,ok,XGBoost
+logit,wasserstein,0.10999583255359062,,ok,XGBoost
+domain,domain_auc,0.5240606481481481,,ok,XGBoost
+outcome,n_labeled,0.0,,ok,XGBoost
+outcome,prevalence_source,0.21479166666666666,,ok,XGBoost

@@ -98,7 +98,13 @@ Bỏ sắc tộc làm giảm sai số tuyệt đối của intercept 0,3598 ở 
 - Hai khảo sát khác tiêu chí glucose, yêu cầu HbA1c, ngưỡng hút thuốc, môi trường vận động và phạm vi bệnh tim. Vận động thiếu 21,79% ở IFLS5 và 0,23% ở NHANES. Sai khác có thể phản ánh thành phần mẫu, lựa chọn người xét nghiệm hoặc cách đo. Chưa có bằng chứng để phân loại cơ chế dịch chuyển.
 - Từ dữ liệu này, kiểm tra cả intercept lẫn slope là cần thiết trước khi nghiên cứu cập nhật. Chưa thể chỉ định một phương pháp cập nhật, số nhãn tối thiểu hoặc ngưỡng quyết định lâm sàng.
 
-## Phạm vi các câu hỏi còn lại
+## Phase 2 · Kiểm chứng phương pháp trên dữ liệu giả
+
+Với α mô phỏng 5%, [kiểm tra theo họ](results/nhanes_to_ifls/complete_study/phase2/validation/fece03e7925b55aa/family_null.csv) trên 800 người thuộc 600 hộ cho tỷ lệ cập nhật sai khi M0 đúng là 6,6% [5,22%, 8,31%] ở LR và 5,9% [4,60%, 7,54%] ở XGBoost. Khoảng Wilson phản ánh bất định Monte Carlo trong từng thiết kế. Khi M2 đúng ở 400 hộ đôi, 39/500 lần chọn M3. Kết quả cho thấy sai số có thể cao hơn danh nghĩa. Xem [quyết định đổi kiểm định](DECISIONS.md).
+
+Trong một mẫu mô phỏng label shift với tỷ lệ sinh nhãn 22% → 12%, neo đúng tỷ lệ đưa O/E từ 0,609 lên 0,998 với LR và từ 0,614 lên 1,010 với XGBoost. EM ước lượng 13,44% và 14,21%. IW gần như không thay đổi O/E. Không suy rộng sang Indonesia. [Bảng mô phỏng](results/nhanes_to_ifls/complete_study/phase2/validation/fece03e7925b55aa/zero_label.csv).
+
+## Phạm vi các câu hỏi còn lại trên dữ liệu khảo sát
 
 | Câu hỏi | Trạng thái | Bằng chứng phải bổ sung |
 |---|---|---|

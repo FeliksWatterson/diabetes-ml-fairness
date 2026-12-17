@@ -1,0 +1,19 @@
+2026-12-17T04:19:59.246692+00:00 synthetic only, smoke=False, id=fece03e7925b55aa128cc7761a0439fbe85f6b130f7fa808c344c50dabc2265e
+2026-12-17T04:20:01.378458+00:00 Integrated synthetic checks complete
+2026-12-17T04:20:01.912643+00:00 created iid_M0_25.parquet n_reps=1000
+2026-12-17T04:20:03.055918+00:00 created iid_M0_100.parquet n_reps=1000
+2026-12-17T04:20:05.762588+00:00 created iid_M0_800.parquet n_reps=1000
+2026-12-17T04:20:06.986301+00:00 created iid_M1_800.parquet n_reps=500
+2026-12-17T04:20:08.064881+00:00 created iid_M2_800.parquet n_reps=500
+2026-12-17T04:20:09.338081+00:00 created iid_M3_800.parquet n_reps=500
+2026-12-17T04:20:10.049599+00:00 created household_pairs_M0_25.parquet n_reps=1000
+2026-12-17T04:20:11.926144+00:00 created household_pairs_M0_100.parquet n_reps=1000
+2026-12-17T04:20:16.022731+00:00 created household_pairs_M0_800.parquet n_reps=1000
+2026-12-17T04:20:18.465177+00:00 created household_pairs_M1_800.parquet n_reps=500
+2026-12-17T04:20:20.201097+00:00 created household_pairs_M2_800.parquet n_reps=500
+2026-12-17T04:20:22.421721+00:00 created household_pairs_M3_800.parquet n_reps=500
+2026-12-17T04:20:26.345720+00:00 created LR_spline_iid.parquet n_reps=1000
+2026-12-17T04:20:32.942204+00:00 created LR_spline_mixed_households.parquet n_reps=1000
+2026-12-17T04:20:35.564189+00:00 created XGBoost_iid.parquet n_reps=1000
+2026-12-17T04:20:40.597971+00:00 created XGBoost_mixed_households.parquet n_reps=1000
+2026-12-17T04:20:43.197004+00:00 Complete: 13000 synthetic repetitions
