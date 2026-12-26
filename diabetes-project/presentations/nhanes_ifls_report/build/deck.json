@@ -1,0 +1,2269 @@
+[
+  {
+    "title": "Dự đoán đái tháo đường hiện mắc",
+    "sub": "Chuyển và cập nhật mô hình từ NHANES sang IFLS5",
+    "source": "Báo cáo nghiên cứu NHANES–IFLS5, 17/12/2026",
+    "notes": [
+      "Bài trình bày nghiên cứu khả năng áp dụng mô hình học từ dữ liệu Hoa Kỳ sang một mẫu tại Indonesia. Đối tượng dự đoán là tình trạng đái tháo đường hiện mắc tại thời điểm khảo sát, không phải nguy cơ phát bệnh trong tương lai.",
+      "Mạch báo cáo gồm bốn câu hỏi: hiệu năng thay đổi ra sao khi chuyển quần thể, chọn mức cập nhật bằng cách nào, cần bao nhiêu nhãn địa phương và có thể làm gì khi chưa có nhãn cá nhân. Hai họ mô hình được theo dõi song song là hồi quy logistic với spline và XGBoost.",
+      "Điểm cần giữ trong suốt bài là giảm sai số trung bình chưa đồng nghĩa với calibration ổn định. Các kết quả dùng thí nghiệm đã lưu và pipeline đã khóa; không chọn lại cấu hình dựa trên IFLS."
+    ],
+    "sources": [
+      "Báo cáo nghiên cứu NHANES–IFLS5, 17/12/2026",
+      "D:/nckh/diabetes-ml-fairness/diabetes-project/research_experiment_summary.md"
+    ],
+    "items": [
+      {
+        "type": "text",
+        "text": "NHANES 2015–2018  →  IFLS5 2014–2015",
+        "x": 45,
+        "y": 220,
+        "w": 860,
+        "h": 55,
+        "size": 27,
+        "color": "087D8B",
+        "bold": true
+      },
+      {
+        "type": "text",
+        "text": "Báo cáo nghiên cứu  |  15–20 phút",
+        "x": 45,
+        "y": 300,
+        "w": 850,
+        "h": 45,
+        "size": 23,
+        "color": "24384A",
+        "bold": false
+      },
+      {
+        "type": "text",
+        "text": "Người trình bày: ____________________\nĐơn vị: ____________________________",
+        "x": 45,
+        "y": 370,
+        "w": 850,
+        "h": 80,
+        "size": 21,
+        "color": "24384A",
+        "bold": false
+      }
+    ],
+    "cover": true,
+    "number": 1
+  },
+  {
+    "title": "Xếp hạng đúng chưa bảo đảm xác suất đúng",
+    "sub": "Hai mặt của chất lượng dự đoán",
+    "source": "Riley và cs. (2024), BMJ e074820; REFERENCES.md",
+    "notes": [
+      "Discrimination là khả năng xếp người có bệnh cao hơn người không bệnh. AUROC khoảng 0,7 nghĩa là trong các cặp ngẫu nhiên gồm một ca dương và một ca âm, mô hình xếp đúng khoảng 70% theo quy ước có tính điểm hòa. Nó không cho biết xác suất 20% có đúng là 20% hay không.",
+      "Calibration xét sự phù hợp của xác suất với tần suất quan sát. Ví dụ, trong một nhóm được dự đoán 20%, ta muốn khoảng 20 trong 100 người có bệnh. O/E bằng 1 và slope bằng 1 là các mốc lý tưởng; intercept bằng 0.",
+      "Đánh giá calibration dùng nhãn test để đo mức lệch của dự đoán đã cố định. Hiệu chỉnh mô hình là học phép sửa bằng nhãn train rồi mới dự đoán test. Các hệ số calibration được báo cáo trên test không được dùng ngược để sửa dự đoán trong pipeline."
+    ],
+    "sources": [
+      "Riley và cs. (2024), BMJ e074820; REFERENCES.md",
+      "D:/nckh/diabetes-ml-fairness/diabetes-project/research_experiment_summary.md"
+    ],
+    "items": [
+      {
+        "type": "box",
+        "text": "DISCRIMINATION\nAi có khả năng mắc cao hơn?",
+        "x": 40,
+        "y": 150,
+        "w": 425,
+        "h": 95,
+        "color": "EAF1F5"
+      },
+      {
+        "type": "box",
+        "text": "CALIBRATION\nXác suất dự đoán có phù hợp?",
+        "x": 495,
+        "y": 150,
+        "w": 425,
+        "h": 95,
+        "color": "EAF1F5"
+      },
+      {
+        "type": "text",
+        "text": "AUROC đo khả năng xếp hạng\nVí dụ: điểm ca bệnh > ca không bệnh",
+        "x": 50,
+        "y": 270,
+        "w": 405,
+        "h": 110,
+        "size": 22,
+        "color": "24384A",
+        "bold": false
+      },
+      {
+        "type": "text",
+        "text": "Dự đoán 20% cho 100 người\n→ mong đợi khoảng 20 ca",
+        "x": 505,
+        "y": 270,
+        "w": 405,
+        "h": 100,
+        "size": 22,
+        "color": "24384A",
+        "bold": false
+      },
+      {
+        "type": "text",
+        "text": "Đánh giá trên test ≠ học phép hiệu chỉnh trên train",
+        "x": 40,
+        "y": 452,
+        "w": 880,
+        "h": 44,
+        "size": 21,
+        "color": "087D8B",
+        "bold": true
+      }
+    ],
+    "number": 2
+  },
+  {
+    "title": "Bốn câu hỏi nghiên cứu",
+    "sub": "Từ đánh giá chuyển miền đến nhu cầu dữ liệu địa phương",
+    "source": "RESEARCH_SPEC.md, mục 2; báo cáo khoa học, RQ1–RQ4",
+    "notes": [
+      "RQ1 đánh giá cả khả năng phân biệt và calibration khi đổi quần thể. Để không trộn ảnh hưởng của đổi tập huấn luyện với đổi nơi kiểm tra, nghiên cứu có một phép so sánh cùng mô hình trên hai tập test.",
+      "RQ2 hỏi quy trình chọn mức cập nhật theo lượng nhãn có gần phương án tốt nhất khi nhìn lại hay không. Oracle là mốc nhìn lại, không phải một mô hình có thể lựa chọn trước khi biết kết quả test. RQ3 định nghĩa một ngưỡng thành công cụ thể để tìm ngân sách nhãn nhỏ nhất trong lưới đã thử.",
+      "RQ4 đánh giá khi chưa có nhãn cá nhân tại đích. Tuy nhiên tỷ lệ mắc tổng hợp cũng là thông tin về nhãn. Vì vậy phải tách trường hợp có nguồn tỷ lệ bên ngoài độc lập khỏi mô phỏng dùng tỷ lệ từ train. Bốn câu hỏi được trả lời bằng kết quả thực tế, kể cả khi giả thuyết ban đầu không được ủng hộ."
+    ],
+    "sources": [
+      "RESEARCH_SPEC.md, mục 2; báo cáo khoa học, RQ1–RQ4",
+      "D:/nckh/diabetes-ml-fairness/diabetes-project/research_experiment_summary.md"
+    ],
+    "items": [
+      {
+        "type": "table",
+        "headers": [
+          "Câu hỏi",
+          "Điều cần xác định"
+        ],
+        "rows": [
+          [
+            "RQ1",
+            "Chuyển miền làm thay đổi AUROC và calibration ra sao?"
+          ],
+          [
+            "RQ2",
+            "Theo ngân sách nhãn, nên giữ hay cập nhật mô hình?"
+          ],
+          [
+            "RQ3",
+            "n* nào đạt calibration ổn định? Riley N đo điều gì?"
+          ],
+          [
+            "RQ4",
+            "Không có nhãn cá nhân, cập nhật được đến đâu?"
+          ]
+        ],
+        "x": 40,
+        "y": 155,
+        "w": 880,
+        "h": 270,
+        "widths": [
+          100,
+          780
+        ]
+      }
+    ],
+    "number": 3
+  },
+  {
+    "title": "Hai khảo sát, tám đầu vào chung",
+    "sub": "Phân tích hiện mắc trên mẫu người lớn đủ điều kiện",
+    "source": "protocol.yaml; RQ1, ifls_eligibility.csv và missing.csv; RAND IFLS5",
+    "notes": [
+      "NHANES cung cấp 10.832 người lớn có nhãn. IFLS bắt đầu từ 31.895 lượt phỏng vấn người lớn, nhưng chỉ 6.242 có HbA1c hợp lệ và 6.238 xác định được nhãn. Việc cần xét nghiệm hợp lệ tạo một bước chọn mẫu đáng kể; mẫu cuối không đại diện tự động cho mọi người được phỏng vấn.",
+      "Tám đầu vào là tuổi, giới, sắc tộc, BMI, hút thuốc, vận động, tiền sử bệnh tim và đột quỵ. Tuổi và BMI thiếu được điền trung vị; các biến phân loại dùng giá trị thường gặp nhất. Tất cả phép biến đổi chỉ học trong tập huấn luyện tương ứng.",
+      "Nhãn kết hợp tiền sử hoặc thuốc và xét nghiệm, nhưng NHANES còn có glucose, còn IFLS yêu cầu HbA1c hợp lệ. Vận động thiếu 21,79% tại IFLS so với 0,23% tại NHANES. Other là quy tắc ánh xạ đầu vào của mô hình Mỹ, không khẳng định các dân tộc Indonesia tương đương một nhóm sinh học Mỹ."
+    ],
+    "sources": [
+      "protocol.yaml; RQ1, ifls_eligibility.csv và missing.csv; RAND IFLS5",
+      "D:/nckh/diabetes-ml-fairness/diabetes-project/research_experiment_summary.md"
+    ],
+    "items": [
+      {
+        "type": "box",
+        "text": "IFLS5\n31.895 người lớn",
+        "x": 40,
+        "y": 150,
+        "w": 265,
+        "h": 82,
+        "color": "EAF1F5"
+      },
+      {
+        "type": "box",
+        "text": "HbA1c hợp lệ\n6.242",
+        "x": 345,
+        "y": 150,
+        "w": 265,
+        "h": 82,
+        "color": "EAF1F5"
+      },
+      {
+        "type": "box",
+        "text": "Có nhãn 6.238\n607 ca dương",
+        "x": 650,
+        "y": 150,
+        "w": 270,
+        "h": 82,
+        "color": "EAF1F5"
+      },
+      {
+        "type": "text",
+        "text": "→",
+        "x": 310,
+        "y": 168,
+        "w": 35,
+        "h": 40,
+        "size": 28,
+        "color": "24384A",
+        "bold": false
+      },
+      {
+        "type": "text",
+        "text": "→",
+        "x": 615,
+        "y": 168,
+        "w": 35,
+        "h": 40,
+        "size": 28,
+        "color": "24384A",
+        "bold": false
+      },
+      {
+        "type": "text",
+        "text": "Tuổi, giới, sắc tộc, BMI\nHút thuốc, vận động, bệnh tim, đột quỵ",
+        "x": 40,
+        "y": 255,
+        "w": 880,
+        "h": 75,
+        "size": 24,
+        "color": "24384A",
+        "bold": false
+      },
+      {
+        "type": "text",
+        "text": "NHANES: 10.832 người, 2.274 ca dương\nNhãn có khác biệt về xét nghiệm và điều kiện chọn mẫu",
+        "x": 40,
+        "y": 345,
+        "w": 880,
+        "h": 65,
+        "size": 21,
+        "color": "24384A",
+        "bold": false
+      },
+      {
+        "type": "text",
+        "text": "Thiếu vận động: IFLS 21,79% vs NHANES 0,23%",
+        "x": 40,
+        "y": 452,
+        "w": 880,
+        "h": 44,
+        "size": 21,
+        "color": "087D8B",
+        "bold": true
+      }
+    ],
+    "number": 4
+  },
+  {
+    "title": "Nguồn được chia riêng cho phép kiểm tra nội bộ",
+    "sub": "Ví dụ chuyển NHANES → IFLS5, seed 42",
+    "source": "manifests/splits.csv; protocol.yaml, split",
+    "notes": [
+      "Đọc sơ đồ từ trái sang phải. Toàn bộ 10.832 người NHANES là source. Khi cần đánh giá nội bộ, source được tách thành development 8.124 người và source_test 2.708 người. Hai phần này cộng lại bằng source; không phải ba tập độc lập.",
+      "Ở phía đích, 6.238 người IFLS được chia thành target_train 4.678 và target_test 1.560. Các hộ được tách hoàn toàn: 2.791 hộ train và 942 hộ test không giao nhau. Nhãn địa phương để cập nhật chỉ được lấy trong target_train. Mọi chiến lược cùng đánh giá trên target_test.",
+      "Với bốn pseudo-domain NHANES, mỗi lần giữ lại một nhóm sắc tộc làm đích, ba nhóm còn lại làm nguồn. Đây là leave-one-group-out. Số source ở dòng Black NH là tổng ba nhóm khác, không phải số người Black NH. Bảng đầy đủ theo đúng thứ tự cột nằm ở phụ lục."
+    ],
+    "sources": [
+      "manifests/splits.csv; protocol.yaml, split",
+      "D:/nckh/diabetes-ml-fairness/diabetes-project/research_experiment_summary.md"
+    ],
+    "items": [
+      {
+        "type": "box",
+        "text": "SOURCE\nNHANES 10.832",
+        "x": 40,
+        "y": 155,
+        "w": 260,
+        "h": 95,
+        "color": "EAF1F5"
+      },
+      {
+        "type": "box",
+        "text": "DEVELOPMENT\n8.124 (75%)",
+        "x": 350,
+        "y": 145,
+        "w": 255,
+        "h": 90,
+        "color": "EAF1F5"
+      },
+      {
+        "type": "box",
+        "text": "SOURCE_TEST\n2.708 (25%)",
+        "x": 650,
+        "y": 145,
+        "w": 270,
+        "h": 90,
+        "color": "EAF1F5"
+      },
+      {
+        "type": "text",
+        "text": "Development + source_test = source",
+        "x": 350,
+        "y": 255,
+        "w": 570,
+        "h": 45,
+        "size": 23,
+        "color": "087D8B",
+        "bold": true
+      },
+      {
+        "type": "box",
+        "text": "ĐÍCH IFLS5\n6.238",
+        "x": 40,
+        "y": 330,
+        "w": 260,
+        "h": 95,
+        "color": "EAF1F5"
+      },
+      {
+        "type": "box",
+        "text": "TARGET_TRAIN\n4.678 / 2.791 hộ",
+        "x": 350,
+        "y": 330,
+        "w": 255,
+        "h": 95,
+        "color": "EAF1F5"
+      },
+      {
+        "type": "box",
+        "text": "TARGET_TEST\n1.560 / 942 hộ",
+        "x": 650,
+        "y": 330,
+        "w": 270,
+        "h": 95,
+        "color": "EAF1F5"
+      },
+      {
+        "type": "text",
+        "text": "D1: lần lượt giữ một nhóm NHANES; D2: đích là IFLS5",
+        "x": 40,
+        "y": 452,
+        "w": 880,
+        "h": 44,
+        "size": 21,
+        "color": "087D8B",
+        "bold": true
+      }
+    ],
+    "number": 5
+  },
+  {
+    "title": "Hai họ mô hình, nhiều cách huấn luyện và cập nhật",
+    "sub": "Hai họ: hồi quy logistic với spline (LR) và cây tăng cường (XGBoost)",
+    "source": "protocol.yaml; protocol_phase2.yaml; protocol_phase2_1.yaml",
+    "notes": [
+      "LR spline dùng đường cong bậc ba với bốn nút phân vị cho tuổi và BMI. XGBoost kết hợp các cây tăng cường. Hai họ dùng cùng tám đầu vào, nhưng cơ chế biểu diễn khác nhau.",
+      "Mỗi họ mô hình có một M0 học trên toàn nguồn. Source-dev là một fit riêng chỉ học trên 75% nguồn. Target-trained học từ đầu trên toàn train đích và là mốc đối chứng thực nghiệm, không phải M1. Với IFLS, số người học của ba cách lần lượt là 10.832, 8.124 và 4.678.",
+      "Các mức M1 đến M3 bắt đầu từ mô hình nguồn và dùng số nhãn địa phương được cấp. M1 chỉ dịch intercept, M2 học thêm slope của logit nguồn, M3 thêm các hướng hiệu chỉnh theo họ mô hình. M3 XGBoost chỉ thêm lớp hiệu chỉnh logistic, không học lại cây.",
+      "Có hai phép so sánh cần nhớ. Phép thứ nhất so hai mô hình khác nhau, M0 và Target-trained, trên cùng test đích. Phép thứ hai giữ nguyên một Source-dev và so kết quả trên test nguồn với test đích. Nhờ phân biệt này, người xem hiểu vì sao AUROC IFLS của M0 khác AUROC IFLS của Source-dev."
+    ],
+    "sources": [
+      "protocol.yaml; protocol_phase2.yaml; protocol_phase2_1.yaml",
+      "D:/nckh/diabetes-ml-fairness/diabetes-project/research_experiment_summary.md"
+    ],
+    "items": [
+      {
+        "type": "table",
+        "headers": [
+          "Tên",
+          "Học ở đâu / thay đổi gì"
+        ],
+        "rows": [
+          [
+            "M0",
+            "Toàn nguồn → test đích"
+          ],
+          [
+            "Source-dev",
+            "75% nguồn → test nguồn và test đích"
+          ],
+          [
+            "Target-trained",
+            "Toàn train đích → cùng test đích"
+          ],
+          [
+            "M1 / M2",
+            "Nhãn train đích: intercept / intercept + slope"
+          ],
+          [
+            "M3",
+            "Sửa thêm hệ số theo basis của từng họ"
+          ]
+        ],
+        "x": 40,
+        "y": 145,
+        "w": 880,
+        "h": 295,
+        "widths": [
+          220,
+          660
+        ]
+      },
+      {
+        "type": "text",
+        "text": "M0 vs Target-trained: 2 fit; nguồn vs đích: cùng 1 Source-dev",
+        "x": 40,
+        "y": 452,
+        "w": 880,
+        "h": 44,
+        "size": 21,
+        "color": "087D8B",
+        "bold": true
+      }
+    ],
+    "number": 6
+  },
+  {
+    "title": "RQ1  AUROC giảm khoảng 0,08 khi sang IFLS",
+    "sub": "Cùng Source-dev học từ 8.124 NHANES; hai tập test riêng",
+    "source": "rq1/internal_validation.csv, external_validation.csv, degradation.csv",
+    "notes": [
+      "Bảng này chỉ dùng Source-dev. Trong mỗi họ, mô hình học một lần từ 8.124 người NHANES rồi dự đoán 2.708 người test nguồn và 1.560 người IFLS-test. Không thay mô hình giữa hai cột.",
+      "AUROC giảm từ khoảng 0,79 xuống 0,71. Chênh lệch đích trừ nguồn là âm ở cả hai họ và khoảng tin cậy 95% đều nằm dưới 0. Đồng thời O/E đích thấp hơn 1, intercept âm và slope thấp hơn 1, cho thấy tổng dự đoán quá cao và logit quá phân tán.",
+      "Khoảng tin cậy dùng 1.000 lượt bootstrap, theo người tại nguồn và theo hộ tại IFLS, với hai luồng lấy mẫu độc lập. Chúng giữ nguyên mô hình đã fit. Trong bốn miền NHANES, các CI chênh lệch AUROC chứa 0, nhưng điều đó không chứng minh tương đương. Không so trực tiếp độ lớn AUROC và O/E để nói chỉ số nào hỏng nặng hơn vì khác thang đo."
+    ],
+    "sources": [
+      "rq1/internal_validation.csv, external_validation.csv, degradation.csv",
+      "D:/nckh/diabetes-ml-fairness/diabetes-project/research_experiment_summary.md"
+    ],
+    "items": [
+      {
+        "type": "table",
+        "headers": [
+          "Họ mô hình",
+          "Test nguồn",
+          "IFLS-test",
+          "Δ AUROC [CI 95%]"
+        ],
+        "rows": [
+          [
+            "LR spline",
+            "0,7914",
+            "0,7144",
+            "-0,0770\n[-0,1221; -0,0271]"
+          ],
+          [
+            "XGBoost",
+            "0,7910",
+            "0,7096",
+            "-0,0814\n[-0,1238; -0,0332]"
+          ]
+        ],
+        "x": 40,
+        "y": 150,
+        "w": 880,
+        "h": 160,
+        "widths": [
+          200,
+          180,
+          180,
+          320
+        ]
+      },
+      {
+        "type": "text",
+        "text": "O/E tại IFLS: LR 0,756; XGBoost 0,800\nSlope tại IFLS: LR 0,672; XGBoost 0,550",
+        "x": 45,
+        "y": 340,
+        "w": 870,
+        "h": 80,
+        "size": 23,
+        "color": "24384A",
+        "bold": false
+      },
+      {
+        "type": "text",
+        "text": "Δ = đích − nguồn; cả hai CI của Δ AUROC đều dưới 0",
+        "x": 40,
+        "y": 452,
+        "w": 880,
+        "h": 44,
+        "size": 21,
+        "color": "087D8B",
+        "bold": true
+      }
+    ],
+    "number": 7
+  },
+  {
+    "title": "RQ1  Học tại đích cải thiện calibration so với M0",
+    "sub": "M0 học toàn NHANES; Target-trained học toàn IFLS-train; cùng IFLS-test",
+    "source": "rq1/external_validation.csv, reference_gap.csv; CI đầy đủ ở phụ lục",
+    "notes": [
+      "Khác slide trước, M0 ở đây học toàn bộ 10.832 người NHANES. Đối chứng Target-trained học từ đầu trên 4.678 người IFLS-train. Cả hai dự đoán cùng 1.560 người IFLS-test, nên có thể dùng bootstrap hộ ghép cặp để đo chênh lệch.",
+      "M0 dự đoán tổng xác suất tương đương khoảng 210 hoặc 213 ca trong khi test có 152 ca. O/E vì vậy chỉ khoảng 0,72. Target-trained có O/E gần 1 hơn và slope gần 1 hơn. AUROC cũng cao hơn theo ước lượng điểm, với chênh lệch ghép cặp có CI nằm trên 0 ở cả hai họ.",
+      "Đây không phải bảng đã hiệu chỉnh M0. Các hệ số calibration trên test chỉ là phép đo chất lượng dự đoán. Target-trained là một mô hình khác được học từ đầu. Nó là đối chứng thực nghiệm, không phải giới hạn hiệu năng lý thuyết; hai tập huấn luyện còn khác cả kích thước và thành phần mẫu."
+    ],
+    "sources": [
+      "rq1/external_validation.csv, reference_gap.csv; CI đầy đủ ở phụ lục",
+      "D:/nckh/diabetes-ml-fairness/diabetes-project/research_experiment_summary.md"
+    ],
+    "items": [
+      {
+        "type": "table",
+        "headers": [
+          "Họ",
+          "Cách học",
+          "AUROC",
+          "O/E",
+          "Intercept",
+          "Slope"
+        ],
+        "rows": [
+          [
+            "LR spline",
+            "M0",
+            "0,717",
+            "0,725",
+            "-0,411",
+            "0,669"
+          ],
+          [
+            "LR spline",
+            "Target-trained",
+            "0,739",
+            "1,011",
+            "0,013",
+            "0,940"
+          ],
+          [
+            "XGBoost",
+            "M0",
+            "0,701",
+            "0,715",
+            "-0,448",
+            "0,531"
+          ],
+          [
+            "XGBoost",
+            "Target-trained",
+            "0,740",
+            "1,008",
+            "0,010",
+            "0,826"
+          ]
+        ],
+        "x": 40,
+        "y": 150,
+        "w": 880,
+        "h": 225,
+        "widths": [
+          150,
+          210,
+          130,
+          130,
+          130,
+          130
+        ]
+      },
+      {
+        "type": "text",
+        "text": "Mốc lý tưởng: O/E = 1, intercept = 0, slope = 1",
+        "x": 40,
+        "y": 402,
+        "w": 880,
+        "h": 40,
+        "size": 22,
+        "color": "24384A",
+        "bold": false
+      },
+      {
+        "type": "text",
+        "text": "Target-trained là đối chứng học từ đầu, không phải M1",
+        "x": 40,
+        "y": 452,
+        "w": 880,
+        "h": 44,
+        "size": 21,
+        "color": "087D8B",
+        "bold": true
+      }
+    ],
+    "number": 8
+  },
+  {
+    "title": "D1 chọn cấu hình, D2 áp dụng bản đã khóa",
+    "sub": "Closed testing chọn mức đơn giản đầu tiên chưa bị bác bỏ",
+    "source": "protocol_d1.yaml; pipeline_v1.json; Vergouwe và cs. (2017), doi:10.1002/sim.7179",
+    "notes": [
+      "D1 gồm bốn nhóm NHANES, hai họ mô hình, bảy mức nhãn và 100 lượt mỗi mức. Các mức là 0, 25, 50, 100, 200, 400 và 800. Mỗi lượt lấy tiền tố lồng nhau của một hoán vị train đích, không chọn mẫu dựa trên nhãn, và dùng chung mẫu cho các ứng viên.",
+      "D1 chọn alpha bằng 0,025 và mặc định không nhãn là M0, rồi khóa pipeline trước D2. Closed testing so M0, tiếp theo M1 và M2 với cùng mô hình đầy đủ đủ điều kiện. Dừng ở mức đầu tiên có p lớn hơn hoặc bằng alpha; nếu bác bỏ hết thì chọn mức đầy đủ.",
+      "Mô hình đầy đủ phụ thuộc số đơn vị độc lập và hạng thiết kế. Khi có hộ, lấy một người ngẫu nhiên mỗi hộ để kiểm định rồi dùng mọi nhãn được cấp để fit. Nếu mô hình đầy đủ, kiểm định hoặc fit được chọn thất bại, Adaptive về M0 và ghi lỗi. Alpha đã qua lựa chọn nên không được hiểu là bảo đảm sai số kiểm định đúng 2,5%."
+    ],
+    "sources": [
+      "protocol_d1.yaml; pipeline_v1.json; Vergouwe và cs. (2017), doi:10.1002/sim.7179",
+      "D:/nckh/diabetes-ml-fairness/diabetes-project/research_experiment_summary.md"
+    ],
+    "items": [
+      {
+        "type": "box",
+        "text": "D1 / 4 nhóm NHANES\n2 họ × 7 mức × 100 lượt",
+        "x": 40,
+        "y": 150,
+        "w": 360,
+        "h": 85,
+        "color": "EAF1F5"
+      },
+      {
+        "type": "box",
+        "text": "KHÓA PIPELINE-v1\nα = 0,025; n = 0 dùng M0",
+        "x": 445,
+        "y": 150,
+        "w": 475,
+        "h": 85,
+        "color": "EAF1F5"
+      },
+      {
+        "type": "text",
+        "text": "M0  →  M1  →  M2  →  Mức đầy đủ khả dụng",
+        "x": 40,
+        "y": 275,
+        "w": 880,
+        "h": 48,
+        "size": 27,
+        "color": "087D8B",
+        "bold": true
+      },
+      {
+        "type": "text",
+        "text": "Mỗi mức so với cùng mô hình đầy đủ\nDừng khi p ≥ α; lỗi kiểm định hoặc fit → M0",
+        "x": 40,
+        "y": 337,
+        "w": 880,
+        "h": 85,
+        "size": 23,
+        "color": "24384A",
+        "bold": false
+      },
+      {
+        "type": "text",
+        "text": "D2: 1.400 lượt IFLS, không tuning lại cấu hình",
+        "x": 40,
+        "y": 452,
+        "w": 880,
+        "h": 44,
+        "size": 21,
+        "color": "087D8B",
+        "bold": true
+      }
+    ],
+    "number": 9
+  },
+  {
+    "title": "RQ2  D1 chưa cho thấy Adaptive luôn tốt nhất",
+    "sub": "4.800 lượt có nhãn; trung bình cân bằng nhóm, họ và ngân sách",
+    "source": "rq2/d1/positive_budgets.csv, selection.csv; pipeline_v1.json",
+    "notes": [
+      "Log loss càng thấp càng tốt. Bảng tóm tắt 4.800 lượt có nhãn ở D1 cho thấy Adaptive tốt hơn M0 theo trung bình mô tả, nhưng M1 cố định và Pooled còn thấp hơn. Kết quả D1 dùng để phát triển nên có thể lạc quan do lựa chọn cấu hình.",
+      "Oracle nhìn lại loss thấp nhất trong các M0 đến M3 khả dụng ở cùng ngân sách. Regret bằng loss chiến lược trừ loss oracle. Ví dụ minh họa, nếu chiến lược có loss 0,30 và oracle 0,29 thì regret là 0,01. Đây là ví dụ về phép tính, không phải một dòng dữ liệu nghiên cứu.",
+      "Regret trung bình của Adaptive là 0,00613, nhưng chưa có ngưỡng đăng ký trước để gọi là nhỏ. Ở 25 nhãn, 770 trên 800 lượt giữ M0, trái với giả thuyết M1 sẽ chiếm đa số. Alpha 0,025 thắng ở ba trong bốn phép bỏ một nhóm; đây chỉ là kiểm tra độ ổn định, không phải đánh giá độc lập mới.",
+      "Có bốn mẫu chỉ một lớp khiến Adaptive fallback về M0 và Local-only không fit được. Các lượt này vẫn được ghi nhận, không bị loại để làm đẹp kết quả."
+    ],
+    "sources": [
+      "rq2/d1/positive_budgets.csv, selection.csv; pipeline_v1.json",
+      "D:/nckh/diabetes-ml-fairness/diabetes-project/research_experiment_summary.md"
+    ],
+    "items": [
+      {
+        "type": "table",
+        "headers": [
+          "Chiến lược",
+          "Log loss trung bình"
+        ],
+        "rows": [
+          [
+            "M0",
+            "0,42461"
+          ],
+          [
+            "M1",
+            "0,42052"
+          ],
+          [
+            "M2",
+            "0,42407"
+          ],
+          [
+            "M3",
+            "0,42577"
+          ],
+          [
+            "Adaptive",
+            "0,42184"
+          ],
+          [
+            "Pooled",
+            "0,41855"
+          ]
+        ],
+        "x": 40,
+        "y": 150,
+        "w": 430,
+        "h": 280,
+        "widths": [
+          240,
+          190
+        ]
+      },
+      {
+        "type": "text",
+        "text": "Oracle = tốt nhất khi nhìn lại\nRegret = loss − loss oracle",
+        "x": 510,
+        "y": 155,
+        "w": 400,
+        "h": 90,
+        "size": 23,
+        "color": "087D8B",
+        "bold": true
+      },
+      {
+        "type": "text",
+        "text": "Adaptive\nRegret trung bình 0,00613\nTrùng oracle 32,65% lượt\n\n25 nhãn: giữ M0 770/800 lượt",
+        "x": 510,
+        "y": 270,
+        "w": 400,
+        "h": 170,
+        "size": 22,
+        "color": "24384A",
+        "bold": false
+      },
+      {
+        "type": "text",
+        "text": "Chưa có ngưỡng định trước để kết luận “gần oracle”",
+        "x": 40,
+        "y": 452,
+        "w": 880,
+        "h": 44,
+        "size": 21,
+        "color": "087D8B",
+        "bold": true
+      }
+    ],
+    "number": 10
+  },
+  {
+    "title": "RQ2  Lợi ích cập nhật phụ thuộc họ mô hình",
+    "sub": "D2; 100 mẫu nhãn/mức từ IFLS-train; cùng IFLS-test",
+    "source": "rq2/d2/summary.csv; đường là trung bình lượt, không phải CI",
+    "notes": [
+      "Mỗi đường biểu diễn log loss trung bình trên 100 lượt lấy nhãn, tất cả đánh giá cùng tập IFLS-test. Trục ngang liệt kê các ngân sách theo lưới, không phải các khoảng số học bằng nhau. M0 là đường nền cố định vì không dùng nhãn địa phương.",
+      "Hai họ có diễn biến khác nhau. XGBoost giảm loss ở ngân sách lớn, còn LR gặp nhiều lỗi khi mô hình đầy đủ khó ước lượng. Ở 50 nhãn, trung bình Adaptive tăng loss ở cả hai họ. Vì thế không nên diễn giải cập nhật là luôn có lợi.",
+      "Các đường ở đây chỉ là trung bình mô tả. Dải P10 đến P90 ở phụ lục mô tả biến thiên do thay mẫu nhãn trên cùng test; nó không phải khoảng tin cậy bootstrap hộ. Slide tiếp theo sử dụng CI của hiệu log loss tại 800 nhãn để đánh giá mức độ chắc chắn của phép so sánh với M0."
+    ],
+    "sources": [
+      "rq2/d2/summary.csv; đường là trung bình lượt, không phải CI",
+      "D:/nckh/diabetes-ml-fairness/diabetes-project/research_experiment_summary.md"
+    ],
+    "items": [
+      {
+        "type": "chart",
+        "title": "LR spline",
+        "categories": [
+          "0",
+          "25",
+          "50",
+          "100",
+          "200",
+          "400",
+          "800"
+        ],
+        "series": [
+          {
+            "name": "M0",
+            "values": [
+              0.3051303135872578,
+              0.3051303135872578,
+              0.3051303135872578,
+              0.3051303135872578,
+              0.3051303135872578,
+              0.3051303135872578,
+              0.3051303135872578
+            ],
+            "color": "75899A"
+          },
+          {
+            "name": "Adaptive",
+            "values": [
+              0.3051303135872578,
+              0.3051303135872578,
+              0.313489077498205,
+              0.3060727828107847,
+              0.3044906924692529,
+              0.30065370380060824,
+              0.3037686448703155
+            ],
+            "color": "087D8B"
+          },
+          {
+            "name": "Pooled",
+            "values": [
+              0.3051303135872578,
+              0.3049722575961259,
+              0.3047122024718207,
+              0.3041448903186111,
+              0.3032338630206908,
+              0.3017444987059489,
+              0.29974779241766764
+            ],
+            "color": "C66B2B"
+          }
+        ],
+        "x": 40,
+        "y": 155,
+        "w": 430,
+        "h": 280,
+        "min": 0.28,
+        "max": 0.34,
+        "source": "rq2/d2/summary.csv; đường là trung bình lượt, không phải CI"
+      },
+      {
+        "type": "chart",
+        "title": "XGBoost",
+        "categories": [
+          "0",
+          "25",
+          "50",
+          "100",
+          "200",
+          "400",
+          "800"
+        ],
+        "series": [
+          {
+            "name": "M0",
+            "values": [
+              0.3179926807525077,
+              0.3179926807525077,
+              0.3179926807525077,
+              0.3179926807525077,
+              0.3179926807525077,
+              0.3179926807525077,
+              0.3179926807525077
+            ],
+            "color": "75899A"
+          },
+          {
+            "name": "Adaptive",
+            "values": [
+              0.3179926807525077,
+              0.3179926807525077,
+              0.3249779386584203,
+              0.3177652159881204,
+              0.3123625952243009,
+              0.30407227656227603,
+              0.2971312905311768
+            ],
+            "color": "087D8B"
+          },
+          {
+            "name": "Pooled",
+            "values": [
+              0.3179926807525077,
+              0.3171457448900107,
+              0.3164757987491856,
+              0.3146124612732422,
+              0.31152619808767595,
+              0.306887022246731,
+              0.3019847639659643
+            ],
+            "color": "C66B2B"
+          }
+        ],
+        "x": 490,
+        "y": 155,
+        "w": 430,
+        "h": 280,
+        "min": 0.28,
+        "max": 0.34,
+        "source": "rq2/d2/summary.csv; đường là trung bình lượt, không phải CI"
+      },
+      {
+        "type": "text",
+        "text": "Giảm log loss trung bình không bảo đảm calibration ổn định",
+        "x": 40,
+        "y": 452,
+        "w": 880,
+        "h": 44,
+        "size": 21,
+        "color": "087D8B",
+        "bold": true
+      }
+    ],
+    "number": 11
+  },
+  {
+    "title": "RQ2  Tại 800 nhãn, XGBoost cải thiện rõ hơn",
+    "sub": "Adaptive − M0; CI 95% từ 1.000 bootstrap hộ ghép cặp, giữ nguyên fit",
+    "source": "audit/ifls.csv; rq2/d2/paired_ci.csv, selection.csv, availability.csv",
+    "notes": [
+      "Bảng trình bày kết quả D2 tại 800 nhãn. Hiệu được tính bằng Adaptive trừ M0 nên âm là có lợi cho Adaptive. Với XGBoost, CI của hiệu loss hoàn toàn dưới 0. Với LR, CI còn chứa 0, nên chưa có bằng chứng rõ về cải thiện.",
+      "Sự khác biệt còn nằm ở khả năng ước lượng. LR có 74 lượt fallback: 67 do phân tách và 7 do ma trận thông tin kém điều kiện. Trong 82 lần chọn M0, chỉ 74 lần là quay về vì lỗi; không được đồng nhất mọi lựa chọn M0 với fallback. XGBoost không có fallback tại mức này.",
+      "XGBoost chọn M2 trong 65 lượt và M3 trong 25 lượt. Tuy tốt hơn M0, Adaptive vẫn kém M3 cố định về log loss trung bình 0,00568, với CI dương. Regret vẫn dương ở cả hai họ. Tất cả CI có điều kiện trên các mô hình đã fit và một tập test; chưa có điều chỉnh đa so sánh."
+    ],
+    "sources": [
+      "audit/ifls.csv; rq2/d2/paired_ci.csv, selection.csv, availability.csv",
+      "D:/nckh/diabetes-ml-fairness/diabetes-project/research_experiment_summary.md"
+    ],
+    "items": [
+      {
+        "type": "table",
+        "headers": [
+          "Chỉ số",
+          "LR spline",
+          "XGBoost"
+        ],
+        "rows": [
+          [
+            "Log loss M0",
+            "0,30513",
+            "0,31799"
+          ],
+          [
+            "Log loss Adaptive",
+            "0,30377",
+            "0,29713"
+          ],
+          [
+            "Δ [CI 95%]",
+            "-0,00136\n[-0,00262; 0,00002]",
+            "-0,02086\n[-0,02906; -0,01166]"
+          ],
+          [
+            "Regret trung bình",
+            "0,00913",
+            "0,00572"
+          ],
+          [
+            "Fallback / 100 lượt",
+            "74",
+            "0"
+          ]
+        ],
+        "x": 40,
+        "y": 150,
+        "w": 880,
+        "h": 280,
+        "widths": [
+          280,
+          300,
+          300
+        ]
+      },
+      {
+        "type": "text",
+        "text": "XGBoost vẫn kém M3 cố định: Δ loss = +0,00568",
+        "x": 40,
+        "y": 452,
+        "w": 880,
+        "h": 44,
+        "size": 21,
+        "color": "087D8B",
+        "bold": true
+      }
+    ],
+    "number": 12
+  },
+  {
+    "title": "RQ3  Chưa đạt n* trong phạm vi 800 nhãn",
+    "sub": "Thành công khi O/E ∈ [0,9; 1,1] và slope ∈ [0,8; 1,2]",
+    "source": "rq3/success.csv, budgets.csv; n* = mức đầu tiên đạt ≥80% lượt",
+    "notes": [
+      "Mỗi lượt chỉ thành công khi đồng thời đạt cả khoảng O/E và khoảng slope. Sau đó đếm tỷ lệ thành công ở mỗi mức nhãn. n sao là mức đầu tiên trong lưới mà ít nhất 80 trên 100 lượt cùng đạt. Fallback vì lỗi được tính trượt; lựa chọn hợp lệ giữ M0 vẫn được đánh giá bình thường.",
+      "XGBoost đạt 56% ở 800 nhãn, còn LR chỉ 2%. LR cao nhất 10% tại 400 nhãn, sau đó giảm cùng với tỷ lệ fallback tăng. Ta không thể kết luận thêm nhãn gây hại từ kết quả này vì thiết kế mô hình đầy đủ và khả năng fit cũng thay đổi theo ngân sách.",
+      "Khoảng Wilson cho XGBoost ở 800 là khoảng 46,2 đến 65,3%, vẫn dưới yêu cầu 80%. Nó chỉ mô tả biến thiên Monte Carlo có điều kiện trên test chung. Không đạt trong lưới không cho biết cần chính xác bao nhiêu nhãn ngoài 800. Phân tích cận bootstrap hộ ở phụ lục cũng chưa đạt, nhưng không phải bootstrap lại toàn quy trình."
+    ],
+    "sources": [
+      "rq3/success.csv, budgets.csv; n* = mức đầu tiên đạt ≥80% lượt",
+      "D:/nckh/diabetes-ml-fairness/diabetes-project/research_experiment_summary.md"
+    ],
+    "items": [
+      {
+        "type": "chart",
+        "title": "Tỷ lệ lượt đạt đồng thời (%)",
+        "categories": [
+          "0",
+          "25",
+          "50",
+          "100",
+          "200",
+          "400",
+          "800"
+        ],
+        "series": [
+          {
+            "name": "LR spline",
+            "values": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              10,
+              2
+            ],
+            "color": "087D8B"
+          },
+          {
+            "name": "XGBoost",
+            "values": [
+              0,
+              0,
+              0,
+              0,
+              7.000000000000001,
+              30,
+              56.00000000000001
+            ],
+            "color": "C66B2B"
+          },
+          {
+            "name": "Yêu cầu 80%",
+            "values": [
+              80,
+              80,
+              80,
+              80,
+              80,
+              80,
+              80
+            ],
+            "color": "75899A"
+          }
+        ],
+        "x": 40,
+        "y": 150,
+        "w": 620,
+        "h": 290,
+        "min": 0,
+        "max": 100,
+        "source": "rq3/success.csv, budgets.csv; n* = mức đầu tiên đạt ≥80% lượt"
+      },
+      {
+        "type": "text",
+        "text": "Tại n = 800\nLR: 2%\nXGBoost: 56%\n\nChưa đạt 80%",
+        "x": 700,
+        "y": 200,
+        "w": 220,
+        "h": 180,
+        "size": 24,
+        "color": "24384A",
+        "bold": true
+      },
+      {
+        "type": "text",
+        "text": "Chưa thể xác định ngân sách bảo đảm thành công",
+        "x": 40,
+        "y": 452,
+        "w": 880,
+        "h": 44,
+        "size": 21,
+        "color": "087D8B",
+        "bold": true
+      }
+    ],
+    "number": 13
+  },
+  {
+    "title": "RQ3  Riley N phục vụ kiểm định ngoài",
+    "sub": "n* đếm nhãn cập nhật; Riley N đếm người để ước lượng hiệu năng",
+    "source": "rq3/riley.csv; Riley và cs. (2021), doi:10.1002/sim.9025",
+    "notes": [
+      "Riley N và n sao trả lời hai câu hỏi khác nhau. n sao là lượng nhãn train để cập nhật đủ ổn định. Riley N là số người trong nghiên cứu kiểm định ngoài để ước lượng hiệu năng với độ rộng khoảng tin cậy đã chọn. Không dùng Riley N làm dự báo trực tiếp cho n sao.",
+      "Đối chiếu này dùng M0, tỷ lệ test 152 trên 1.560, phân phối logit thực nghiệm và calibration quan sát được. Độ rộng toàn phần CI 95% là 0,2 cho O/E, 0,2 cho slope và 0,1 cho AUROC. Tính từng cỡ mẫu, làm tròn lên và lấy lớn nhất.",
+      "Slope quyết định N ở cả hai họ: 4.024 cho LR và 2.718 cho XGBoost, tương ứng khoảng 392 và 265 ca. Đây là đối chiếu hậu nghiệm, công thức được kiểm chứng sau D2 và giả định quan sát độc lập. Chưa hiệu chỉnh phụ thuộc hộ, vì vậy không phải cỡ mẫu sẵn sàng áp dụng cho một khảo sát cụm mới."
+    ],
+    "sources": [
+      "rq3/riley.csv; Riley và cs. (2021), doi:10.1002/sim.9025",
+      "D:/nckh/diabetes-ml-fairness/diabetes-project/research_experiment_summary.md"
+    ],
+    "items": [
+      {
+        "type": "table",
+        "headers": [
+          "Chỉ số",
+          "Độ rộng CI 95%",
+          "LR spline",
+          "XGBoost"
+        ],
+        "rows": [
+          [
+            "O/E",
+            "0,2",
+            "1.884",
+            "1.832"
+          ],
+          [
+            "Slope",
+            "0,2",
+            "4.024",
+            "2.718"
+          ],
+          [
+            "AUROC",
+            "0,1",
+            "1.134",
+            "1.177"
+          ]
+        ],
+        "x": 40,
+        "y": 160,
+        "w": 880,
+        "h": 200,
+        "widths": [
+          220,
+          220,
+          220,
+          220
+        ]
+      },
+      {
+        "type": "text",
+        "text": "N lớn nhất: LR 4.024; XGBoost 2.718\nĐầu vào: M0, tỷ lệ mắc 9,74%, logit thực nghiệm",
+        "x": 40,
+        "y": 385,
+        "w": 880,
+        "h": 70,
+        "size": 23,
+        "color": "24384A",
+        "bold": false
+      },
+      {
+        "type": "text",
+        "text": "Đối chiếu hậu nghiệm; chưa hiệu chỉnh phụ thuộc hộ",
+        "x": 40,
+        "y": 452,
+        "w": 880,
+        "h": 44,
+        "size": 21,
+        "color": "087D8B",
+        "bold": true
+      }
+    ],
+    "number": 14
+  },
+  {
+    "title": "RQ4  Neo tỷ lệ sửa mức trung bình, không sửa slope",
+    "sub": "Không có nguồn prevalence độc lập; U0-π chỉ là mô phỏng",
+    "source": "rq4/metrics.csv, diagnostics.csv, sensitivity.csv; Saerens (2002); Sugiyama (2007)",
+    "notes": [
+      "Ba phương án không dùng nhãn cá nhân cần được phân biệt về thông tin. U0-pi nhận tỷ lệ mắc tổng hợp và dịch intercept để xác suất trung bình trên train đích khớp tỷ lệ đó. Nghiên cứu không có tỷ lệ ngoài độc lập, nên dùng 455 trên 4.678 từ nhãn IFLS-train để mô phỏng.",
+      "U0-EM ước lượng prior từ điểm dự đoán nhưng cần giả định label shift và xác suất nguồn tốt. Nó gặp nghiệm biên trên IFLS nên không khả dụng. U0-IW học trọng số nguồn để gần phân bố đầu vào đích, nhưng cần hỗ trợ chung và quan hệ outcome theo đầu vào ổn định. Trên IFLS, trọng số bị chặn nhiều và loss tăng ở cả hai họ.",
+      "Neo đúng tỷ lệ mô phỏng đưa O/E về gần 1, nhưng AUROC và slope giữ nguyên vì chỉ dịch intercept. Slope vẫn 0,669 và 0,531. Như vậy kết quả ủng hộ khả năng sửa mức trung bình trong tình huống có prior phù hợp, chưa chứng minh cập nhật hoàn toàn không cần thông tin nhãn.",
+      "ESS là cỡ mẫu hiệu dụng sau trọng số. AUC phân biệt nguồn và đích khoảng 0,953 mô tả khác biệt đầu vào, không chứng minh cơ chế covariate shift. D1 thiếu hỗ trợ sắc tộc nên IW đầy đủ không khả dụng; EM gặp nghiệm biên ở Other."
+    ],
+    "sources": [
+      "rq4/metrics.csv, diagnostics.csv, sensitivity.csv; Saerens (2002); Sugiyama (2007)",
+      "D:/nckh/diabetes-ml-fairness/diabetes-project/research_experiment_summary.md"
+    ],
+    "items": [
+      {
+        "type": "table",
+        "headers": [
+          "Phương pháp",
+          "Kết quả trên IFLS5"
+        ],
+        "rows": [
+          [
+            "U0-π / neo tỷ lệ",
+            "O/E: LR 0,725 → 1,001; XGB 0,715 → 0,997"
+          ],
+          [
+            "U0-EM / ước lượng prior",
+            "Không khả dụng: nghiệm biên"
+          ],
+          [
+            "U0-IW / trọng số nguồn",
+            "Log loss tăng: LR +0,01607; XGB +0,01026"
+          ]
+        ],
+        "x": 40,
+        "y": 155,
+        "w": 880,
+        "h": 200,
+        "widths": [
+          300,
+          580
+        ]
+      },
+      {
+        "type": "text",
+        "text": "IW: ESS ≈ 1.194/10.832; 83,1% trọng số bị chặn\nSau neo π: slope vẫn 0,669 (LR) và 0,531 (XGBoost)",
+        "x": 40,
+        "y": 380,
+        "w": 880,
+        "h": 70,
+        "size": 21,
+        "color": "24384A",
+        "bold": false
+      },
+      {
+        "type": "text",
+        "text": "Mặc định khi n = 0 vẫn là M0 theo bản khóa",
+        "x": 40,
+        "y": 452,
+        "w": 880,
+        "h": 44,
+        "size": 21,
+        "color": "087D8B",
+        "bold": true
+      }
+    ],
+    "number": 15
+  },
+  {
+    "title": "RQ4  Hiệu quả phụ thuộc độ chính xác của tỷ lệ mắc",
+    "sub": "π đầu vào = hệ số × 9,73%; ±20% là sai lệch tương đối",
+    "source": "rq4/sensitivity.csv; oracle_train, đánh giá trên IFLS-test",
+    "notes": [
+      "Trục ngang là hệ số nhân tỷ lệ mắc lấy từ train, gồm 0,8 đến 1,2. Hệ số 0,8 nghĩa là thấp hơn 20% tương đối, không phải trừ 20 điểm phần trăm. Với mức nền khoảng 9,73%, hai đầu vào biên xấp xỉ 7,78% và 11,67%.",
+      "Khi đầu vào đúng tỷ lệ train, O/E trên test gần 1 ở cả hai họ. Nếu đưa tỷ lệ quá thấp, mô hình dự đoán thiếu ca và O/E tăng lên khoảng 1,25. Nếu đưa tỷ lệ quá cao, O/E giảm còn khoảng 0,83 vì dự đoán thừa ca. Hai đường rất gần nhau nên dùng cả màu và ký hiệu để phân biệt.",
+      "Phân tích này cố định năm hệ số, không chọn hệ số tốt nhất từ test. Khoảng tin cậy của các phép so sánh zero-label giữ cố định prior, không bao gồm sai số của một nguồn tỷ lệ bên ngoài. Cần nguồn prevalence độc lập, cùng định nghĩa bệnh và phù hợp quần thể trước khi suy luận khả năng ứng dụng."
+    ],
+    "sources": [
+      "rq4/sensitivity.csv; oracle_train, đánh giá trên IFLS-test",
+      "D:/nckh/diabetes-ml-fairness/diabetes-project/research_experiment_summary.md"
+    ],
+    "items": [
+      {
+        "type": "chart",
+        "title": "O/E trên IFLS-test",
+        "categories": [
+          "0,8",
+          "0,9",
+          "1,0",
+          "1,1",
+          "1,2"
+        ],
+        "series": [
+          {
+            "name": "LR spline",
+            "values": [
+              1.253666348669594,
+              1.1131367542091941,
+              1.0008024571551855,
+              0.9089656254089369,
+              0.8324954392093562
+            ],
+            "color": "087D8B"
+          },
+          {
+            "name": "XGBoost",
+            "values": [
+              1.2483656647828711,
+              1.108779333842102,
+              0.9971435991842945,
+              0.9058367552247363,
+              0.8297768927487087
+            ],
+            "color": "C66B2B"
+          },
+          {
+            "name": "Lý tưởng",
+            "values": [
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "color": "75899A"
+          }
+        ],
+        "x": 40,
+        "y": 150,
+        "w": 620,
+        "h": 290,
+        "min": 0.7,
+        "max": 1.4,
+        "source": "rq4/sensitivity.csv; oracle_train, đánh giá trên IFLS-test"
+      },
+      {
+        "type": "text",
+        "text": "π quá thấp\n→ dự đoán thiếu\n\nπ quá cao\n→ dự đoán thừa",
+        "x": 700,
+        "y": 180,
+        "w": 220,
+        "h": 210,
+        "size": 22,
+        "color": "24384A",
+        "bold": false
+      },
+      {
+        "type": "text",
+        "text": "O/E gần 1 vẫn không bảo đảm slope gần 1",
+        "x": 40,
+        "y": 452,
+        "w": 880,
+        "h": 44,
+        "size": 21,
+        "color": "087D8B",
+        "bold": true
+      }
+    ],
+    "number": 16
+  },
+  {
+    "title": "Giới hạn xác nhận và phạm vi suy luận",
+    "sub": "Kiểm tra kỹ thuật không thay thế một đoàn hệ xác nhận mới",
+    "source": "AUDIT.md; DECISIONS.md; báo cáo khoa học, Giới hạn phương pháp",
+    "notes": [
+      "Kiểm toán đã đối chiếu split, mẫu nhãn, bản khóa và bằng chứng thí nghiệm; báo cáo có 57 kiểm thử đạt và không phát hiện rò rỉ nhãn trực tiếp trong luồng được kiểm tra. IFLS-train và test không trùng hộ. Tuy nhiên điều này khác với việc có một đoàn hệ hoàn toàn chưa từng xem.",
+      "IFLS-test đã xuất hiện trong notebook 14. D2 không tuning lại trên IFLS nhưng kết quả vẫn không phải xác nhận độc lập lần đầu. Một trăm lượt dùng chung test và các ngân sách dùng mẫu lồng nhau, không phải một trăm nghiên cứu độc lập. CI test giữ nguyên mô hình fit, không gồm bất định huấn luyện lại.",
+      "Ngoài ra, định nghĩa nhãn, cách đo biến và lựa chọn người có xét nghiệm khác nhau giữa khảo sát. Không áp dụng trọng số dân số hay toàn bộ cấu trúc khảo sát. Separation, fallback và xấp xỉ kiểm định giới hạn diễn giải. Kết luận phù hợp cho mẫu nghiên cứu và cấu hình đã thử, không phải khuyến cáo lâm sàng hay ước lượng toàn quốc."
+    ],
+    "sources": [
+      "AUDIT.md; DECISIONS.md; báo cáo khoa học, Giới hạn phương pháp",
+      "D:/nckh/diabetes-ml-fairness/diabetes-project/research_experiment_summary.md"
+    ],
+    "items": [
+      {
+        "type": "text",
+        "text": "Đã đối chiếu split, hash và kiểm thử; IFLS không trùng hộ",
+        "x": 45,
+        "y": 145,
+        "w": 870,
+        "h": 50,
+        "size": 22,
+        "color": "24384A",
+        "bold": false
+      },
+      {
+        "type": "text",
+        "text": "IFLS-test đã được xem trong notebook 14",
+        "x": 45,
+        "y": 203,
+        "w": 870,
+        "h": 50,
+        "size": 22,
+        "color": "24384A",
+        "bold": false
+      },
+      {
+        "type": "text",
+        "text": "Các lượt dùng chung test; CI có điều kiện trên fit",
+        "x": 45,
+        "y": 261,
+        "w": 870,
+        "h": 50,
+        "size": 22,
+        "color": "24384A",
+        "bold": false
+      },
+      {
+        "type": "text",
+        "text": "Khác nhãn, phép đo và chọn mẫu; không trọng số dân số",
+        "x": 45,
+        "y": 319,
+        "w": 870,
+        "h": 50,
+        "size": 22,
+        "color": "24384A",
+        "bold": false
+      },
+      {
+        "type": "text",
+        "text": "Separation và fallback; không bảo đảm sai số kiểm định",
+        "x": 45,
+        "y": 377,
+        "w": 870,
+        "h": 50,
+        "size": 22,
+        "color": "24384A",
+        "bold": false
+      }
+    ],
+    "number": 17
+  },
+  {
+    "title": "Cải thiện trung bình chưa đủ để triển khai",
+    "sub": "Bốn câu trả lời và bước xác nhận tiếp theo",
+    "source": "Báo cáo khoa học, Answer to RQ1–RQ4; giữ nguyên pipeline-v1",
+    "notes": [
+      "RQ1 cho thấy AUROC và calibration đều suy giảm khi chuyển từ NHANES sang IFLS. RQ2 cho thấy cập nhật có lợi tùy họ mô hình: XGBoost cải thiện loss rõ hơn ở 800 nhãn, trong khi LR gặp nhiều fallback và chưa có bằng chứng cải thiện rõ theo CI.",
+      "RQ3 chưa tìm được n sao trong phạm vi 800 nhãn. Đây là giới hạn của lưới nghiên cứu, không phải bằng chứng rằng không thể đạt ở ngân sách lớn hơn. RQ4 cho thấy prior mô phỏng phù hợp sửa tốt mức dự đoán chung nhưng không sửa slope; EM và IW không cung cấp cơ sở thay thế mặc định M0.",
+      "Bước tiếp theo là đánh giá trên một đoàn hệ chưa từng xem, có nguồn tỷ lệ mắc độc lập và cùng định nghĩa outcome. Cần xác định trước regret chấp nhận được và thẩm định cách xử lý separation trên dữ liệu phát triển mới. Không sửa pipeline-v1 dựa trên các kết quả IFLS hiện tại. Mục tiêu là kiểm chứng calibration ổn định, thay vì chỉ theo đuổi một trung bình tốt hơn."
+    ],
+    "sources": [
+      "Báo cáo khoa học, Answer to RQ1–RQ4; giữ nguyên pipeline-v1",
+      "D:/nckh/diabetes-ml-fairness/diabetes-project/research_experiment_summary.md"
+    ],
+    "items": [
+      {
+        "type": "table",
+        "headers": [
+          "RQ",
+          "Kết luận"
+        ],
+        "rows": [
+          [
+            "1",
+            "Cả khả năng phân biệt và calibration giảm tại IFLS"
+          ],
+          [
+            "2",
+            "Lợi ích tùy họ mô hình; chưa kết luận gần oracle"
+          ],
+          [
+            "3",
+            "Chưa đạt n* ≤ 800 ở cả hai họ"
+          ],
+          [
+            "4",
+            "Neo π sửa O/E, nhưng slope vẫn lệch"
+          ]
+        ],
+        "x": 40,
+        "y": 145,
+        "w": 880,
+        "h": 240,
+        "widths": [
+          90,
+          790
+        ]
+      },
+      {
+        "type": "text",
+        "text": "Tiếp theo: đoàn hệ mới, prevalence độc lập, tiêu chí đăng ký trước",
+        "x": 40,
+        "y": 452,
+        "w": 880,
+        "h": 44,
+        "size": 21,
+        "color": "087D8B",
+        "bold": true
+      }
+    ],
+    "number": 18
+  },
+  {
+    "title": "Phụ lục A  Số lượng từng tập",
+    "sub": "Development và source_test là hai phần của source",
+    "source": "manifests/splits.csv",
+    "notes": [
+      "Mỗi dòng là một thí nghiệm chọn quần thể đích, không phải số người thuộc sắc tộc ở cột source. Ví dụ Black NH có source 8.473 là người của ba nhóm khác; Black NH đích gồm 1.769 train và 590 test.",
+      "Với IFLS, toàn 10.832 người NHANES là source, còn IFLS không nằm trong nguồn. M0 dùng toàn source; Source-dev chỉ dùng development. Target-trained dùng toàn target_train. Kiểm tra phép cộng development với source_test bằng source ở mọi dòng để tránh đếm đôi."
+    ],
+    "sources": [
+      "manifests/splits.csv",
+      "D:/nckh/diabetes-ml-fairness/diabetes-project/research_experiment_summary.md"
+    ],
+    "items": [
+      {
+        "type": "table",
+        "headers": [
+          "Đích",
+          "Source",
+          "Develop-\nment",
+          "Source\ntest",
+          "Target\ntrain",
+          "Target\ntest"
+        ],
+        "rows": [
+          [
+            "White NH",
+            "7.199",
+            "5.399",
+            "1.800",
+            "2.724",
+            "909"
+          ],
+          [
+            "Black NH",
+            "8.473",
+            "6.354",
+            "2.119",
+            "1.769",
+            "590"
+          ],
+          [
+            "Hispanic",
+            "7.871",
+            "5.903",
+            "1.968",
+            "2.220",
+            "741"
+          ],
+          [
+            "Other",
+            "8.953",
+            "6.714",
+            "2.239",
+            "1.409",
+            "470"
+          ],
+          [
+            "IFLS5",
+            "10.832",
+            "8.124",
+            "2.708",
+            "4.678",
+            "1.560"
+          ]
+        ],
+        "x": 40,
+        "y": 150,
+        "w": 880,
+        "h": 280,
+        "widths": [
+          160,
+          144,
+          144,
+          144,
+          144,
+          144
+        ]
+      },
+      {
+        "type": "text",
+        "text": "IFLS-test: 1.560 người, 152 ca dương, 942 hộ",
+        "x": 40,
+        "y": 452,
+        "w": 880,
+        "h": 44,
+        "size": 21,
+        "color": "087D8B",
+        "bold": true
+      }
+    ],
+    "number": 19
+  },
+  {
+    "title": "Phụ lục B  Ánh xạ biến cần được diễn giải thận trọng",
+    "sub": "Tám đầu vào được hài hòa nhưng không hoàn toàn tương đương",
+    "source": "protocol.yaml; RAND IFLS5 (2016); CDC/NCHS, bảng hỏi NHANES",
+    "notes": [
+      "Tuổi được giới hạn từ 18 trở lên và chặn trên ở 80. BMI dùng cân nặng chia bình phương chiều cao, chỉ giữ phép đo có cờ hợp lệ. IFLS ghép bằng hhid14 và pid14, đồng thời kiểm tra pidlink trên các dòng khớp.",
+      "Sắc tộc hợp lệ của IFLS được ánh xạ Other để dùng không gian đầu vào Mỹ, còn mã thiếu giữ NA. Không diễn giải đây là tương đương về dân tộc. Hút thuốc ở IFLS dựa vào lịch sử sử dụng sản phẩm và tình trạng hiện tại, khác mốc 100 điếu của NHANES.",
+      "Vận động dùng thời lượng mạnh nhân hai cộng vừa, nhưng khoảng thời lượng cắt ngưỡng 150 phút giữ thiếu. IFLS hỏi nhiều môi trường, NHANES tập trung giải trí. Biến bệnh tim IFLS rộng hơn nhồi máu. Các khác biệt có thể tạo sai lệch đo lường, không thể xác định tác động nhân quả bằng phép bỏ biến."
+    ],
+    "sources": [
+      "protocol.yaml; RAND IFLS5 (2016); CDC/NCHS, bảng hỏi NHANES",
+      "D:/nckh/diabetes-ml-fairness/diabetes-project/research_experiment_summary.md"
+    ],
+    "items": [
+      {
+        "type": "table",
+        "headers": [
+          "Biến",
+          "Quy tắc / khác biệt"
+        ],
+        "rows": [
+          [
+            "Tuổi, giới, BMI",
+            "18+; chặn tuổi 80; giới 1/3 → 1/2; đo hợp lệ"
+          ],
+          [
+            "Sắc tộc",
+            "Mã IFLS hợp lệ → Other; thiếu/không biết → NA"
+          ],
+          [
+            "Hút thuốc",
+            "IFLS tiền sử sản phẩm; NHANES có mốc 100 điếu"
+          ],
+          [
+            "Vận động",
+            "Mạnh ×2 + vừa; khoảng qua 150 phút → NA"
+          ],
+          [
+            "Tim, đột quỵ",
+            "CD05 F/H; F bao gồm nhiều bệnh tim"
+          ]
+        ],
+        "x": 40,
+        "y": 150,
+        "w": 880,
+        "h": 280,
+        "widths": [
+          220,
+          660
+        ]
+      }
+    ],
+    "number": 20
+  },
+  {
+    "title": "Phụ lục C  Calibration của LR spline",
+    "sub": "M0 và Target-trained; cùng IFLS-test; 1.000 bootstrap hộ",
+    "source": "rq1/external_validation.csv, RQ1-E01; REFERENCES.md",
+    "notes": [
+      "Mỗi ô trình bày ước lượng điểm và khoảng tin cậy 95%. Đây là đánh giá xác suất đã dự đoán, không phải dùng test để học một phép hiệu chỉnh. M0 học toàn NHANES, Target-trained học toàn IFLS-train.",
+      "O/E dưới 1 là tổng dự đoán cao hơn số ca quan sát. Intercept ở đây là calibration-in-the-large, ước lượng với hệ số logit cố định bằng 1. Slope được ước lượng cùng một intercept tự do khác. Do đó không lấy intercept trong bảng này ghép với slope thành một phương trình hiệu chỉnh mới.",
+      "Khi so hai mô hình, cần CI của hiệu ghép cặp trong reference_gap.csv; việc hai CI riêng chồng nhau không phải phép kiểm định chênh lệch. CI giữ nguyên mô hình, chỉ lấy lại hộ test."
+    ],
+    "sources": [
+      "rq1/external_validation.csv, RQ1-E01; REFERENCES.md",
+      "D:/nckh/diabetes-ml-fairness/diabetes-project/research_experiment_summary.md"
+    ],
+    "items": [
+      {
+        "type": "table",
+        "headers": [
+          "Chỉ số",
+          "M0 [CI 95%]",
+          "Target-trained [CI 95%]"
+        ],
+        "rows": [
+          [
+            "AUROC",
+            "0,7167\n[0,6756; 0,7597]",
+            "0,7392\n[0,6994; 0,7832]"
+          ],
+          [
+            "O/E",
+            "0,7251\n[0,6148; 0,8405]",
+            "1,0107\n[0,8608; 1,1706]"
+          ],
+          [
+            "Intercept",
+            "-0,4112\n[-0,6114; -0,2260]",
+            "0,0128\n[-0,1773; 0,1912]"
+          ],
+          [
+            "Slope",
+            "0,6691\n[0,5184; 0,8608]",
+            "0,9403\n[0,7348; 1,2097]"
+          ]
+        ],
+        "x": 40,
+        "y": 150,
+        "w": 880,
+        "h": 285,
+        "widths": [
+          200,
+          340,
+          340
+        ]
+      }
+    ],
+    "number": 21
+  },
+  {
+    "title": "Phụ lục C  Calibration của XGBoost",
+    "sub": "M0 và Target-trained; cùng IFLS-test; 1.000 bootstrap hộ",
+    "source": "rq1/external_validation.csv, RQ1-E01; REFERENCES.md",
+    "notes": [
+      "Mỗi ô trình bày ước lượng điểm và khoảng tin cậy 95%. Đây là đánh giá xác suất đã dự đoán, không phải dùng test để học một phép hiệu chỉnh. M0 học toàn NHANES, Target-trained học toàn IFLS-train.",
+      "O/E dưới 1 là tổng dự đoán cao hơn số ca quan sát. Intercept ở đây là calibration-in-the-large, ước lượng với hệ số logit cố định bằng 1. Slope được ước lượng cùng một intercept tự do khác. Do đó không lấy intercept trong bảng này ghép với slope thành một phương trình hiệu chỉnh mới.",
+      "Khi so hai mô hình, cần CI của hiệu ghép cặp trong reference_gap.csv; việc hai CI riêng chồng nhau không phải phép kiểm định chênh lệch. CI giữ nguyên mô hình, chỉ lấy lại hộ test."
+    ],
+    "sources": [
+      "rq1/external_validation.csv, RQ1-E01; REFERENCES.md",
+      "D:/nckh/diabetes-ml-fairness/diabetes-project/research_experiment_summary.md"
+    ],
+    "items": [
+      {
+        "type": "table",
+        "headers": [
+          "Chỉ số",
+          "M0 [CI 95%]",
+          "Target-trained [CI 95%]"
+        ],
+        "rows": [
+          [
+            "AUROC",
+            "0,7014\n[0,6615; 0,7427]",
+            "0,7400\n[0,6993; 0,7823]"
+          ],
+          [
+            "O/E",
+            "0,7151\n[0,6075; 0,8332]",
+            "1,0081\n[0,8585; 1,1753]"
+          ],
+          [
+            "Intercept",
+            "-0,4483\n[-0,6569; -0,2485]",
+            "0,0100\n[-0,1836; 0,2003]"
+          ],
+          [
+            "Slope",
+            "0,5313\n[0,4119; 0,6685]",
+            "0,8255\n[0,6551; 1,0253]"
+          ]
+        ],
+        "x": 40,
+        "y": 150,
+        "w": 880,
+        "h": 285,
+        "widths": [
+          200,
+          340,
+          340
+        ]
+      }
+    ],
+    "number": 22
+  },
+  {
+    "title": "Phụ lục D  Closed testing và xử lý thất bại",
+    "sub": "Một mô hình đầy đủ chung, được chọn từ thiết kế trước kiểm định",
+    "source": "protocol_phase2.yaml; protocol_phase2_1.yaml; Vergouwe và cs. (2017)",
+    "notes": [
+      "Ký hiệu z là logit của M0. M1 có một intercept tự do cộng offset z. M2 ước lượng intercept và hệ số z. M3 LR dùng các hướng basis nguồn nhận dạng được, giữ hằng số và z; M3 XGBoost thêm tuổi, BMI và giới lên z cố định.",
+      "M2 cần ít nhất 50 đơn vị độc lập. M3 cần ít nhất 200 và 25 đơn vị trên tham số, đồng thời kiểm tra hạng và điều kiện ma trận. Khi mô hình đầy đủ chỉ là M1, dùng kiểm định số ca Poisson-binomial; các mức còn lại dùng tỷ số hợp lý theo giả định của quy trình.",
+      "Nếu fit đầy đủ, kiểm định hay refit được chọn lỗi, Adaptive trả M0 và ghi lý do. Chiến lược cố định lùi dần mức khả dụng. Với hộ, kiểm định trên một đại diện ngẫu nhiên mỗi hộ và fit trên mọi nhãn cấp. Mô phỏng cho thấy sai số có thể vượt danh nghĩa; không tuyên bố kiểm soát alpha sau tuning."
+    ],
+    "sources": [
+      "protocol_phase2.yaml; protocol_phase2_1.yaml; Vergouwe và cs. (2017)",
+      "D:/nckh/diabetes-ml-fairness/diabetes-project/research_experiment_summary.md"
+    ],
+    "items": [
+      {
+        "type": "text",
+        "text": "M1: logit(p mới) = a + z",
+        "x": 45,
+        "y": 150,
+        "w": 870,
+        "h": 49,
+        "size": 22,
+        "color": "24384A",
+        "bold": false
+      },
+      {
+        "type": "text",
+        "text": "M2: logit(p mới) = a + b × z",
+        "x": 45,
+        "y": 207,
+        "w": 870,
+        "h": 49,
+        "size": 22,
+        "color": "24384A",
+        "bold": false
+      },
+      {
+        "type": "text",
+        "text": "M3: thêm hướng basis LR / tuổi, BMI, giới cho XGBoost",
+        "x": 45,
+        "y": 264,
+        "w": 870,
+        "h": 49,
+        "size": 22,
+        "color": "24384A",
+        "bold": false
+      },
+      {
+        "type": "text",
+        "text": "M2 ≥ 50 đơn vị; M3 ≥ max(200, 25 × số tham số)",
+        "x": 45,
+        "y": 321,
+        "w": 870,
+        "h": 49,
+        "size": 22,
+        "color": "24384A",
+        "bold": false
+      },
+      {
+        "type": "text",
+        "text": "Adaptive lỗi → M0; mức cố định lỗi → lùi mức khả dụng",
+        "x": 45,
+        "y": 378,
+        "w": 870,
+        "h": 49,
+        "size": 22,
+        "color": "24384A",
+        "bold": false
+      }
+    ],
+    "number": 23
+  },
+  {
+    "title": "Phụ lục E  Lựa chọn mức cập nhật tại IFLS",
+    "sub": "Số lượt / 100; lựa chọn M0 bao gồm cả fallback khi có lỗi",
+    "source": "rq2/d2/selection.csv, availability.csv",
+    "notes": [
+      "Bảng giữ nguyên mọi lượt, kể cả thất bại. Tại 25 nhãn cả hai họ đều trả M0. Với LR, tỷ lệ M0 không giảm đều khi tăng số nhãn vì mức mô hình đầy đủ và khả năng ước lượng thay đổi.",
+      "Tại 800 nhãn, LR có 82 lượt M0, 13 M1, 3 M2 và 2 M3. Trong 82 lượt M0 có 74 fallback, gồm 67 separation và 7 điều kiện ma trận. XGBoost có 1 M0, 9 M1, 65 M2 và 25 M3, không fallback. Không được loại các lượt lỗi khỏi tỷ lệ thành công của RQ3."
+    ],
+    "sources": [
+      "rq2/d2/selection.csv, availability.csv",
+      "D:/nckh/diabetes-ml-fairness/diabetes-project/research_experiment_summary.md"
+    ],
+    "items": [
+      {
+        "type": "table",
+        "headers": [
+          "n",
+          "LR M0/M1/M2/M3",
+          "XGB M0/M1/M2/M3"
+        ],
+        "rows": [
+          [
+            "0",
+            "100 / 0 / 0 / 0",
+            "100 / 0 / 0 / 0"
+          ],
+          [
+            "25",
+            "100 / 0 / 0 / 0",
+            "100 / 0 / 0 / 0"
+          ],
+          [
+            "50",
+            "93 / 3 / 4 / 0",
+            "86 / 6 / 8 / 0"
+          ],
+          [
+            "100",
+            "92 / 7 / 1 / 0",
+            "78 / 13 / 9 / 0"
+          ],
+          [
+            "200",
+            "73 / 21 / 6 / 0",
+            "49 / 26 / 25 / 0"
+          ],
+          [
+            "400",
+            "38 / 43 / 19 / 0",
+            "14 / 25 / 49 / 12"
+          ],
+          [
+            "800",
+            "82 / 13 / 3 / 2",
+            "1 / 9 / 65 / 25"
+          ]
+        ],
+        "x": 40,
+        "y": 145,
+        "w": 880,
+        "h": 295,
+        "widths": [
+          100,
+          390,
+          390
+        ]
+      }
+    ],
+    "number": 24
+  },
+  {
+    "title": "Phụ lục F  Các đối chứng tại 800 nhãn",
+    "sub": "Log loss trung bình trên cùng IFLS-test; thấp hơn tốt hơn",
+    "source": "rq2/d2/summary.csv; M1–M3 cố định có thể lùi mức khả dụng",
+    "notes": [
+      "Bảng bổ sung các đối chứng ngoài M0 và Adaptive. Local-only học từ đầu bằng đúng 800 nhãn địa phương. Pooled học lại trên nguồn cộng 800 nhãn, mỗi người có cùng trọng số. Target-trained dùng toàn bộ 4.678 nhãn train nên có ngân sách khác.",
+      "Các hàng M1 đến M3 là chiến lược yêu cầu mức cố định, nhưng thực tế có thể lùi xuống mức khả dụng theo quy tắc đã khóa. Oracle chỉ chọn giữa các ứng viên đồng thông tin, không tự động gồm Target-trained. Bảng trung bình là mô tả; so sánh thống kê phải dùng CI ghép cặp tương ứng và chú ý nhiều phép so sánh."
+    ],
+    "sources": [
+      "rq2/d2/summary.csv; M1–M3 cố định có thể lùi mức khả dụng",
+      "D:/nckh/diabetes-ml-fairness/diabetes-project/research_experiment_summary.md"
+    ],
+    "items": [
+      {
+        "type": "table",
+        "headers": [
+          "Chiến lược",
+          "LR spline",
+          "XGBoost"
+        ],
+        "rows": [
+          [
+            "M0",
+            "0,30513",
+            "0,31799"
+          ],
+          [
+            "M1",
+            "0,29836",
+            "0,31019"
+          ],
+          [
+            "M2",
+            "0,29471",
+            "0,29793"
+          ],
+          [
+            "M3",
+            "0,29806",
+            "0,29145"
+          ],
+          [
+            "Adaptive",
+            "0,30377",
+            "0,29713"
+          ],
+          [
+            "Local-only",
+            "0,29187",
+            "0,31134"
+          ],
+          [
+            "Pooled",
+            "0,29975",
+            "0,30198"
+          ],
+          [
+            "Target-trained",
+            "0,28738",
+            "0,28783"
+          ]
+        ],
+        "x": 40,
+        "y": 140,
+        "w": 880,
+        "h": 310,
+        "widths": [
+          300,
+          290,
+          290
+        ]
+      }
+    ],
+    "number": 25
+  },
+  {
+    "title": "Phụ lục G  Hai nguồn bất định khác nhau",
+    "sub": "Ví dụ XGBoost Adaptive; 100 lượt trên cùng IFLS-test",
+    "source": "rq2/d2/summary.csv, paired_ci.csv; Rutter (2000)",
+    "notes": [
+      "P10 và P90 là phân vị qua các mẫu nhãn đã lấy trong train. Nó cho biết người nghiên cứu có thể thấy kết quả khác đến đâu khi đổi nhóm người được cấp nhãn, trong khi test vẫn giữ nguyên. Vì vậy không gọi dải này là CI 95%.",
+      "Bootstrap hộ lấy lại các hộ trong IFLS-test, giữ nguyên dự đoán và tính lại chỉ số hay hiệu ghép cặp. Trong D2, CI của loss trung bình và regret được tổng hợp qua các lượt fit; oracle được tính lại trong từng mẫu bootstrap. Điều này phản ánh biến thiên test có điều kiện trên các fit, không bao gồm học lại mô hình.",
+      "Đối với n sao, còn có bootstrap theo lượt lặp giữ chung chỉ số qua các ngân sách. Phân tích hộ của n sao chỉ là cận vì thiếu một số xác suất cá nhân M3: phần chưa biết được cho trượt hết hoặc đạt hết. Không trình bày cận này như bootstrap đầy đủ toàn bộ quy trình."
+    ],
+    "sources": [
+      "rq2/d2/summary.csv, paired_ci.csv; Rutter (2000)",
+      "D:/nckh/diabetes-ml-fairness/diabetes-project/research_experiment_summary.md"
+    ],
+    "items": [
+      {
+        "type": "chart",
+        "title": "Log loss qua các lượt lấy nhãn",
+        "categories": [
+          "0",
+          "25",
+          "50",
+          "100",
+          "200",
+          "400",
+          "800"
+        ],
+        "series": [
+          {
+            "name": "P10",
+            "values": [
+              0.3179926807525077,
+              0.3179926807525077,
+              0.3179926807525077,
+              0.313600627066113,
+              0.29815715485738625,
+              0.2965607188934041,
+              0.289133360052316
+            ],
+            "color": "75899A"
+          },
+          {
+            "name": "Trung bình",
+            "values": [
+              0.3179926807525077,
+              0.3179926807525077,
+              0.3249779386584203,
+              0.3177652159881204,
+              0.3123625952243009,
+              0.30407227656227603,
+              0.2971312905311768
+            ],
+            "color": "087D8B"
+          },
+          {
+            "name": "P90",
+            "values": [
+              0.3179926807525077,
+              0.3179926807525077,
+              0.32906631697486205,
+              0.3179926807525077,
+              0.3179926807525077,
+              0.3179926807525077,
+              0.3018035572745786
+            ],
+            "color": "C66B2B"
+          }
+        ],
+        "x": 40,
+        "y": 150,
+        "w": 580,
+        "h": 290,
+        "min": 0.27,
+        "max": 0.37,
+        "source": "rq2/d2/summary.csv, paired_ci.csv; Rutter (2000)"
+      },
+      {
+        "type": "text",
+        "text": "P10–P90\nBiến thiên mẫu nhãn\n\nCI bootstrap hộ\nBất định test, fit cố định",
+        "x": 660,
+        "y": 170,
+        "w": 270,
+        "h": 210,
+        "size": 21,
+        "color": "24384A",
+        "bold": false
+      },
+      {
+        "type": "text",
+        "text": "100 lượt dùng chung test ≠ 100 nghiên cứu độc lập",
+        "x": 40,
+        "y": 452,
+        "w": 880,
+        "h": 44,
+        "size": 21,
+        "color": "087D8B",
+        "bold": true
+      }
+    ],
+    "number": 26
+  },
+  {
+    "title": "Phụ lục H  Tài liệu phương pháp",
+    "sub": "Danh mục chọn lọc; liên kết đầy đủ trong speaker notes",
+    "source": "REFERENCES.md",
+    "notes": [
+      "Các tài liệu này là căn cứ cho đánh giá ngoài, cập nhật mô hình và cỡ mẫu kiểm định. Quy trình nghiên cứu có những mở rộng so với phương pháp gốc, gồm hiệu chỉnh score XGBoost, đại diện hộ, ngưỡng kích thước và lựa chọn alpha theo D1. Vì vậy không mặc định mọi bảo đảm lý thuyết của bài gốc được bảo toàn.",
+      "Riley 2021 liên quan cỡ mẫu kiểm định ngoài chứ không trực tiếp cho số nhãn cập nhật. Tài liệu đánh giá BMJ nhấn mạnh cần xem cả discrimination, calibration và độ bất định. Chi tiết áp dụng trong repository nằm ở REFERENCES.md và nhật ký quyết định."
+    ],
+    "sources": [
+      "REFERENCES.md",
+      "https://doi.org/10.1136/bmj-2023-074819",
+      "https://doi.org/10.1136/bmj-2023-074820",
+      "https://doi.org/10.1002/sim.7179",
+      "https://doi.org/10.1002/sim.9025",
+      "D:/nckh/diabetes-ml-fairness/diabetes-project/research_experiment_summary.md"
+    ],
+    "items": [
+      {
+        "type": "text",
+        "text": "Collins và cs. (2024), BMJ 384, e074819\nEvaluation of clinical prediction models, part 1",
+        "x": 45,
+        "y": 145,
+        "w": 870,
+        "h": 69,
+        "size": 22,
+        "color": "24384A",
+        "bold": false
+      },
+      {
+        "type": "text",
+        "text": "Riley và cs. (2024), BMJ 384, e074820\nHow to undertake an external validation study",
+        "x": 45,
+        "y": 222,
+        "w": 870,
+        "h": 69,
+        "size": 22,
+        "color": "24384A",
+        "bold": false
+      },
+      {
+        "type": "text",
+        "text": "Vergouwe và cs. (2017), Statistics in Medicine 36, 4529–4539\nA closed testing procedure for model updating",
+        "x": 45,
+        "y": 299,
+        "w": 870,
+        "h": 69,
+        "size": 22,
+        "color": "24384A",
+        "bold": false
+      },
+      {
+        "type": "text",
+        "text": "Riley và cs. (2021), Statistics in Medicine\nMinimum sample size for external validation",
+        "x": 45,
+        "y": 376,
+        "w": 870,
+        "h": 69,
+        "size": 22,
+        "color": "24384A",
+        "bold": false
+      }
+    ],
+    "number": 27
+  },
+  {
+    "title": "Phụ lục I  Nguồn dữ liệu và cập nhật không nhãn",
+    "sub": "Bảng hỏi giúp nhận diện các khác biệt đo lường",
+    "source": "REFERENCES.md; RAND; CDC/NCHS",
+    "notes": [
+      "Saerens và cộng sự trình bày điều chỉnh prior bằng EM trong giả định phân bố đầu vào theo từng lớp ổn định. Sugiyama và cộng sự trình bày importance weighting khi quan hệ outcome theo đầu vào không đổi và có hỗ trợ chung. Những giả định này không được xác nhận chỉ bằng domain classifier có AUC cao.",
+      "Bảng hỏi RAND IFLS5 và CDC NHANES là nguồn đối chiếu cách hỏi hút thuốc, vận động, tiền sử bệnh và thông tin xét nghiệm. Hướng dẫn IFLS còn mô tả trọng số riêng cho mẫu có xét nghiệm máu. Do nghiên cứu hiện tại không sử dụng đầy đủ trọng số và thiết kế khảo sát, kết quả giới hạn ở mẫu đủ điều kiện."
+    ],
+    "sources": [
+      "REFERENCES.md; RAND; CDC/NCHS",
+      "https://doi.org/10.1162/089976602753284446",
+      "https://www.jmlr.org/papers/v8/sugiyama07a.html",
+      "https://www.rand.org/content/dam/rand/pubs/working_papers/WR1100/WR1143z3/RAND_WR1143z3.pdf",
+      "https://www.rand.org/content/dam/rand/pubs/working_papers/WR1100/WR1143z2/RAND_WR1143z2.pdf",
+      "https://wwwn.cdc.gov/nchs/nhanes/tutorials/varianceestimation.aspx",
+      "D:/nckh/diabetes-ml-fairness/diabetes-project/research_experiment_summary.md"
+    ],
+    "items": [
+      {
+        "type": "text",
+        "text": "Saerens, Latinne & Decaestecker (2002)\nNeural Computation 14, 21–41; doi:10.1162/089976602753284446",
+        "x": 45,
+        "y": 145,
+        "w": 870,
+        "h": 69,
+        "size": 22,
+        "color": "24384A",
+        "bold": false
+      },
+      {
+        "type": "text",
+        "text": "Sugiyama, Krauledat & Müller (2007)\nJMLR 8, 985–1005; Covariate Shift Adaptation",
+        "x": 45,
+        "y": 222,
+        "w": 870,
+        "h": 69,
+        "size": 22,
+        "color": "24384A",
+        "bold": false
+      },
+      {
+        "type": "text",
+        "text": "Strauss, Witoelar & Sikoki (2016)\nRAND IFLS5 Questionnaire, WR-1143/3; User’s Guide, tập 2",
+        "x": 45,
+        "y": 299,
+        "w": 870,
+        "h": 69,
+        "size": 22,
+        "color": "24384A",
+        "bold": false
+      },
+      {
+        "type": "text",
+        "text": "CDC/NCHS\nNHANES 2015–2018, bảng hỏi và hướng dẫn thiết kế khảo sát",
+        "x": 45,
+        "y": 376,
+        "w": 870,
+        "h": 69,
+        "size": 22,
+        "color": "24384A",
+        "bold": false
+      }
+    ],
+    "number": 28
+  },
+  {
+    "title": "Phụ lục J  Nhãn hiện mắc có khác biệt giữa khảo sát",
+    "sub": "Loại trường hợp chưa xác định được nhãn; không dùng biến tạo nhãn làm X",
+    "source": "protocol.yaml, data; src/study_data.py",
+    "notes": [
+      "NHANES gắn dương tính khi có chẩn đoán, dùng insulin hoặc thuốc đái tháo đường, hoặc HbA1c từ 6,5% trở lên, hoặc glucose hợp lệ từ 126 mg/dL trở lên. Nhãn âm cần tiền sử không hoặc borderline và HbA1c dưới 6,5%, đồng thời không có điều kiện dương tính. Các trường hợp chưa xác định được nhãn bị loại.",
+      "IFLS yêu cầu mọi người trong mẫu phân tích có HbA1c sửa đổi hợp lệ. Dương tính nếu CD05-B xác nhận tiền sử, US18AC xác nhận dùng thuốc, hoặc HbA1c từ 6,5% trở lên. Âm tính khi CD05-B không có tiền sử và không có điều kiện dương tính. Đây là cách tạo outcome của nghiên cứu, không thay cho quy trình chẩn đoán lâm sàng.",
+      "Hai định nghĩa không hoàn toàn tương đương. Glucose chỉ góp phần vào nhãn NHANES, còn IFLS có điều kiện chọn mẫu theo HbA1c. Các biến xét nghiệm, thuốc và tiền sử đái tháo đường tạo nhãn được loại khỏi tám đầu vào để tránh rò rỉ trực tiếp."
+    ],
+    "sources": [
+      "protocol.yaml, data; src/study_data.py",
+      "D:/nckh/diabetes-ml-fairness/diabetes-project/research_experiment_summary.md"
+    ],
+    "items": [
+      {
+        "type": "table",
+        "headers": [
+          "Khảo sát",
+          "Điều kiện dương tính"
+        ],
+        "rows": [
+          [
+            "NHANES",
+            "Chẩn đoán / insulin / thuốc\nHOẶC HbA1c ≥ 6,5%\nHOẶC glucose hợp lệ ≥ 126 mg/dL"
+          ],
+          [
+            "IFLS5",
+            "CD05-B / thuốc US18AC\nHOẶC HbA1c ≥ 6,5%\nMọi người đều cần HbA1c hợp lệ"
+          ]
+        ],
+        "x": 40,
+        "y": 150,
+        "w": 880,
+        "h": 250,
+        "widths": [
+          210,
+          670
+        ]
+      },
+      {
+        "type": "text",
+        "text": "Nhãn và điều kiện xét nghiệm khác nhau giới hạn tính tương đương",
+        "x": 40,
+        "y": 452,
+        "w": 880,
+        "h": 44,
+        "size": 21,
+        "color": "087D8B",
+        "bold": true
+      }
+    ],
+    "number": 29
+  },
+  {
+    "title": "Phụ lục K  Tiền xử lý và hai họ mô hình",
+    "sub": "Mọi phép biến đổi chỉ học trên tập train tương ứng",
+    "source": "protocol.yaml, preprocessing và models; AUDIT.md",
+    "notes": [
+      "Với tuổi và BMI thiếu, lấy trung vị từ tập train. Với biến phân loại thiếu, lấy mode từ tập train. One-hot giữ các mức đã học; mức chưa gặp được bỏ qua khi dự đoán. Trong LOGO, sắc tộc đích không có ở nguồn nên khối mã hóa sắc tộc có thể toàn 0. IFLS hợp lệ được đưa về Other đã có ở nguồn.",
+      "LR spline là hồi quy logistic với biểu diễn phi tuyến của tuổi và BMI. Spline bậc ba nối các đoạn cong trơn tại bốn nút theo phân vị của train. Nó cho phép quan hệ với log-odds đổi độ cong thay vì ép một đường thẳng; không phải chia người thành bốn nhóm tuổi để học bốn mô hình riêng.",
+      "XGBoost kết hợp nhiều cây qua boosting. Cấu hình nền có 200 cây, sâu tối đa 3 và learning rate 0,05; các tham số khác giữ theo protocol. Khi M3 cập nhật XGBoost, cây nguồn vẫn cố định, chỉ học một lớp hiệu chỉnh logistic. Toàn bộ bước điền thiếu, mã hóa và spline không được học từ test."
+    ],
+    "sources": [
+      "protocol.yaml, preprocessing và models; AUDIT.md",
+      "D:/nckh/diabetes-ml-fairness/diabetes-project/research_experiment_summary.md"
+    ],
+    "items": [
+      {
+        "type": "table",
+        "headers": [
+          "Thành phần",
+          "Thiết lập"
+        ],
+        "rows": [
+          [
+            "Thiếu tuổi / BMI",
+            "Trung vị train"
+          ],
+          [
+            "Thiếu phân loại",
+            "Mode train; one-hot bỏ qua mức chưa gặp"
+          ],
+          [
+            "LR spline",
+            "Tuổi và BMI: spline bậc 3, 4 nút quantile"
+          ],
+          [
+            "XGBoost",
+            "200 cây; sâu tối đa 3; learning rate 0,05"
+          ]
+        ],
+        "x": 40,
+        "y": 155,
+        "w": 880,
+        "h": 240,
+        "widths": [
+          280,
+          600
+        ]
+      },
+      {
+        "type": "text",
+        "text": "Không dùng test để điền thiếu, đặt nút spline hay chọn cấu hình",
+        "x": 40,
+        "y": 452,
+        "w": 880,
+        "h": 44,
+        "size": 21,
+        "color": "087D8B",
+        "bold": true
+      }
+    ],
+    "number": 30
+  }
+]
